@@ -2,7 +2,7 @@
   "allQuestionsCount": [
     {
       "difficulty": "All",
-      "count": 4129
+      "count": 4133
     },
     {
       "difficulty": "Easy",
@@ -10,11 +10,11 @@
     },
     {
       "difficulty": "Medium",
-      "count": 2155
+      "count": 2158
     },
     {
       "difficulty": "Hard",
-      "count": 996
+      "count": 997
     }
   ],
   "matchedUser": {
