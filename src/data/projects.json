@@ -25,7 +25,8 @@
       "XGBoost",
       "SQLite",
       "Matplotlib",
-      "ReportLab"
+      "ReportLab",
+      "HTML"
     ],
     "category": "Live Projects",
     "featured": true,
@@ -63,6 +64,11 @@
         "value": "Live",
         "label": "Deployment",
         "description": "Hosted on Render"
+      },
+      {
+        "value": "2",
+        "label": "GitHub Stars",
+        "description": "Community feedback signal"
       }
     ],
     "implementation": {
@@ -154,6 +160,11 @@
         "value": "60 FPS",
         "label": "Next.js 15 UI",
         "description": "WebSocket live tracking"
+      },
+      {
+        "value": "2",
+        "label": "GitHub Stars",
+        "description": "Community feedback signal"
       }
     ],
     "implementation": {
@@ -202,7 +213,8 @@
       "TypeScript",
       "Google OAuth",
       "GitHub OAuth",
-      "Telegram Bot API"
+      "Telegram Bot API",
+      "Jupyter Notebook"
     ],
     "category": "Live Projects",
     "featured": true,
@@ -232,6 +244,11 @@
         "value": "OAuth",
         "label": "Auth Stack",
         "description": "Google & GitHub SSO"
+      },
+      {
+        "value": "2",
+        "label": "GitHub Stars",
+        "description": "Community feedback signal"
       }
     ],
     "implementation": {
