@@ -3,6 +3,14 @@
  *
  * The model may append a single action block at the very end of its reply:
  *   <<ACTIONS>> goto:projects, open_resume <</ACTIONS>>
+ *
+ * Supported verbs:
+ *   goto:<section>        scroll to #hero|#about|#research|#timeline|#projects|#achievements|#certifications|#coding|#faq|#contact
+ *   open_resume           open the résumé PDF in a new tab
+ *   open:<url>            open an external URL
+ *   email[:primary|secondary]   compose an email
+ *   github | linkedin | leetcode | gfg | google   open that profile
+ *   theme:<dark|light|toggle>   switch colour theme
  */
 
 export const PROFILE_LINKS = {
@@ -34,7 +42,9 @@ export function extractActions(raw: string): { text: string; actions: string[] }
 }
 
 const openTab = (url: string) => {
-  if (typeof window !== "undefined") window.open(url, url.startsWith("/") || url.startsWith("mailto") ? "_self" : "_blank");
+  if (typeof window !== "undefined") {
+    window.open(url, url.startsWith("/") || url.startsWith("mailto") ? "_self" : "_blank");
+  }
 };
 
 const scrollTo = (id: string) => {
@@ -45,6 +55,7 @@ const scrollTo = (id: string) => {
   return true;
 };
 
+/** Executes one action verb; returns a short human label if something happened. */
 export function runAction(action: string, ctx: ActionContext = {}): string | null {
   const a = action.trim().toLowerCase();
 
@@ -82,7 +93,7 @@ export function runAction(action: string, ctx: ActionContext = {}): string | nul
       } else if (mode === "dark" || mode === "light") {
         ctx.setTheme(mode);
       }
-      return "Switched theme";
+      return `Switched theme`;
     }
   }
   return null;

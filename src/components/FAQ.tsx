@@ -6,7 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const faqs = [
@@ -89,23 +89,24 @@ const FAQ = () => {
   const { ref: faqRef, isVisible: faqVisible } = useScrollAnimation();
 
   return (
-    <section id="faq" ref={faqRef} className="py-16 sm:py-24 relative">
+    <section id="faq" ref={faqRef} className="py-20 sm:py-24 bg-transparent relative overflow-hidden">
+      <div className="aurora-bg" aria-hidden />
       <div className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
-        <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16 items-start">
-          {/* Left Sticky Header */}
+        <div className="grid lg:grid-cols-[0.86fr_1.14fr] gap-10 lg:gap-16 items-start">
+          {/* Left — Sticky Intro + CTA */}
           <div className={`lg:sticky lg:top-28 ${faqVisible ? "scroll-animate" : "opacity-0"}`}>
             <span className="eyebrow">Questions &amp; Answers</span>
-            <h2 className="display-heading text-3xl sm:text-5xl font-extrabold mt-4 tracking-tight">
+            <h2 className="display-heading text-4xl md:text-5xl font-bold mt-5 sm:whitespace-nowrap tracking-tight">
               Frequently Asked Questions
             </h2>
-            <div className="section-rule mt-6 mb-6 max-w-xs" />
-            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-md">
+            <div className="section-rule mt-8 mb-7 max-w-xs" />
+            <p className="text-muted-foreground text-base leading-relaxed max-w-sm">
               Still have a question? Feel free to reach out. I'm always open to meaningful technical
               conversations and collaboration.
             </p>
             <div className="flex flex-wrap gap-3 mt-6">
               <a href="mailto:kansalbhavya27@gmail.com" target="_blank" rel="noopener noreferrer">
-                <Button className="rounded-full gap-2 px-6 py-5 text-sm font-semibold bg-foreground text-background hover:opacity-90">
+                <Button className="rounded-full gap-2 px-6 py-5 text-sm font-medium shadow-md">
                   Ask me directly
                   <ArrowUpRight className="w-4 h-4" />
                 </Button>
@@ -114,33 +115,38 @@ const FAQ = () => {
                 type="button"
                 variant="outline"
                 onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
-                className="rounded-full px-5 py-5 text-sm font-semibold border-border"
+                className="rounded-full gap-2 px-5 py-5 text-sm font-medium border-border bg-card/60 backdrop-blur-md"
               >
+                <Sparkles className="w-4 h-4 text-accent" />
                 Ask AAGNI AI
               </Button>
             </div>
           </div>
 
-          {/* Right Accordion */}
-          <div className="w-full">
-            <Accordion type="single" collapsible className="space-y-3">
+          {/* Right — Liquid-Glass / Claymorphic Accordion Cards */}
+          <div className="w-full mt-2 lg:mt-0">
+            <Accordion type="single" collapsible className="space-y-3.5">
               {faqs.map((faq, index) => (
                 <AccordionItem
                   key={faq.question}
                   value={`item-${index}`}
-                  className="surface-card rounded-2xl px-5 sm:px-6 border border-border/80"
+                  className={`glass-card group rounded-2xl px-4 sm:px-6 border border-border/70 transition-all data-[state=open]:border-accent/40 ${
+                    faqVisible
+                      ? `scroll-animate scroll-animate-delay-${Math.min((index % 4) + 1, 4)}`
+                      : "opacity-0"
+                  }`}
                 >
-                  <AccordionTrigger className="text-sm sm:text-base md:text-lg font-semibold hover:no-underline py-5 text-left leading-snug">
-                    <span className="flex items-start gap-3.5 w-full pr-4">
-                      <span className="text-accent font-mono text-xs sm:text-sm min-w-[1.8rem] tabular-nums mt-0.5 font-bold">
+                  <AccordionTrigger className="text-base md:text-lg font-semibold hover:no-underline py-5 px-0 text-left leading-snug">
+                    <span className="flex items-start gap-3.5 sm:gap-4 w-full pr-4">
+                      <span className="clay-well w-7 h-7 rounded-lg flex items-center justify-center text-accent font-bold text-xs tabular-nums mt-0.5 flex-shrink-0 border border-border/60">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-foreground group-hover:text-accent transition-colors">
+                      <span className="text-foreground group-hover:text-accent transition-colors duration-200">
                         {faq.question}
                       </span>
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground pb-5 pl-[2.65rem] pr-2 text-sm sm:text-[15px] leading-relaxed">
+                  <AccordionContent className="text-muted-foreground pb-5 pl-[2.75rem] sm:pl-[2.9rem] pr-2 text-sm sm:text-base leading-relaxed">
                     {renderAnswerWithLinks(faq.answer)}
                   </AccordionContent>
                 </AccordionItem>

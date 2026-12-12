@@ -38,7 +38,7 @@ function buildDynamicProjectContext(): string {
 const RESUME_CONTEXT = `PERSONAL INFORMATION & CONTACT:
 Name: Bhavya Kansal
 Role: Multidisciplinary AI Researcher & Developer | Generative AI in Healthcare & Robotics | LLMs & Agentic Frameworks
-Education: B.E. in Data Science & Artificial Intelligence at Thapar Institute of Engineering & Technology (TIET), Patiala (2026-Present); Diploma in Computer Science Engineering at Thapar Polytechnic College (Aug 2023-Jun 2026)
+Education: B.E. in Data Science & Artificial Intelligence at Thapar Institute of Engineering & Technology (TIET), Patiala (Jul 2026 - Jun 2029); Diploma in Computer Science Engineering at Thapar Polytechnic College (Aug 2023 - Jun 2026)
 Primary Email: kansalbhavya27@gmail.com
 Secondary Email: kansalbhavya20@icloud.com
 LinkedIn: linkedin.com/in/kansal20
@@ -49,36 +49,46 @@ Location: Patiala, Punjab, India
 PROFESSIONAL SUMMARY:
 Multidisciplinary AI researcher and developer focused on Generative AI, healthcare intelligence, computer vision, robotics, and agentic systems. Works across the entire engineering lifecycle — from exploring research ideas and designing ML architectures to building, integrating, deploying, and evaluating real-world AI applications. Founder of MultiModex AI (building an AI workforce for businesses) and General Secretary of Code Metrics Research Society at TIET.
 WORK & LEADERSHIP EXPERIENCE:
-1. General Secretary — CODE METRICS Research Society, TIET (2026 - Present)
-   - Operating under CSED and DORSP at Thapar Institute of Engineering & Technology
-   - Oversees society operations and coordinates 4 departments (Research, Tech, Marketing & PR, Media & Design)
-   - Collaborates with faculty leadership including Dr. Prashant Singh Rana (President, Associate Professor & Associate Head, CSED) and Ishan Jindal Sir, and VP Himanshu Gautam
-   - Main student lead collaborator for TICSR (Thapar International Conference for Student Research)
-2. AI/ML Developer & Research Intern — IIT Ropar × NIELIT Ropar (Jan 2026 - Jul 2026, 26 weeks, Grade S 90/100)
+1. General Secretary — CODE METRICS Research Society, Thapar Institute of Engineering & Technology (operating under CSED and DORSP) (2026 - Present)
+   - Oversees society operations and coordinates across 4 departments (Research, Tech, Marketing & PR, Media & Design)
+   - Collaborating with faculty leadership including Dr. Prashant Singh Rana (President, Associate Professor & Associate Head, CSED) and Ishan Jindal Sir
+   - Working closely with VP Himanshu Gautam and department heads to build a research-driven student ecosystem
+   - Contributing to TICSR (Thapar International Conference for Student Research), where Code Metrics serves as main student lead collaborator
+   - Skills: Leadership, Research Skills, Research and Development (R&D), Team Leadership, Team Building
+2. AI/ML Developer & Research Intern — IIT Ropar × NIELIT Ropar (Jan 2026 - Jul 2026 · 26 Weeks · Grade S, 90/100)
    - Worked on applied AI and ML across computer vision, healthcare applications, deep learning, image processing, gesture recognition, and intelligent software systems
-3. Summer Trainee (Python, AI/ML & Cybersecurity) — Thapar Polytechnic College (Jun 2025 - Aug 2025, 6 weeks)
+   - Developed and evaluated ML/DL models, CV pipelines, healthcare AI workflows, and end-to-end model deployments
+3. Summer Trainee (Python, AI/ML & Cybersecurity) — Thapar Polytechnic College (Jun 2025 - Aug 2025 · 6 Weeks)
 RESEARCH & TECHNICAL INTERESTS:
-01 Generative AI & LLMs (RAG, multimodal models, prompt engineering, agentic workflows)
+01 Generative AI & LLMs (LLMs, RAG, multimodal models, model integration, prompt engineering, agentic workflows)
 02 AI in Healthcare (medical imaging, diabetic retinopathy grading, disease-risk prediction, explainable AI)
-03 Computer Vision & Deep Learning (visual recognition, classification, image restoration, neural architectures)
-04 Robotics & Intelligent Systems (robotic simulation, kinematics, motion planning, control systems, perception)
-05 Agentic & Multimodal AI (multi-modal tool orchestration and autonomous workflows)
+03 Computer Vision & Deep Learning (visual recognition, image classification, facial analysis, image restoration, neural architectures)
+04 Robotics & Intelligent Systems (robotic simulation, kinematics, motion planning, control systems, perception, physical-world interaction)
+05 Agentic & Multimodal AI (combining modalities, tools, models, and autonomous workflows)
 06 Explainable & Responsible AI (model interpretability, evaluation, uncertainty, transparency)
+TECHNICAL SKILLS:
+Languages: Python (Expert), HTML/CSS/JS, TypeScript, Java (Intermediate), C++, SQL
+ML / DL: TensorFlow, Keras, PyTorch, Scikit-learn, XGBoost, OpenCV, MediaPipe, CNN, MobileNetV2, EfficientNet-B0, LSTM, BiLSTM, GANs, Transformers
+NLP & GenAI: NLP pipelines, sequence modeling, LLM fine-tuning, PEFT/LoRA, RAG, ReAct agent patterns, LangChain, HuggingFace
+Data & Deployment: Pandas, NumPy, Matplotlib, Seaborn, EDA, FastAPI, Flask, Next.js 15, React, PostgreSQL, Prisma, MongoDB, SQLite, Hugging Face Spaces, Render, Vercel, Docker, Google Cloud
 PROJECT PORTFOLIO:
-1. Healthy AI — Medical AI platform spanning heart disease, diabetes risk, and 91.62% 4-class tumor MRI classification (Live on Render)
-2. ChromaCrystal UHD — FastAPI pipeline (DDColor + GFPGAN + Real-ESRGAN), 83% latency cut (15s -> 2.5s), 30s -> 0s cached model load, Next.js 15 UI (Live on Hugging Face Spaces)
-3. Aagni AI — Sovereign multimodal AI assistant across Telegram (@AagniAIbot) and Web (Next.js + PostgreSQL/Prisma + Sarvam AI)
-4. SignLang AI — Sign language recognition system (99.9% LSTM val accuracy)
-5. DeepFake Scanner — Multimodal image, video, and voice deepfake detection
-6. RetiNex AI — Diabetic Retinopathy Detection with GradCAM explainability
+1. Healthy AI — Production multi-disease medical AI platform (heart disease, diabetes risk, 91.62% 4-class brain tumor MRI via fine-tuned deep CNN; live on Render)
+2. ChromaCrystal UHD — Latency-guaranteed FastAPI pipeline (DDColor + GFPGAN + Real-ESRGAN), 83% latency cut (15s -> 2.5s), 30s -> 0s cached model load, Next.js 15 TypeScript UI at 60 FPS (Live on Hugging Face Spaces)
+3. Aagni AI — Sovereign multimodal AI assistant across Telegram (@AagniAIbot) and Web (aagni-ai.vercel.app), Next.js + PostgreSQL/Prisma + Sarvam AI + Google/GitHub OAuth (tested with 20+ users pre-launch)
+4. DeepFake Scanner — Multimodal image, video & voice deepfake detection
+5. SignLang AI — Indian Sign Language recognition system (99.9% LSTM validation accuracy)
+6. RetiNex AI — Diabetic Retinopathy detection with GradCAM explainability
+7. ML House Price Prediction, Machine Learning, Deep Learning, Datasets, Certificate Verifier, NeuroLock AI v2
 MILESTONES & CERTIFICATIONS:
-- SIH Internal Hackathon: 2x Second Runner-Up & Recognized Organizer Volunteer
+- SIH Internal Hackathon: Recognized as organizer volunteer & 2x Second Runner-Up
 - IIT Ropar x NIELIT Ropar: 6-Month Applied AI Research Internship (Grade S, 90/100)
 - Special Invite VIP Guest Delegate at AI Impact Summit Delhi 2026 (Indian Govt | Ministry of Education | MeitY)
 - VIP Guest Delegate at Convergence India Expo 2026
 - IBM: Introduction to Large Language Models (ALM-COURSE_4058915)
-- Cisco: Python Essentials 1 (Issued Jan 22, 2026, Credly Verified)
+- Cisco: Python Essentials (Issued Jan 22, 2026, Credly)
 - ThinkNEXT: Basics of Artificial Intelligence (Issued Sep 23, 2025, Grade A)
+AVAILABILITY:
+Open to AI/ML internships, research collaborations, and deep-tech engineering roles. Contact: kansalbhavya27@gmail.com or linkedin.com/in/kansal20
 `;
 
 interface GeminiResponse {
@@ -112,41 +122,49 @@ const PERSONAL_KNOWLEDGE_BASE: KnowledgeChunk[] = [
     id: "identity-core",
     title: "Identity and Core Positioning",
     period: "foundation",
-    tags: ["about", "summary", "identity", "profile", "multimodex"],
+    tags: ["about", "summary", "identity", "profile"],
     content:
-      "Bhavya Kansal is a multidisciplinary AI researcher and developer focused on Generative AI, healthcare intelligence, computer vision, robotics, and agentic systems. He founded MultiModex AI and serves as General Secretary of Code Metrics Research Society at TIET.",
+      "Bhavya Kansal is an AI/ML engineer focused on production-grade machine learning, multimodal AI systems, and practical deep-tech automation for real-world problems.",
   },
   {
-    id: "research-interests",
-    title: "Research and Technical Interests",
+    id: "current-phase",
+    title: "Current Focus",
     period: "current",
-    tags: ["research", "interests", "llm", "healthcare", "robotics", "xai", "multimodal"],
+    tags: ["current", "focus", "now", "research", "work"],
     content:
-      "Bhavya researches across 6 core disciplines: Generative AI & LLMs (RAG, prompt engineering, agentic workflows), AI in Healthcare (diabetic retinopathy grading, medical imaging, explainable AI), Computer Vision & Deep Learning, Robotics & Intelligent Systems (simulation, kinematics, motion planning), Agentic & Multimodal AI, and Explainable & Responsible AI.",
+      "Current focus includes applied AI deployment, multimodal reasoning systems, ethical AI, and practical product-grade engineering while pursuing B.Tech in DSAI at TIET (2026-2029).",
   },
   {
-    id: "code-metrics-leadership",
-    title: "Code Metrics Research Society Leadership",
-    period: "current",
-    tags: ["leadership", "code metrics", "general secretary", "ticsr", "tiet", "csed", "dorsp"],
-    content:
-      "General Secretary of CODE METRICS Research Society at TIET (operating under CSED & DORSP), coordinating 4 departments (Research, Tech, Marketing & PR, Media & Design), collaborating with faculty leaders Dr. Prashant Singh Rana and Ishan Jindal Sir alongside VP Himanshu Gautam, and contributing to the TICSR international hybrid conference.",
-  },
-  {
-    id: "iit-ropar-internship",
-    title: "IIT Ropar & NIELIT Internship",
+    id: "past-education-timeline",
+    title: "Past Timeline",
     period: "past",
-    tags: ["past", "timeline", "education", "internship", "experience", "iit", "ropar"],
+    tags: ["past", "timeline", "education", "internship", "experience"],
     content:
-      "Completed a 6-month AI/ML Developer & Research Internship at IIT Ropar x NIELIT Ropar (Jan-Jul 2026, Grade S 90/100), working across computer vision, healthcare AI, deep learning, image restoration (ChromaCrystal UHD), gesture recognition, and deployment workflows.",
+      "Completed Diploma in CSE at Thapar Polytechnic College (2023-2026). Completed summer training in Python, AI/ML, and cybersecurity (Jun-Aug 2025). Completed AI/ML intern training at IIT Ropar and NIELIT Ropar (Jan-Jul 2026).",
   },
   {
-    id: "milestones-certifications",
-    title: "Milestones, Summits & Certifications",
-    period: "current",
-    tags: ["achievements", "sih", "summit", "convergence", "ibm", "cisco", "thinknext", "certifications"],
+    id: "future-direction",
+    title: "Future Direction",
+    period: "future",
+    tags: ["future", "roadmap", "goals", "plans", "next"],
     content:
-      "2x Second Runner-Up & Volunteer Organizer at SIH Internal Hackathon; VIP Guest Delegate at AI Impact Summit Delhi 2026 (Indian Govt / Ministry of Education / MeitY) and Convergence India Expo 2026. Certified in IBM Introduction to LLMs, Cisco Python Essentials 1 (Jan 2026), and ThinkNEXT Basics of AI (Sep 2025).",
+      "Future direction is to scale multimodal AI products, strengthen research-to-production execution, and collaborate on deep-tech systems in AI infrastructure, automation, and practical deployment pipelines.",
+  },
+  {
+    id: "stack-ai-ml",
+    title: "AI and ML Stack",
+    period: "foundation",
+    tags: ["skills", "tech", "stack", "ai", "ml", "frameworks"],
+    content:
+      "Core AI/ML stack includes Python, PyTorch, TensorFlow, scikit-learn, OpenCV, NumPy, Pandas, Matplotlib, Plotly, SciPy, MLflow, CUDA, HuggingFace Transformers, YOLO, OCR, MediaPipe, and edge AI workflows.",
+  },
+  {
+    id: "stack-web-cloud",
+    title: "Web and Cloud Stack",
+    period: "foundation",
+    tags: ["backend", "frontend", "cloud", "deployment", "engineering"],
+    content:
+      "Engineering stack includes FastAPI, Flask, React, Next.js, Node.js, NestJS, TailwindCSS, Three.js, Vite, Streamlit, PostgreSQL, MongoDB, MySQL, SQLite, Supabase, Firebase, Google Cloud, Render, and Vercel.",
   },
   {
     id: "projects-signature",
@@ -154,6 +172,22 @@ const PERSONAL_KNOWLEDGE_BASE: KnowledgeChunk[] = [
     period: "foundation",
     tags: ["projects", "portfolio", "build", "systems", "best", "top"],
     content: `Bhavya's projects ranked by quality and impact:\n${buildDynamicProjectContext()}`,
+  },
+  {
+    id: "leadership-impact",
+    title: "Leadership, Milestones and Exposure",
+    period: "current",
+    tags: ["leadership", "code metrics", "society", "ticsr", "sih", "summit", "certifications", "multimodex"],
+    content:
+      "General Secretary of Code Metrics Research Society at TIET (operating under CSED & DORSP), coordinating 4 departments and contributing to TICSR with faculty leadership Dr. Prashant Singh Rana & Ishan Jindal. Founder of MultiModex AI. 2x Second Runner-Up & Volunteer at SIH Internal Hackathon; VIP guest delegate at AI Impact Summit Delhi 2026 & Convergence India Expo 2026; verified certifications from IBM, Cisco, and ThinkNEXT.",
+  },
+  {
+    id: "research-tracks",
+    title: "Research and Technical Interests",
+    period: "current",
+    tags: ["research", "generative", "llm", "healthcare", "robotics", "agentic", "explainable", "xai"],
+    content:
+      "Research spans 6 core areas: Generative AI & LLMs (RAG, PEFT/LoRA, agentic workflows), AI in Healthcare (diabetic retinopathy grading, medical imaging, explainable AI), Computer Vision & Deep Learning, Robotics & Intelligent Systems (simulation, kinematics, motion planning), Agentic & Multimodal AI, and Explainable & Responsible AI.",
   },
   {
     id: "assistant-capabilities",
@@ -317,54 +351,56 @@ function buildRagContext(query: string): string {
 // Fallback responses for common queries when AI fails
 const fallbackResponses: Record<string, string> = {
   "work style": "I work in a research-driven but execution-focused way, validating models with metrics and shipping robust systems with practical deployment constraints in mind.",
-  "experience": "I completed summer training in Python, AI/ML, and cybersecurity at Thapar Polytechnic College, followed by AI/ML internship training at IIT Ropar and NIELIT Ropar focused on applied machine learning, experimentation, and deployment-ready implementations.",
-  "skills": "I primarily work with Python, PyTorch, TensorFlow, scikit-learn, OpenCV, NumPy, Pandas, FastAPI, Flask, React, Next.js, and cloud platforms like Supabase, Firebase, and Vercel, along with applied automation and multimodal AI pipelines.",
-  "education": "I completed my Diploma in Computer Science Engineering at Thapar Polytechnic College (2023-2026), completed summer training in Python, AI/ML, and cybersecurity, completed AI/ML intern training at IIT & NIELIT Ropar, and am pursuing B.Tech in DSAI at Thapar Institute (2026-2029).",
-  "projects": "My key projects include Healthy AI, ChromaCrystal UHD, SignLang AI, DeepFake Scanner, ML House Price Prediction, RetiNex AI, Machine Learning, Deep Learning, Datasets, AAGNI Assistant, Immutable Doc-Verify, and NeuroLock AI.",
-  "contact": "You can reach Bhavya at [kansalbhavya27@gmail.com](mailto:kansalbhavya27@gmail.com) or [kansalbhavya20@icloud.com](mailto:kansalbhavya20@icloud.com), connect on [LinkedIn](https://www.linkedin.com/in/kansal20), or visit [GitHub](https://github.com/BhavyaKansal20).",
-  "achievements": "Bhavya is a 2x Second Runner-Up & Volunteer Organizer at SIH Internal Hackathon, completed a 6-month AI/ML research internship at IIT Ropar x NIELIT (Grade S), and attended AI Impact Summit Delhi 2026 and Convergence India Expo 2026 as a VIP guest delegate.",
-  "leadership": "Bhavya serves as General Secretary of CODE METRICS Research Society at TIET (under CSED & DORSP), overseeing 4 departments and contributing to the TICSR international conference, alongside founding MultiModex AI.",
-  "research": "Bhavya explores Generative AI & LLMs, AI in Healthcare, Computer Vision & Deep Learning, Robotics & Intelligent Systems, Agentic & Multimodal AI, and Explainable AI.",
-  "availability": "Bhavya is open to AI/ML internships, deep-tech research collaborations, and applied AI engineering opportunities.",
-  "text": "You can reach Bhavya via [kansalbhavya27@gmail.com](mailto:kansalbhavya27@gmail.com) or [LinkedIn](https://www.linkedin.com/in/kansal20).",
-  "contact information": "Feel free to reach out via [kansalbhavya27@gmail.com](mailto:kansalbhavya27@gmail.com) or connect on [LinkedIn](https://www.linkedin.com/in/kansal20).",
+  "experience": "Bhavya is General Secretary of Code Metrics Research Society at TIET (under CSED & DORSP), Founder of MultiModex AI, and previously completed a 6-month AI/ML Developer & Research Internship at IIT Ropar × NIELIT Ropar (Jan–Jul 2026, Grade S) plus Summer Training in Python, AI/ML & Cybersecurity.",
+  "skills": "Bhavya works with Python, PyTorch, TensorFlow, Keras, Scikit-learn, XGBoost, OpenCV, MediaPipe, LLMs/RAG/ReAct agents, FastAPI, Flask, Next.js 15, React, PostgreSQL/Prisma, Docker, Hugging Face Spaces, Vercel, and Google Cloud.",
+  "education": "Bhavya is pursuing a B.E. in Data Science & Artificial Intelligence at Thapar Institute of Engineering & Technology (TIET), Patiala (2026–2029), after completing his Diploma in Computer Science Engineering at Thapar Polytechnic College (2023–2026).",
+  "projects": "Key shipped systems include Healthy AI (91.62% 4-class brain tumor MRI CNN, heart & diabetes predictions), ChromaCrystal UHD (83% latency cut with DDColor + GFPGAN + Real-ESRGAN, Next.js 15 UI), Aagni AI (sovereign multimodal assistant across Web & Telegram), DeepFake Scanner, SignLang AI, and RetiNex AI.",
+  "contact": "You can reach Bhavya at [kansalbhavya27@gmail.com](mailto:kansalbhavya27@gmail.com) or connect on [LinkedIn](https://www.linkedin.com/in/kansal20) and [GitHub](https://github.com/BhavyaKansal20).",
+  "achievements": "Bhavya earned 2x Second Runner-Up honors and Organizer Volunteer recognition at SIH Internal Hackathon, Grade S (90/100) at his 6-month IIT Ropar x NIELIT internship, and represented as VIP Guest Delegate at AI Impact Summit Delhi 2026 and Convergence India Expo 2026.",
+  "leadership": "As General Secretary of Code Metrics Research Society at TIET (operating under CSED and DORSP), Bhavya oversees 4 departments (Research, Tech, Marketing & PR, Media & Design), collaborates with faculty including Dr. Prashant Singh Rana and Ishan Jindal, works with VP Himanshu Gautam, and supports TICSR.",
+  "research": "Bhavya's research interests cover 6 tracks: Generative AI & LLMs, AI in Healthcare, Computer Vision & Deep Learning, Robotics & Intelligent Systems, Agentic & Multimodal AI, and Explainable & Responsible AI.",
+  "certifications": "Bhavya holds verified credentials from IBM (Introduction to Large Language Models), Cisco (Python Essentials, Issued Jan 22, 2026), and ThinkNEXT (Basics of Artificial Intelligence, Issued Sep 23, 2025, Grade A).",
+  "code metrics": "Code Metrics Research Society operates under CSED and DORSP at TIET. As General Secretary, Bhavya coordinates 4 departments (Research, Tech, Marketing & PR, Media & Design), collaborates with Dr. Prashant Singh Rana and Ishan Jindal, and contributes to TICSR.",
+  "availability": "I am open to AI/ML internships, research collaborations, deep-tech projects, and startup partnerships.",
+  "text": "You can reach Bhavya through bhavyakansal.dev, LinkedIn (linkedin.com/in/bhavyakansal20), or email (kansalbhavya27@gmail.com).",
+  "contact information": "Feel free to reach out via kansalbhavya27@gmail.com or connect on LinkedIn at linkedin.com/in/bhavyakansal20.",
 };
 
 const fallbackPatterns: Array<{ test: RegExp; value: string }> = [
   {
-    test: /\b(research|interest|robotics|healthcare|llm|generative|agentic|explainable)\b/i,
-    value:
-      "Bhavya's research focuses on **Generative AI & LLMs**, **AI in Healthcare**, **Computer Vision**, **Robotics & Intelligent Systems**, **Agentic & Multimodal AI**, and **Explainable AI**.\n<<ACTIONS>> goto:research <</ACTIONS>>",
-  },
-  {
-    test: /\b(code metrics|general secretary|society|ticsr|leadership)\b/i,
-    value:
-      "Bhavya serves as **General Secretary of CODE METRICS Research Society** at TIET (under CSED & DORSP), overseeing 4 departments and collaborating with faculty leadership on TICSR.\n<<ACTIONS>> goto:timeline <</ACTIONS>>",
-  },
-  {
     test: /\b(skill|skills|tech stack|technolog|framework|tools)\b/i,
     value:
-      "Bhavya works across **Python, PyTorch, TensorFlow, Scikit-learn, OpenCV, MediaPipe, FastAPI, Flask, Next.js 15, React, PostgreSQL/Prisma, Docker**, and Google Cloud / Hugging Face Spaces.",
+      "I work primarily with Python, PyTorch, TensorFlow, scikit-learn, OpenCV, NumPy, Pandas, FastAPI, Flask, React, Next.js, and cloud platforms like Supabase, Firebase, and Vercel.",
   },
   {
-    test: /\b(project|projects|built|build|healthy|chromacrystal|aagni|retinex|signlang|deepfake)\b/i,
+    test: /\b(project|projects|built|build)\b/i,
     value:
-      "Flagship systems include **Healthy AI** (91.62% 4-class tumor MRI accuracy), **ChromaCrystal UHD** (83% latency cut on DDColor + GFPGAN + Real-ESRGAN), **Aagni AI** (Sarvam AI multimodal assistant), **SignLang AI**, **DeepFake Scanner**, and **RetiNex AI**.\n<<ACTIONS>> goto:projects <</ACTIONS>>",
+      "My key projects include Healthy AI, ChromaCrystal UHD, SignLang AI, DeepFake Scanner, ML House Price Prediction, RetiNex AI, Machine Learning, Deep Learning, Datasets, AAGNI Assistant, Immutable Doc-Verify, and NeuroLock AI.",
   },
   {
-    test: /\b(education|study|college|diploma|btech|degree|tiet|thapar)\b/i,
+    test: /\b(education|study|college|diploma|btech|degree)\b/i,
     value:
-      "Bhavya is pursuing **B.E. in Data Science & AI at Thapar Institute of Engineering & Technology (TIET)** after completing his Diploma in CSE at Thapar Polytechnic College.",
+      "I’m currently pursuing B.Tech in DSAI at Thapar Institute of Engineering & Technology, after completing Diploma in CSE at Thapar Polytechnic College.",
   },
   {
     test: /\b(contact|reach|email|linkedin|github)\b/i,
     value:
-      "You can reach Bhavya at [kansalbhavya27@gmail.com](mailto:kansalbhavya27@gmail.com), connect on [LinkedIn](https://www.linkedin.com/in/kansal20), or inspect his work on [GitHub](https://github.com/BhavyaKansal20).",
+      "You can reach Bhavya at [kansalbhavya27@gmail.com](mailto:kansalbhavya27@gmail.com), connect on [LinkedIn](https://www.linkedin.com/in/kansal20), or visit [GitHub](https://github.com/BhavyaKansal20).",
   },
   {
-    test: /\b(experience|intern|work|role|background|iit|ropar|nielit)\b/i,
+    test: /\b(research|interest|robotics|healthcare|llm|agentic)\b/i,
     value:
-      "Bhavya completed a **6-month AI/ML Developer & Research Internship at IIT Ropar × NIELIT Ropar** (Jan–Jul 2026, Grade S) spanning computer vision, healthcare AI, and deep learning deployment.\n<<ACTIONS>> goto:timeline <</ACTIONS>>",
+      "Bhavya researches Generative AI & LLMs, AI in Healthcare, Computer Vision & Deep Learning, Robotics & Intelligent Systems, Agentic & Multimodal AI, and Explainable & Responsible AI.",
+  },
+  {
+    test: /\b(certif|ibm|cisco|thinknext|credly)\b/i,
+    value:
+      "Bhavya holds verified certifications from IBM (Introduction to Large Language Models), Cisco (Python Essentials, Jan 22, 2026), and ThinkNEXT (Basics of Artificial Intelligence, Sep 23, 2025).",
+  },
+  {
+    test: /\b(experience|intern|work|role|background|code metrics|ticsr)\b/i,
+    value:
+      "Bhavya serves as General Secretary of Code Metrics Research Society at TIET (under CSED & DORSP) and previously completed a 6-month AI/ML Developer & Research Internship at IIT Ropar × NIELIT Ropar (Jan–Jul 2026, Grade S).",
   },
 ];
 

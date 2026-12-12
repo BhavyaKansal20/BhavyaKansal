@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  Download,
+  Globe,
+  Linkedin,
+  Mail,
+  Paperclip,
   Send,
+  Sparkles,
   Trash2,
   X,
-  Paperclip,
-  Mail,
-  Globe,
-  Download,
-  Sparkles,
-  Linkedin,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { extractActions, runActions } from "@/lib/aiActions";
@@ -30,11 +30,11 @@ interface Message {
 
 const suggestionPills = [
   "Best AI/ML projects",
-  "Research interests",
+  "Research focus",
   "IIT Ropar internship",
-  "Code Metrics leadership",
-  "Open resume",
-  "How to contact Bhavya",
+  "Code Metrics",
+  "View resume",
+  "Contact",
 ];
 
 function escapeHtml(input: string): string {
@@ -48,7 +48,7 @@ function escapeHtml(input: string): string {
 
 function formatMessageText(rawText: string): string {
   let formatted = escapeHtml(rawText)
-    .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-foreground">$1</strong>')
     .replace(/\*(.*?)\*/g, "<em>$1</em>");
 
   formatted = formatted.replace(/^\s*[-*]\s+(.*?)$/gm, "• $1");
@@ -62,14 +62,16 @@ function formatMessageText(rawText: string): string {
   return formatted;
 }
 
-const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
+const CommandPalette = () => {
   const { setTheme } = useTheme();
-  const [open, setOpen] = useState(defaultOpen);
+  const [open, setOpen] = useState(false);
+  const [isRendered, setIsRendered] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
       sender: "bot",
-      text: "Hello! I'm **AAGNI AI**, Bhavya's portfolio assistant. Ask about his Generative AI, healthcare & robotics research, IIT Ropar internship, live projects, or open his resume directly.",
+      text: "Hello! I'm **AAGNI AI**, Bhavya's portfolio co-pilot. Ask about his Generative AI, healthcare & robotics research, IIT Ropar internship, projects, achievements, or open his resume directly.",
       timestamp: new Date(),
     },
   ]);
@@ -77,6 +79,7 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
   const [aiLoading, setAiLoading] = useState(false);
   const [showAttachMenu, setShowAttachMenu] = useState(false);
 
+  const closeTimerRef = useRef<number | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const attachMenuRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -84,12 +87,6 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, aiLoading]);
-
-  useEffect(() => {
-    if (open) {
-      window.setTimeout(() => inputRef.current?.focus(), 120);
-    }
-  }, [open]);
 
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
@@ -122,14 +119,42 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
     return () => window.removeEventListener("open-command-palette", openHandler as EventListener);
   }, []);
 
+  useEffect(() => {
+    if (open) {
+      if (closeTimerRef.current) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+      setIsRendered(true);
+      setIsClosing(false);
+      window.setTimeout(() => inputRef.current?.focus(), 140);
+      return;
+    }
+
+    if (!isRendered) return;
+
+    setIsClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      setIsRendered(false);
+      setIsClosing(false);
+      closeTimerRef.current = null;
+    }, 220);
+
+    return () => {
+      if (closeTimerRef.current) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+    };
+  }, [open, isRendered]);
+
   const handleSendMessage = async (text: string) => {
     if (!text.trim()) return;
 
-    const messageId = Math.random().toString(36).slice(2, 9);
     const userMsg: Message = {
-      id: messageId,
+      id: Math.random().toString(36).substring(7),
       sender: "user",
-      text: text.trim(),
+      text,
       timestamp: new Date(),
     };
 
@@ -150,7 +175,7 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
       const { text: cleanText, actions } = extractActions(rawResponse);
 
       const botMsg: Message = {
-        id: Math.random().toString(36).slice(2, 9),
+        id: Math.random().toString(36).substring(7),
         sender: "bot",
         text: cleanText || rawResponse,
         timestamp: new Date(),
@@ -164,9 +189,9 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
       setMessages((prev) => [
         ...prev,
         {
-          id: Math.random().toString(36).slice(2, 9),
+          id: Math.random().toString(36).substring(7),
           sender: "bot",
-          text: "I ran into a temporary connection issue. You can still browse all sections or open [Bhavya's Resume](/Bhavya-Kansal-Resume.pdf).",
+          text: "I am having trouble connecting right now. You can reach Bhavya directly at [kansalbhavya27@gmail.com](mailto:kansalbhavya27@gmail.com).",
           timestamp: new Date(),
         },
       ]);
@@ -176,15 +201,20 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
   };
 
   const handleSuggestionClick = (suggestion: string) => {
-    if (suggestion === "Open resume") {
+    if (suggestion === "View resume") {
       window.open("/Bhavya-Kansal-Resume.pdf", "_blank");
       setMessages((prev) => [
         ...prev,
-        { id: `u-${Date.now()}`, sender: "user", text: "Open Bhavya's resume", timestamp: new Date() },
         {
-          id: `b-${Date.now() + 1}`,
+          id: Math.random().toString(36).substring(7),
+          sender: "user",
+          text: "Open Bhavya's resume",
+          timestamp: new Date(),
+        },
+        {
+          id: Math.random().toString(36).substring(7),
           sender: "bot",
-          text: "Opened Bhavya's latest resume in a new tab. You can also [download the PDF directly](/Bhavya-Kansal-Resume.pdf).",
+          text: "Opened Bhavya's resume in a new tab. You can also [download the PDF directly](/Bhavya-Kansal-Resume.pdf).",
           timestamp: new Date(),
         },
       ]);
@@ -199,18 +229,45 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
       setMessages((prev) => [
         ...prev,
         {
-          id: `b-${Date.now()}`,
+          id: Math.random().toString(36).substring(7),
           sender: "bot",
-          text: "Reach Bhavya directly via email:\n• Primary: [kansalbhavya27@gmail.com](mailto:kansalbhavya27@gmail.com)\n• Secondary: [kansalbhavya20@icloud.com](mailto:kansalbhavya20@icloud.com)",
+          text: "Direct Contact:\n• **Primary Email:** [kansalbhavya27@gmail.com](mailto:kansalbhavya27@gmail.com)\n• **Secondary Email:** [kansalbhavya20@icloud.com](mailto:kansalbhavya20@icloud.com)",
           timestamp: new Date(),
         },
       ]);
     } else if (type === "github") {
       window.open("https://github.com/BhavyaKansal20", "_blank");
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Math.random().toString(36).substring(7),
+          sender: "bot",
+          text: "Opened Bhavya's [GitHub profile](https://github.com/BhavyaKansal20) in a new tab.",
+          timestamp: new Date(),
+        },
+      ]);
     } else if (type === "linkedin") {
       window.open("https://www.linkedin.com/in/kansal20", "_blank");
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Math.random().toString(36).substring(7),
+          sender: "bot",
+          text: "Opened Bhavya's [LinkedIn profile](https://www.linkedin.com/in/kansal20) in a new tab.",
+          timestamp: new Date(),
+        },
+      ]);
     } else if (type === "resume") {
       window.open("/Bhavya-Kansal-Resume.pdf", "_blank");
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Math.random().toString(36).substring(7),
+          sender: "bot",
+          text: "Opened [Bhavya's Resume (PDF)](/Bhavya-Kansal-Resume.pdf) in a new tab.",
+          timestamp: new Date(),
+        },
+      ]);
     }
   };
 
@@ -219,31 +276,33 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
       {
         id: "welcome-" + Date.now(),
         sender: "bot",
-        text: "Conversation cleared. Ask me anything about Bhavya's projects, research interests, IIT Ropar internship, or certifications.",
+        text: "Conversation reset. Ask me anything about Bhavya's research interests, IIT Ropar internship, live projects, certifications, or resume.",
         timestamp: new Date(),
       },
     ]);
   };
 
-  if (!open) return null;
+  if (!isRendered) return null;
 
   return (
     <div
       role="dialog"
       aria-label="AAGNI AI Assistant"
-      className="fixed bottom-4 right-3 sm:bottom-24 sm:right-7 z-50 w-[calc(100vw-1.5rem)] sm:w-[420px] h-[78dvh] max-h-[620px] rounded-3xl bg-card/95 border border-border shadow-[0_24px_80px_-16px_rgba(15,23,42,0.35)] dark:shadow-[0_28px_90px_-16px_rgba(0,0,0,0.85)] backdrop-blur-2xl flex flex-col overflow-hidden animate-slide-up"
+      className={`fixed bottom-4 right-3 sm:bottom-24 sm:right-7 z-50 w-[calc(100vw-1.5rem)] sm:w-[420px] h-[78dvh] max-h-[630px] rounded-3xl glass-card premium-panel border border-border shadow-[0_24px_80px_-16px_rgba(15,23,42,0.35)] dark:shadow-[0_28px_90px_-16px_rgba(0,0,0,0.85)] backdrop-blur-2xl flex flex-col overflow-hidden transition-all duration-200 ${
+        isClosing ? "opacity-0 translate-y-4 pointer-events-none" : "animate-slide-up"
+      }`}
     >
       {/* Header */}
-      <div className="px-5 py-3.5 flex items-center justify-between border-b border-border bg-secondary/40">
+      <div className="px-5 py-3.5 flex items-center justify-between border-b border-border/80 bg-secondary/45">
         <div className="flex items-center gap-3">
-          <div className="relative w-9 h-9 rounded-xl bg-foreground text-background flex items-center justify-center shadow-xs">
+          <div className="relative w-9 h-9 rounded-xl bg-foreground text-background flex items-center justify-center shadow-sm">
             <Sparkles className="w-4 h-4 text-accent" />
             <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-card" />
           </div>
           <div>
             <h4 className="text-sm font-bold text-foreground tracking-tight flex items-center gap-2">
               AAGNI AI
-              <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-accent/10 text-accent border border-accent/20">
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-accent/12 text-accent border border-accent/25">
                 Co-pilot
               </span>
             </h4>
@@ -291,9 +350,9 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
           return (
             <div key={msg.id} className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}>
               <div
-                className={`max-w-[86%] rounded-2xl px-4 py-2.5 text-[13.5px] sm:text-sm leading-relaxed ${
+                className={`max-w-[86%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                   isUser
-                    ? "bg-foreground text-background rounded-br-sm"
+                    ? "bg-foreground text-background rounded-br-sm shadow-sm"
                     : "bg-secondary/75 text-foreground border border-border/80 rounded-bl-sm"
                 }`}
               >
@@ -302,8 +361,8 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
                   dangerouslySetInnerHTML={{ __html: formatMessageText(msg.text) }}
                 />
                 <div
-                  className={`mt-1 text-[10px] font-mono ${
-                    isUser ? "text-background/60 text-right" : "text-muted-foreground"
+                  className={`mt-1 text-[10px] tabular-nums ${
+                    isUser ? "text-background/65 text-right" : "text-muted-foreground"
                   }`}
                 >
                   {msg.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
@@ -334,7 +393,7 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
       </div>
 
       {/* Quick Prompts */}
-      <div className="flex gap-1.5 overflow-x-auto px-3.5 py-2.5 border-t border-border/70 bg-secondary/25">
+      <div className="flex flex-wrap gap-1.5 px-3.5 py-2.5 border-t border-border/70 bg-secondary/25">
         {suggestionPills.map((pill) => (
           <button
             key={pill}
@@ -348,7 +407,7 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
       </div>
 
       {/* Composer */}
-      <div className="relative p-3 border-t border-border bg-card flex items-center gap-2">
+      <div className="relative p-3 border-t border-border bg-card/90 flex items-center gap-2">
         <div ref={attachMenuRef} className="relative">
           <button
             type="button"
@@ -407,15 +466,15 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
             e.preventDefault();
             handleSendMessage(inputValue);
           }}
-          className="flex-1 flex items-center bg-secondary/50 border border-border rounded-full px-3.5 py-1.5"
+          className="flex-1 min-w-0 flex items-center bg-secondary/50 border border-border rounded-full px-3.5 py-1.5"
         >
           <input
             ref={inputRef}
             type="text"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Ask about projects, research, or resume..."
-            className="flex-1 bg-transparent text-sm text-foreground focus:outline-none placeholder:text-muted-foreground"
+            placeholder="Ask about Bhavya's work..."
+            className="w-full min-w-0 bg-transparent text-xs sm:text-sm text-foreground focus:outline-none placeholder:text-muted-foreground"
             disabled={aiLoading}
           />
         </form>
@@ -429,7 +488,11 @@ const CommandPalette = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
           }}
           disabled={aiLoading || !inputValue.trim()}
           aria-label="Send message"
-          className="w-9 h-9 rounded-full flex items-center justify-center transition-all flex-shrink-0 bg-foreground text-background disabled:opacity-40 hover:opacity-90"
+          className={`w-9 h-9 rounded-full flex items-center justify-center transition-all flex-shrink-0 ${
+            inputValue.trim()
+              ? "bg-accent text-white hover:opacity-90 shadow-md"
+              : "bg-secondary text-muted-foreground"
+          }`}
         >
           <Send className="w-4 h-4" />
         </button>

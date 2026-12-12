@@ -15,31 +15,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: [
-          "'Plus Jakarta Sans'",
-          "'Inter'",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "'Segoe UI'",
-          "Roboto",
-          "sans-serif",
-        ],
-        display: [
-          "'Plus Jakarta Sans'",
-          "'Inter'",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "sans-serif",
-        ],
-        mono: [
-          "'JetBrains Mono'",
-          "ui-monospace",
-          "SFMono-Regular",
-          "Menlo",
-          "Monaco",
-          "Consolas",
-          "monospace",
-        ],
+        // Preserve Times New Roman everywhere — matching the original visual identity
+        sans: ["'Times New Roman'", "Times", "Baskerville", "Georgia", "serif"],
+        serif: ["'Times New Roman'", "Times", "Baskerville", "Georgia", "serif"],
+        mono: ["'Times New Roman'", "Times", "Georgia", "serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -100,20 +79,36 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        float: {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-16px)" },
+        },
         scroll: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
         "fade-in-up": {
-          "0%": { opacity: "0", transform: "translateY(14px)" },
+          "0%": { opacity: "0", transform: "translateY(16px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
+        aurora: {
+          "0%, 100%": { transform: "translate3d(0,0,0) scale(1)", opacity: "0.6" },
+          "50%": { transform: "translate3d(2%,-2%,0) scale(1.06)", opacity: "0.85" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        scroll: "scroll 32s linear infinite",
-        "fade-in-up": "fade-in-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards",
+        float: "float 4s ease-in-out infinite",
+        "float-sm": "float 1.4s ease-in-out infinite",
+        scroll: "scroll 30s linear infinite",
+        "fade-in-up": "fade-in-up 0.5s ease-out",
+        shimmer: "shimmer 2.5s linear infinite",
+        aurora: "aurora 14s ease-in-out infinite",
       },
     },
   },

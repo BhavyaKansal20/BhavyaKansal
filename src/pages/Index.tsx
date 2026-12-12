@@ -1,69 +1,91 @@
-import { Suspense, lazy, useEffect, useState, useRef } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TechStackScroller from "@/components/TechStackScroller";
 import About from "@/components/About";
 import ResearchInterests from "@/components/ResearchInterests";
-import Timeline from "@/components/Timeline";
-import Projects from "@/components/Projects";
-import Achievements from "@/components/Achievements";
-import Certifications from "@/components/Certifications";
-import FAQ from "@/components/FAQ";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import InteractiveDotGrid from "@/components/InteractiveDotGrid";
 
+// Code-split heavy below-the-fold sections to minimize initial bundle & improve LCP
+const Timeline = lazy(() => import("@/components/Timeline"));
+const Projects = lazy(() => import("@/components/Projects"));
+const Achievements = lazy(() => import("@/components/Achievements"));
+const Certifications = lazy(() => import("@/components/Certifications"));
 const CodingDashboard = lazy(() => import("@/components/CodingDashboard"));
+const FAQ = lazy(() => import("@/components/FAQ"));
+const Contact = lazy(() => import("@/components/Contact"));
+const Footer = lazy(() => import("@/components/Footer"));
 
-const DashboardFallback = () => (
-  <section id="coding" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-    <div className="max-w-7xl mx-auto">
-      <div className="surface-card rounded-3xl p-8 sm:p-12 animate-pulse">
-        <div className="h-4 w-40 rounded bg-muted mb-4" />
-        <div className="h-8 w-72 rounded bg-muted mb-8" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="h-36 rounded-2xl bg-muted/60" />
-          <div className="h-36 rounded-2xl bg-muted/60" />
-          <div className="h-36 rounded-2xl bg-muted/60" />
-        </div>
-      </div>
-    </div>
-  </section>
-);
+const SectionFallback = () => <div className="py-16 bg-transparent" aria-hidden="true" />;
 
 const Index = () => {
-  // Handle hash navigation when component mounts
   useEffect(() => {
     const hash = window.location.hash;
     if (hash) {
-      const element = document.querySelector(hash);
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      }
+      const scrollWhenReady = () => {
+        const element = document.querySelector(hash);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      };
+      const t1 = window.setTimeout(scrollWhenReady, 150);
+      const t2 = window.setTimeout(scrollWhenReady, 600);
+      return () => {
+        window.clearTimeout(t1);
+        window.clearTimeout(t2);
+      };
     }
   }, []);
 
   return (
-    <div className="relative min-h-screen flex flex-col">
-      <div className="site-backdrop" aria-hidden="true" />
+    <div className="bg-background min-h-screen flex flex-col">
       <Navbar />
-      <main id="main-content" className="flex-grow relative z-10">
+      <main className="flex-grow relative z-10 bg-background shadow-[0_20px_50px_rgba(0,0,0,0.42)] rounded-b-[2.5rem] sm:rounded-b-[3rem] overflow-x-clip">
+        {/* Interactive Dot-Matrix Background (Cursor Spotlight + Repel + Water Ripple) */}
+        <div
+          aria-hidden="true"
+          className="sticky top-0 h-screen -mb-[100vh] w-full z-0 pointer-events-none overflow-hidden"
+        >
+          <InteractiveDotGrid />
+        </div>
+
         <Hero />
         <TechStackScroller />
         <About />
         <ResearchInterests />
-        <Timeline />
-        <Projects />
-        <Achievements />
-        <Certifications />
-        <Suspense fallback={<DashboardFallback />}>
+
+        <Suspense fallback={<SectionFallback />}>
+          <Timeline />
+        </Suspense>
+
+        <Suspense fallback={<SectionFallback />}>
+          <Projects />
+        </Suspense>
+
+        <Suspense fallback={<SectionFallback />}>
+          <Achievements />
+        </Suspense>
+
+        <Suspense fallback={<SectionFallback />}>
+          <Certifications />
+        </Suspense>
+
+        <Suspense fallback={<SectionFallback />}>
           <CodingDashboard />
         </Suspense>
-        <FAQ />
-        <Contact />
+
+        <Suspense fallback={<SectionFallback />}>
+          <FAQ />
+        </Suspense>
+
+        <Suspense fallback={<SectionFallback />}>
+          <Contact />
+        </Suspense>
       </main>
-      <Footer />
+
+      <Suspense fallback={<div className="h-40 bg-[#0a0a0a]" />}>
+        <Footer />
+      </Suspense>
     </div>
   );
 };

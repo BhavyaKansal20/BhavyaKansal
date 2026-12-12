@@ -1,53 +1,79 @@
+import { useEffect, useState, useRef } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useTiltCard } from "@/hooks/useTiltCard";
+
+const CountValue = ({ target, suffix = "", visible }: { target: number; suffix?: string; visible: boolean }) => {
+  const [val, setVal] = useState(0);
+  const raf = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!visible) return;
+    const start = performance.now();
+    const duration = 900;
+    const step = (ts: number) => {
+      const p = Math.min((ts - start) / duration, 1);
+      setVal(Math.round(p * target));
+      if (p < 1) raf.current = requestAnimationFrame(step);
+    };
+    raf.current = requestAnimationFrame(step);
+    return () => {
+      if (raf.current) cancelAnimationFrame(raf.current);
+    };
+  }, [visible, target]);
+
+  return (
+    <>
+      {val}
+      {suffix}
+    </>
+  );
+};
 
 const About = () => {
   const { ref: aboutRef, isVisible: aboutVisible } = useScrollAnimation();
-
-  const stats = [
-    { value: "1+", label: "Years Experience" },
-    { value: "12+", label: "Systems Shipped" },
-    { value: "6 Mo", label: "IIT Ropar Internship" },
-    { value: "500+", label: "Community Impact" },
-  ];
+  const tilt = useTiltCard();
 
   const skillGroups = [
     {
-      title: "Languages",
-      items: ["Python (Expert)", "HTML/CSS/JS", "TypeScript", "Java (Intermediate)", "SQL"],
+      title: "Languages & Foundations",
+      items: ["Python (Expert)", "HTML/CSS/JS", "TypeScript", "Java (Intermediate)", "SQL", "C++"],
     },
     {
-      title: "ML / DL & GenAI",
+      title: "ML / DL & Architectures",
       items: [
-        "PyTorch",
         "TensorFlow",
         "Keras",
+        "PyTorch",
         "Scikit-learn",
         "XGBoost",
         "OpenCV",
         "MediaPipe",
+        "CNN",
+        "MobileNetV2",
+        "EfficientNet-B0",
+        "LSTM / BiLSTM",
+        "GANs",
+        "Transformers",
+      ],
+    },
+    {
+      title: "NLP, GenAI & Data",
+      items: [
         "LLM Fine-Tuning",
         "PEFT / LoRA",
         "RAG Pipelines",
-        "ReAct Agents",
-      ],
-    },
-    {
-      title: "Architectures & Data",
-      items: [
-        "CNNs",
-        "EfficientNet",
-        "MobileNetV2",
-        "LSTM / BiLSTM",
-        "Transformers",
-        "GANs",
-        "GradCAM (XAI)",
+        "ReAct Agent Patterns",
+        "HuggingFace",
+        "LangChain",
         "Pandas",
         "NumPy",
         "Matplotlib",
+        "Seaborn",
+        "EDA",
       ],
     },
     {
-      title: "Full-Stack & Deployment",
+      title: "Web, Databases & Cloud",
       items: [
         "FastAPI",
         "Flask",
@@ -56,80 +82,91 @@ const About = () => {
         "PostgreSQL",
         "Prisma",
         "MongoDB",
-        "Docker",
+        "SQLite",
         "Hugging Face Spaces",
-        "Google Cloud",
-        "Vercel",
         "Render",
+        "Vercel",
+        "Docker",
+        "Google Cloud",
+        "Git",
       ],
     },
   ];
 
+  const stats = [
+    { target: 1, suffix: "+", label: "Years Experience" },
+    { target: 12, suffix: "+", label: "Projects Shipped" },
+    { target: 6, suffix: " Mo", label: "IIT Ropar Research" },
+    { target: 500, suffix: "+", label: "Students Engaged" },
+  ];
+
   return (
-    <section id="about" ref={aboutRef} className="py-16 sm:py-24 relative">
+    <section id="about" ref={aboutRef} className="py-20 sm:py-24 bg-transparent relative overflow-hidden">
+      <div className="aurora-bg" aria-hidden />
       <div className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
-        {/* Header */}
-        <div className={`mb-10 sm:mb-14 ${aboutVisible ? "scroll-animate" : "opacity-0"}`}>
+        {/* Editorial header */}
+        <div className={`mb-12 sm:mb-16 ${aboutVisible ? "scroll-animate" : "opacity-0"}`}>
           <span className="eyebrow">About Me</span>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-4">
-            <h2 className="display-heading text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
-              Bhavya Kansal
-            </h2>
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-border text-xs font-semibold text-foreground shadow-xs">
-                <img
-                  src="/tiet_logo.png"
-                  alt="TIET Logo"
-                  loading="lazy"
-                  className="w-4 h-4 object-contain"
-                />
-                B.E. DS&amp;AI · TIET Patiala
+          <div className="flex items-end justify-between gap-6 flex-wrap mt-5">
+            <div className="flex items-end gap-5 flex-wrap">
+              <h2 className="display-heading text-[2.45rem] sm:text-5xl md:text-7xl font-bold whitespace-nowrap tracking-tight">
+                Bhavya Kansal
+              </h2>
+              <div className="pb-1.5">
+                <p className="text-base text-foreground/85 font-semibold">
+                  Multidisciplinary AI Researcher &amp; Developer · B.E. DS&amp;AI, TIET
+                </p>
+                <p className="text-sm text-muted-foreground">Patiala, Punjab, India</p>
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-border text-xs font-semibold text-foreground shadow-xs">
-                <img
-                  src="/multimodex-logo.png"
-                  alt="MultiModex AI"
-                  loading="lazy"
-                  className="w-4 h-4 rounded-sm object-cover"
-                />
-                Founder · MultiModex AI
+            </div>
+
+            {/* Subtle clay/glass affiliation crests */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="clay-well inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border/80 text-xs font-semibold text-foreground">
+                <img src="/tiet_logo.png" alt="TIET" loading="lazy" className="w-4 h-4 object-contain" />
+                <span>TIET Patiala</span>
+              </div>
+              <div className="clay-well inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border/80 text-xs font-semibold text-foreground">
+                <img src="/multimodex-logo.png" alt="MultiModex AI" loading="lazy" className="w-4 h-4 rounded-sm object-contain" />
+                <span>MultiModex AI Founder</span>
+              </div>
+              <div className="clay-well inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border/80 text-xs font-semibold text-foreground">
+                <img src="/codemetrics-logo.webp" alt="Code Metrics" loading="lazy" className="w-4 h-4 rounded-sm object-contain" />
+                <span>General Secretary</span>
               </div>
             </div>
           </div>
-          <div className="section-rule mt-6" />
+          <div className="section-rule mt-8" />
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           {/* Left — Bio */}
-          <div className={`lg:col-span-6 space-y-6 ${aboutVisible ? "scroll-animate scroll-animate-delay-1" : "opacity-0"}`}>
-            <div className="space-y-4 text-[15px] sm:text-base text-muted-foreground leading-relaxed">
-              <p>
+          <div className={`space-y-7 ${aboutVisible ? "scroll-animate scroll-animate-delay-1" : "opacity-0"}`}>
+            <div className="space-y-4 text-base sm:text-[17px] text-muted-foreground leading-relaxed">
+              <p style={{ textAlign: "justify" }}>
                 I'm an undergraduate student pursuing a{" "}
                 <span className="text-foreground font-semibold">
                   Bachelor of Engineering in Data Science and Artificial Intelligence
                 </span>{" "}
                 at Thapar Institute of Engineering and Technology, Patiala.
               </p>
-              <p>
+              <p style={{ textAlign: "justify" }}>
                 My journey in technology has been driven by a consistent interest: understanding how
                 intelligent systems work and figuring out how to make them useful beyond experimentation.
               </p>
-              <p>
-                I previously completed a{" "}
+              <p style={{ textAlign: "justify" }}>
+                I previously completed a six-month{" "}
                 <span className="text-foreground font-semibold">
-                  six-month AI/ML Developer and Research Internship at IIT Ropar in collaboration with NIELIT Ropar
+                  AI/ML Developer and Research Internship at IIT Ropar in collaboration with NIELIT Ropar
                 </span>
                 , where I worked on applied AI projects involving computer vision, healthcare applications,
                 classification, image restoration, gesture recognition, and intelligent systems.
               </p>
-              <p>
-                Today, my interests span{" "}
-                <span className="text-foreground font-semibold">
-                  Generative AI, Large Language Models, agentic frameworks, multimodal intelligence,
-                  explainable AI, and robotics
-                </span>.
+              <p style={{ textAlign: "justify" }}>
+                Today, my interests span Generative AI, Large Language Models, agentic frameworks,
+                multimodal intelligence, explainable AI, and robotics.
               </p>
-              <p>
+              <p style={{ textAlign: "justify" }}>
                 Alongside academics and research, I founded{" "}
                 <span className="text-foreground font-semibold">MultiModex AI</span>, an initiative focused on
                 building intelligent AI-powered products. I also serve as the{" "}
@@ -138,52 +175,71 @@ const About = () => {
                 </span>
                 , contributing to technical initiatives and the student developer ecosystem.
               </p>
-              <p className="text-foreground font-medium">
+              <p style={{ textAlign: "justify" }}>
                 I enjoy working at the intersection of research, engineering, and product development — where
                 ideas become systems people can actually use.
               </p>
             </div>
 
             {/* Stat tiles */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              {stats.map((s) => (
-                <div key={s.label} className="stat-tile text-center p-4 rounded-2xl">
-                  <p className="text-2xl sm:text-3xl font-extrabold text-foreground tabular-nums">{s.value}</p>
-                  <p className="text-[11px] text-muted-foreground mt-1 font-medium">{s.label}</p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-1">
+              {stats.map((s, i) => (
+                <div
+                  key={s.label}
+                  className={`stat-tile text-center p-4 rounded-2xl ${
+                    aboutVisible ? `scroll-animate scroll-animate-delay-${Math.min(i + 2, 5)}` : "opacity-0"
+                  }`}
+                >
+                  <p className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums">
+                    <CountValue target={s.target} suffix={s.suffix} visible={aboutVisible} />
+                  </p>
+                  <p className="text-[11px] text-muted-foreground mt-1 uppercase tracking-wider font-medium">
+                    {s.label}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right — Tech Arsenal */}
+          {/* Right — Tech Arsenal (3D tilt liquid glass) */}
           <div
-            className={`lg:col-span-6 surface-card rounded-3xl p-6 sm:p-8 ${
+            ref={tilt.cardRef}
+            onMouseMove={tilt.onMouseMove}
+            onMouseLeave={tilt.onMouseLeave}
+            onClick={(e) => {
+              const rect = tilt.cardRef.current?.getBoundingClientRect();
+              if (!rect || !tilt.cardRef.current) return;
+              const ripple = document.createElement("div");
+              ripple.className = "card-ripple-effect";
+              ripple.style.left = `${e.clientX - rect.left}px`;
+              ripple.style.top = `${e.clientY - rect.top}px`;
+              tilt.cardRef.current.appendChild(ripple);
+              setTimeout(() => ripple.remove(), 650);
+            }}
+            className={`glass-card rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden ${
               aboutVisible ? "scroll-animate scroll-animate-delay-2" : "opacity-0"
             }`}
           >
+            <div ref={tilt.spotRef} className="card-spotlight" />
+
             <div className="flex items-center justify-between mb-6">
-              <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-foreground">Technical Arsenal</h3>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Core languages, ML frameworks &amp; production infrastructure
-                </p>
-              </div>
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-accent/10 text-accent border border-accent/20">
-                Full-Stack AI
+              <h3 className="text-2xl font-bold">Tech Arsenal</h3>
+              <span className="text-[11px] uppercase tracking-[0.2em] text-accent font-semibold">
+                Full Lifecycle Stack
               </span>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-6">
               {skillGroups.map((group) => (
                 <div key={group.title}>
-                  <h4 className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-2.5 font-bold">
+                  <h4 className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-3 font-semibold">
                     {group.title}
                   </h4>
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {group.items.map((skill) => (
                       <span
                         key={skill}
-                        className="tech-chip px-3 py-1 bg-secondary/75 hover:bg-secondary text-foreground rounded-lg text-xs sm:text-[13px] font-medium border border-border/80 hover:border-accent/40"
+                        className="tech-chip px-3 py-1.5 bg-white/85 dark:bg-white/5 text-foreground rounded-full text-xs sm:text-sm font-medium border border-border hover:border-accent/60"
                       >
                         {skill}
                       </span>

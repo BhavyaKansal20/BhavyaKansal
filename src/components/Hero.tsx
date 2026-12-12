@@ -1,179 +1,182 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Download, Github, Linkedin, Sparkles } from "lucide-react";
+import { ArrowRight, Download, Sparkles } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useTiltCard } from "@/hooks/useTiltCard";
 
 const Hero = () => {
-  const specializations = [
-    "Generative AI in Healthcare & Robotics",
-    "LLMs & Agentic Frameworks",
-    "Computer Vision & Deep Learning",
-  ];
+  const { ref: heroRef, isVisible: heroVisible } = useScrollAnimation();
+  const portraitTilt = useTiltCard(5);
 
-  const proofPoints = [
-    { label: "TIET Patiala", sub: "B.E. Data Science & AI" },
-    { label: "IIT Ropar × NIELIT", sub: "6-Mo AI/ML Research Intern" },
-    { label: "MultiModex AI", sub: "Founder" },
-    { label: "Code Metrics Society", sub: "General Secretary" },
+  const domainTracks = [
+    {
+      label: "Generative AI in Healthcare & Robotics",
+      dotClass: "bg-emerald-500",
+    },
+    {
+      label: "LLMs & Agentic Frameworks",
+      dotClass: "bg-indigo-500",
+    },
   ];
 
   return (
     <section
       id="hero"
-      className="relative overflow-hidden pt-24 sm:pt-28 pb-14 sm:pb-20"
+      ref={heroRef}
+      className="min-h-[88vh] bg-transparent relative overflow-hidden pt-24 sm:pt-24 pb-14 sm:pb-16"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Content */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Domain Positioning Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-accent/25 bg-accent/8 dark:bg-accent/15 text-accent text-xs font-semibold tracking-wide">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" />
-              <span>Multidisciplinary AI Researcher &amp; Developer · Patiala, India</span>
-            </div>
+      {/* Decorative floating blobs — GPU-composited CSS transforms */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-6 sm:left-10 w-24 h-24 rounded-full bg-indigo-400/20 blur-2xl animate-float" />
+        <div
+          className="absolute top-36 right-8 sm:right-20 w-36 h-36 rounded-full bg-sky-400/20 blur-3xl animate-float"
+          style={{ animationDelay: "1s" }}
+        />
+        <div
+          className="absolute bottom-28 left-1/4 w-28 h-28 rounded-full bg-violet-400/18 blur-2xl animate-float"
+          style={{ animationDelay: "2s" }}
+        />
+        <div
+          className="absolute top-1/3 right-1/3 w-20 h-20 rounded-full bg-cyan-400/20 blur-xl animate-float"
+          style={{ animationDelay: "0.5s" }}
+        />
+      </div>
 
-            {/* Display Headline */}
-            <div className="space-y-4">
-              <h1 className="display-heading text-[2.1rem] leading-[1.08] sm:text-5xl xl:text-[3.5rem] font-extrabold tracking-tight">
-                Multidisciplinary AI Researcher &amp;{" "}
-                <span className="text-accent">Developer</span>.
-              </h1>
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-10 items-center relative z-10">
+        {/* Command palette hint */}
+        <div className="absolute top-0.5 right-6 z-20 hidden sm:block">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+            className="glass-card px-4 py-2 rounded-full text-sm font-medium text-foreground/90 hover:text-foreground transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-accent" />
+            <span>
+              Press{" "}
+              <kbd className="px-2 py-0.5 mx-1 bg-secondary border border-border rounded text-xs font-semibold">
+                Ctrl+K
+              </kbd>{" "}
+              to open the AI assistant
+            </span>
+          </button>
+        </div>
 
-              {/* Specialization Track Pills */}
-              <div className="flex flex-wrap gap-2 pt-1">
-                {specializations.map((item) => (
-                  <span
-                    key={item}
-                    className="inline-flex items-center px-3 py-1 rounded-lg text-xs sm:text-[13px] font-semibold bg-card border border-border text-foreground shadow-xs"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Core Narrative */}
-            <div className="space-y-3.5 text-[15px] sm:text-[17px] text-muted-foreground leading-relaxed max-w-2xl">
-              <p>
-                I’m <span className="text-foreground font-semibold">Bhavya Kansal</span> — a
-                multidisciplinary AI researcher and developer focused on Generative AI, healthcare
-                intelligence, computer vision, robotics, and agentic systems.
-              </p>
-              <p>
-                I work across the entire engineering lifecycle — from exploring research ideas and
-                designing ML architectures to building, integrating, deploying, and evaluating
-                real-world AI applications.
-              </p>
-            </div>
-
-            {/* Primary Actions */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Button
-                size="lg"
-                className="rounded-full gap-2 px-6 sm:px-7 py-5.5 text-sm sm:text-base font-semibold bg-foreground text-background hover:opacity-90 shadow-md transition-all"
-                onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-              >
-                Explore Projects
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-
-              <Button
-                size="lg"
-                variant="outline"
-                className="rounded-full gap-2 px-6 sm:px-7 py-5.5 text-sm sm:text-base font-semibold border-border bg-card/80 hover:bg-secondary text-foreground transition-all"
-                onClick={() => window.open("/Bhavya-Kansal-Resume.pdf", "_blank")}
-              >
-                View Resume
-                <Download className="w-4 h-4" />
-              </Button>
-
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
-                className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold text-muted-foreground hover:text-foreground border border-border/80 bg-card/60 hover:bg-card transition-colors"
-                aria-label="Ask AAGNI AI assistant"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-accent" />
-                <span>Ask AI</span>
-                <kbd className="px-1.5 py-0.5 rounded bg-secondary text-[10px] font-mono border border-border">
-                  Ctrl+K
-                </kbd>
-              </button>
-            </div>
-
-            {/* Compact Institutional Proof Strip + Social Icons */}
-            <div className="pt-4 border-t border-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-6 gap-y-2">
-                {proofPoints.map((pt) => (
-                  <div key={pt.label} className="leading-tight">
-                    <p className="text-xs font-bold text-foreground">{pt.label}</p>
-                    <p className="text-[11px] text-muted-foreground">{pt.sub}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-2 flex-shrink-0">
-                <a
-                  href="https://github.com/BhavyaKansal20"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub profile"
-                  className="w-9 h-9 rounded-full border border-border bg-card hover:border-accent/40 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/kansal20"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn profile"
-                  className="w-9 h-9 rounded-full border border-border bg-card hover:border-accent/40 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://g.dev/kansalbhavya20"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Google Developer profile"
-                  className="px-3 h-9 rounded-full border border-border bg-card hover:border-accent/40 flex items-center justify-center text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  g.dev
-                </a>
-              </div>
-            </div>
+        {/* Left content */}
+        <div className={`space-y-6 sm:space-y-7 ${heroVisible ? "scroll-animate" : "opacity-0"}`}>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="eyebrow">Portfolio — Bhavya Kansal</span>
           </div>
 
-          {/* Right Content — Editorial Portrait Card */}
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-[440px] lg:max-w-none rounded-3xl p-2 bg-card border border-border shadow-[0_20px_50px_-18px_rgba(15,23,42,0.18)] dark:shadow-[0_28px_60px_-20px_rgba(0,0,0,0.75)] group">
-              <div className="relative rounded-2xl overflow-hidden bg-slate-900">
-                <img
-                  src="/Bhavya-Kansal-PFP.jpg?v=20261213"
-                  alt="Bhavya Kansal — AI/ML Engineer & Researcher"
-                  loading="eager"
-                  decoding="async"
-                  width={1100}
-                  height={1100}
-                  {...({ fetchpriority: "high" } as Record<string, string>)}
-                  className="w-full h-[320px] sm:h-[420px] lg:h-[490px] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                />
+          {/* Domain positioning tracks with clay/glass luster */}
+          <div className="flex flex-wrap gap-2">
+            {domainTracks.map((track) => (
+              <span
+                key={track.label}
+                className="clay-well inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold text-foreground border border-border/80"
+              >
+                <span className={`w-2 h-2 rounded-full ${track.dotClass} animate-pulse flex-shrink-0`} />
+                {track.label}
+              </span>
+            ))}
+          </div>
 
-                {/* Clean bottom readability scrim */}
-                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent pointer-events-none" />
+          <h1 className="text-[2.2rem] leading-[1.06] sm:text-5xl md:text-[3.4rem] font-bold tracking-tight">
+            <span className="display-heading">MultiDisciplinary </span>
+            <span className="gradient-text">AI Researcher</span>
+            <span className="display-heading">
+              {" "}
+              &amp; Developer — Generative AI, Healthcare, Robotics &amp; Agentic LLMs.
+            </span>
+          </h1>
 
-                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-white">
-                  <div>
-                    <p className="text-sm sm:text-base font-semibold tracking-tight text-white">
-                      AI/ML · Research &amp; Collaborations
-                    </p>
-                    <p className="text-xs text-slate-300 mt-0.5">
-                      Building production AI systems at TIET &amp; MultiModex AI
-                    </p>
-                  </div>
-                  <span className="text-xs text-white/90 whitespace-nowrap font-medium bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
-                    जय श्री राम 🙏❤️
-                  </span>
-                </div>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed" style={{ textAlign: "justify" }}>
+            I’m <span className="text-foreground font-semibold">Bhavya Kansal</span> — a multidisciplinary
+            AI researcher and developer focused on Generative AI, healthcare intelligence, computer
+            vision, robotics, and agentic systems.
+          </p>
+
+          <p className="text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed" style={{ textAlign: "justify" }}>
+            I work across the entire engineering lifecycle — from exploring research ideas and designing
+            ML architectures to building, integrating, deploying, and evaluating real-world AI applications.
+          </p>
+
+          <div className="flex flex-wrap gap-3.5 sm:gap-4 pt-1">
+            <Button
+              size="lg"
+              className="rounded-full gap-2 px-7 sm:px-8 py-6 text-sm sm:text-base font-medium shadow-lg shadow-indigo-500/15 hover:shadow-xl hover:shadow-indigo-500/25 transition-all"
+              onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+            >
+              View my work
+              <ArrowRight className="w-5 h-5" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="rounded-full gap-2 px-7 sm:px-8 py-6 text-sm sm:text-base font-medium border-2 border-foreground/80 bg-card/60 backdrop-blur-md hover:bg-foreground hover:text-background transition-all"
+              onClick={() => window.open("/Bhavya-Kansal-Resume.pdf", "_blank")}
+            >
+              View Resume
+              <Download className="w-5 h-5" />
+            </Button>
+          </div>
+        </div>
+
+        {/* Right content — profile image with orbiting liquid-glass halo & 3D tilt */}
+        <div
+          className={`relative mt-6 lg:mt-6 ${heroVisible ? "scroll-animate scroll-animate-delay-2" : "opacity-0"}`}
+        >
+          {/* Unique Hero Orbital Aura behind portrait */}
+          <div
+            aria-hidden="true"
+            className="hidden sm:block absolute -inset-4 rounded-[2.25rem] border border-dashed border-accent/25 pointer-events-none animate-slow-orbit opacity-50"
+          />
+
+          <div
+            ref={portraitTilt.cardRef}
+            onMouseMove={portraitTilt.onMouseMove}
+            onMouseLeave={portraitTilt.onMouseLeave}
+            className="glass-card relative rounded-3xl overflow-hidden shadow-2xl group foil-sweep"
+          >
+            <div ref={portraitTilt.spotRef} className="card-spotlight" />
+
+            <div className="rounded-3xl p-1.5 bg-white/75 dark:bg-black/30 relative">
+              <img
+                src="/Bhavya-Kansal-PFP.jpg?v=20260509"
+                alt="Bhavya Kansal — Multidisciplinary AI Researcher & Developer"
+                loading="eager"
+                decoding="async"
+                {...({ fetchpriority: "high" } as Record<string, string>)}
+                className="w-full h-[360px] sm:h-[480px] md:h-[540px] object-cover object-top rounded-2xl transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              {/* Bottom legibility gradient & caption anchored over portrait frame */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-1.5 bottom-1.5 h-40 rounded-b-2xl bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-10"
+              />
+              <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 rounded-2xl p-4 sm:p-5 text-white z-20 pointer-events-none">
+                <p className="text-base sm:text-lg font-semibold text-white drop-shadow-sm">
+                  Generative AI · Healthcare &amp; Robotics · LLMs
+                </p>
+                <p className="text-xs sm:text-sm text-white/90 mt-1.5">जय श्री राम 🙏❤️</p>
               </div>
+              {/* Dark-mode vignette */}
+              <div
+                className="absolute inset-0 rounded-2xl pointer-events-none hidden dark:block"
+                style={{
+                  background:
+                    "radial-gradient(circle at center, transparent 35%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.45) 100%)",
+                }}
+              />
+              {/* Light-mode subtle highlight */}
+              <div
+                className="absolute inset-0 rounded-2xl pointer-events-none block dark:hidden"
+                aria-hidden
+                style={{
+                  background:
+                    "radial-gradient(circle at 62% 34%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.28) 10%, transparent 28%)",
+                  mixBlendMode: "screen",
+                  opacity: 0.22,
+                }}
+              />
             </div>
           </div>
         </div>

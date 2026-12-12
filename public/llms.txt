@@ -8,15 +8,15 @@ Bhavya Kansal is a Multidisciplinary AI Researcher & Developer focused on Genera
 - Name: Bhavya Kansal
 - Role: Multidisciplinary AI Researcher & Developer | Founder at MultiModex AI
 - Education: B.E. in Data Science & Artificial Intelligence, Thapar Institute of Engineering and Technology (TIET), Patiala
-- Experience: AI/ML Developer & Research Intern at IIT Ropar × NIELIT Ropar (Jan–Jul 2026); General Secretary at Code Metrics Research Society (TIET, CSED & DORSP); Summer Trainee at TIET
-- Focus: Generative AI, Large Language Models (LLMs), Agentic AI Frameworks, Healthcare AI, Computer Vision, Robotics Simulation, Explainable AI
+- Experience: AI/ML Developer & Research Intern at IIT Ropar × NIELIT Ropar (Jan–Jul 2026); General Secretary at Code Metrics Research Society (TIET, CSED & DORSP); Summer Trainee at Thapar Polytechnic College
+- Focus: Generative AI, Large Language Models (LLMs), Agentic AI Frameworks, Healthcare AI, Computer Vision, Robotics, Explainable AI
 
 ## Official Links
 - Website: https://bhavyakansal.dev/
 - GitHub: https://github.com/BhavyaKansal20
 - LinkedIn: https://www.linkedin.com/in/kansal20
 - Google Developer Profile: https://g.dev/kansalbhavya20
-- LeetCode: https://leetcode.com/u/bhavyakansal20/
+- LeetCode: https://leetcode.com/u/BhavyaKansal20/
 - Resume: https://bhavyakansal.dev/Bhavya-Kansal-Resume.pdf
 - Contact: mailto:kansalbhavya27@gmail.com
 

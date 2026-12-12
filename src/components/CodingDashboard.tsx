@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, useRef } from "react";
 import { useTheme } from "next-themes";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useTiltCard } from "@/hooks/useTiltCard";
 import {
   PieChart,
   Pie,
@@ -13,7 +14,7 @@ import {
   YAxis,
   Tooltip,
 } from "recharts";
-import { Github, Code2, Calendar, Award, Star, TrendingUp, Target, ExternalLink } from "lucide-react";
+import { Github, Code2, Calendar, Award, Star, TrendingUp, Target } from "lucide-react";
 
 type ContributionDay = { date: string; count: number };
 
@@ -49,29 +50,19 @@ const GoogleIcon = () => (
   </svg>
 );
 
-const PlatformLink = ({
-  name,
-  url,
-  user,
-  icon,
-}: {
-  name: string;
-  url: string;
-  user: string;
-  icon: React.ReactNode;
-}) => (
+const PlatformLink = ({ name, url, user, icon }: { name: string; url: string; user: string; icon: React.ReactNode }) => (
   <a
     href={url}
     target="_blank"
     rel="noopener noreferrer"
-    className="surface-card inline-flex items-center gap-3 px-4 py-2.5 rounded-xl hover:-translate-y-0.5 transition-all"
+    className="group glass-card inline-flex items-center gap-3 hover:-translate-y-1 transition-all px-4 py-2.5 rounded-xl"
   >
-    <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-secondary border border-border">
+    <div className="clay-well flex items-center justify-center w-9 h-9 rounded-lg border border-border/70">
       {icon}
     </div>
     <div className="flex flex-col leading-tight text-left">
       <span className="text-sm font-semibold text-foreground">{name}</span>
-      <span className="text-xs text-muted-foreground font-mono">{user}</span>
+      <span className="text-xs text-muted-foreground">{user}</span>
     </div>
   </a>
 );
@@ -84,12 +75,12 @@ const renderActiveShape = (props: any) => {
       <Sector
         cx={cx}
         cy={cy}
-        innerRadius={Math.max(8, innerRadius - 3)}
-        outerRadius={outerRadius + 6}
+        innerRadius={Math.max(8, innerRadius - 4)}
+        outerRadius={outerRadius + 7}
         startAngle={startAngle}
         endAngle={endAngle}
         fill={fill}
-        stroke="rgba(0,0,0,0.12)"
+        stroke="rgba(128,128,128,0.25)"
       />
     </g>
   );
@@ -100,22 +91,9 @@ const CustomPieTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
     const p = payload[0];
     return (
-      <div className="bg-popover border border-border text-sm rounded-xl px-3 py-2 shadow-lg text-popover-foreground">
-        <div className="font-bold">{p.name}</div>
-        <div className="text-xs text-muted-foreground">{p.value} problems solved</div>
-      </div>
-    );
-  }
-  return null;
-};
-
- 
-const RatingTooltip = ({ active, payload }: any) => {
-  if (active && payload?.length) {
-    return (
-      <div className="bg-popover border border-border rounded-xl px-3 py-2 text-xs text-popover-foreground shadow-lg">
-        <p className="font-bold text-sm">{payload[0].value}</p>
-        <p className="text-muted-foreground">{payload[0].payload.label}</p>
+      <div className="bg-popover border border-border text-sm rounded-xl px-3 py-2 shadow-xl text-popover-foreground">
+        <div className="font-bold text-base">{p.name}</div>
+        <div className="text-muted-foreground">{p.value} questions</div>
       </div>
     );
   }
@@ -123,17 +101,30 @@ const RatingTooltip = ({ active, payload }: any) => {
 };
 
 const AnimatedCount = ({ target, isVisible }: { target: number; isVisible: boolean }) => {
-  const [val, setVal] = useState(0);
+  const [val, setVal] = useState(target);
   const raf = useRef<number>();
+  const currentRef = useRef(target);
 
   useEffect(() => {
-    if (!isVisible || target === 0) return;
+    if (!isVisible) return;
+    if (target === currentRef.current) {
+      setVal(target);
+      return;
+    }
+    const from = currentRef.current;
     const start = performance.now();
-    const duration = 700;
+    const duration = 420;
     const step = (ts: number) => {
       const p = Math.min((ts - start) / duration, 1);
-      setVal(Math.round(p * target));
-      if (p < 1) raf.current = requestAnimationFrame(step);
+      const nextVal = Math.round(from + p * (target - from));
+      currentRef.current = nextVal;
+      setVal(nextVal);
+      if (p < 1) {
+        raf.current = requestAnimationFrame(step);
+      } else {
+        currentRef.current = target;
+        setVal(target);
+      }
     };
     raf.current = requestAnimationFrame(step);
     return () => {
@@ -144,24 +135,74 @@ const AnimatedCount = ({ target, isVisible }: { target: number; isVisible: boole
   return <>{val}</>;
 };
 
-async function fetchWithTimeout(url: string, timeoutMs = 4000) {
-  const controller = new AbortController();
-  const id = window.setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { cache: "no-store", signal: controller.signal });
-  } finally {
-    window.clearTimeout(id);
+ 
+const RatingTooltip = ({ active, payload }: any) => {
+  if (active && payload?.length) {
+    return (
+      <div className="bg-popover border border-border rounded-xl px-3 py-2 text-xs text-popover-foreground shadow-xl">
+        <p className="font-bold text-base">{payload[0].value}</p>
+        <p className="text-muted-foreground">{payload[0].payload.label}</p>
+      </div>
+    );
   }
-}
+  return null;
+};
+
+const StatCard = ({
+  label,
+  value,
+  text,
+  sub,
+  icon,
+  isVisible,
+  revealStage,
+  delayIdx,
+}: {
+  label: string;
+  value: number | null;
+  text?: string;
+  sub: string;
+  icon: React.ReactNode;
+  isVisible: boolean;
+  revealStage: number;
+  delayIdx: number;
+}) => {
+  const tilt = useTiltCard(7);
+  return (
+    <div
+      ref={tilt.cardRef}
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={tilt.onMouseLeave}
+      className={`glass-card rounded-2xl p-5 flex flex-col justify-between transition-colors relative overflow-hidden ${
+        revealStage >= 2 ? "scroll-animate" : "opacity-0"
+      }`}
+      style={revealStage >= 2 ? { animationDelay: `${delayIdx * 65}ms` } : undefined}
+    >
+      <div className="card-spotlight" ref={tilt.spotRef} />
+      <div className="flex items-center justify-between mb-2 relative z-10">
+        <p className="text-xs text-muted-foreground font-semibold">{label}</p>
+        {icon}
+      </div>
+      {text ? (
+        <p className="text-base sm:text-lg font-bold text-foreground leading-snug break-words relative z-10">{text}</p>
+      ) : (
+        <p className="text-3xl font-bold text-foreground relative z-10 tabular-nums">
+          <AnimatedCount target={value ?? 0} isVisible={isVisible} />
+        </p>
+      )}
+      <p className="text-xs text-muted-foreground mt-1 relative z-10">{sub}</p>
+    </div>
+  );
+};
 
 const CodingDashboard = () => {
-  const { ref, isVisible } = useScrollAnimation();
   const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme !== "light";
-
+  const isDarkTheme = resolvedTheme !== "light";
+  const { ref, isVisible } = useScrollAnimation();
   const [contributions, setContributions] = useState<ContributionDay[]>([]);
   const [githubLoading, setGithubLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [revealStage, setRevealStage] = useState(0);
    
   const [leetcodeData, setLeetcodeData] = useState<any>(null);
    
@@ -171,57 +212,56 @@ const CodingDashboard = () => {
 
   useEffect(() => {
     const fetchGithub = async () => {
+      setGithubLoading(true);
       try {
-        // Load committed snapshot immediately so heatmap renders with zero wait
-        const snapRes = await fetch(`/github-contributions.json`);
-        if (snapRes.ok) {
-          const snap = await snapRes.json();
-          if (snap?.contributions?.length) {
-            setContributions(snap.contributions);
-            setGithubLoading(false);
-          }
+        const res = await fetch(`/github-contributions.json?ts=${Date.now()}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.contributions) setContributions(data.contributions);
         }
       } catch {
-        /* ignore snapshot failure */
+        // Fallback silently if offline
+      } finally {
+        setGithubLoading(false);
       }
 
       try {
-        const live = await fetchWithTimeout(
+        const live = await fetch(
           `https://github-contributions-api.jogruber.de/v4/BhavyaKansal20?y=last`,
-          3800
+          { cache: "no-store" }
         );
         if (live.ok) {
           const json = await live.json();
-           
           const days = (json?.contributions || []).map((d: any) => ({ date: d.date, count: d.count }));
-          if (days.length) setContributions(days);
+          if (days.length) {
+            setContributions(days);
+          }
         }
       } catch {
-        /* snapshot already rendered */
-      } finally {
-        setGithubLoading(false);
+        // Live GitHub calendar blocked/offline; local build-synced JSON already displayed
       }
     };
 
     const fetchLeetCode = async () => {
-       
       let base: any = null;
       try {
-        const res = await fetch(`/leetcode-profile.json`);
+        const res = await fetch(`/leetcode-profile.json?ts=${Date.now()}`);
         if (res.ok) {
           base = await res.json();
-          setLeetcodeData(base);
+          if (base) setLeetcodeData(base);
         }
       } catch {
-        /* ignore */
+        // Local JSON missing/unavailable
       }
 
       try {
-        const live = await fetchWithTimeout(`https://leetcode-api-faisalshohag.vercel.app/BhavyaKansal20`, 3800);
+        const live = await fetch(`https://leetcode-api-faisalshohag.vercel.app/BhavyaKansal20`, {
+          cache: "no-store",
+        });
         if (live.ok) {
           const l = await live.json();
           if (typeof l?.totalSolved === "number") {
-            setLeetcodeData({
+            base = {
               ...(base || {}),
               matchedUser: {
                 ...(base?.matchedUser || {}),
@@ -235,29 +275,30 @@ const CodingDashboard = () => {
                   ],
                 },
               },
-            });
+            };
+            setLeetcodeData(base);
           }
         }
       } catch {
-        /* snapshot already rendered */
+        // Live LeetCode API blocked/offline; local JSON already displayed
       }
     };
 
     const fetchGFG = async () => {
       try {
-        const res = await fetch(`/gfg-profile.json`);
+        const res = await fetch(`/gfg-profile.json?ts=${Date.now()}`);
         if (res.ok) setGfgData(await res.json());
-      } catch {
-        /* ignore */
+      } catch (err) {
+        console.error("GFG fetch error:", err);
       }
     };
 
     const fetchGoogle = async () => {
       try {
-        const res = await fetch(`/google-profile.json`);
+        const res = await fetch(`/google-profile.json?ts=${Date.now()}`);
         if (res.ok) setGoogleData(await res.json());
-      } catch {
-        /* ignore */
+      } catch (err) {
+        console.error("Google fetch error:", err);
       }
     };
 
@@ -266,6 +307,24 @@ const CodingDashboard = () => {
     fetchGFG();
     fetchGoogle();
   }, []);
+
+  useEffect(() => {
+    if (!isVisible) {
+      setRevealStage(0);
+      return;
+    }
+
+    const timers = [
+      window.setTimeout(() => setRevealStage(1), 40),
+      window.setTimeout(() => setRevealStage(2), 110),
+      window.setTimeout(() => setRevealStage(3), 180),
+      window.setTimeout(() => setRevealStage(4), 250),
+      window.setTimeout(() => setRevealStage(5), 320),
+      window.setTimeout(() => setRevealStage(6), 380),
+    ];
+
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [isVisible]);
 
   const stats = useMemo(() => {
     const activeDays = contributions.filter((d) => d.count > 0).length;
@@ -303,8 +362,8 @@ const CodingDashboard = () => {
 
     const gfgSolved = gfgData?.total_problems_solved || 0;
     const totalQuestions = lcSolved + gfgSolved;
-    const googleBadges = googleData?.totalBadges || 10;
-    const googleExp = googleData?.experience || "Early Career";
+    const googleBadges = googleData?.totalBadges || 0;
+    const googleExp = googleData?.experience || "Developer";
 
     return {
       activeDays,
@@ -327,129 +386,89 @@ const CodingDashboard = () => {
 
   const statCards = [
     {
-      label: "Problems Solved",
+      label: "Total Questions",
       value: stats.totalQuestions,
-      icon: <Code2 className="w-4.5 h-4.5 text-blue-600 dark:text-blue-400" />,
+      icon: <Code2 className="w-5 h-5 text-blue-500" />,
       sub: `LC: ${stats.lcSolved} + GFG: ${stats.gfgSolved}`,
     },
     {
-      label: "Active GitHub Days",
+      label: "Active Days",
       value: stats.activeDays,
-      icon: <Calendar className="w-4.5 h-4.5 text-amber-600 dark:text-amber-400" />,
-      sub: "Trailing 12 months",
+      icon: <Calendar className="w-5 h-5 text-amber-500" />,
+      sub: "GitHub contributions",
     },
     {
-      label: "Google Developer",
+      label: "Developer Level",
       value: null,
-      icon: <Star className="w-4.5 h-4.5 text-emerald-600 dark:text-emerald-400" />,
+      icon: <Star className="w-5 h-5 text-emerald-500" />,
       text: stats.googleExp,
-      sub: "Google Developer Program",
+      sub: "Google Dev Program",
     },
     {
       label: "Google Badges",
       value: stats.googleBadges,
-      icon: <Award className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400" />,
-      sub: "Verified ecosystem badges",
+      icon: <Award className="w-5 h-5 text-indigo-500" />,
+      sub: "Verified Google credentials",
     },
   ];
 
-  const getContributionLevel = (count: number) => {
-    if (count === 0) return 0;
-    if (count <= 2) return 1;
-    if (count <= 5) return 2;
-    if (count <= 8) return 3;
-    return 4;
-  };
-
-  const getContributionColor = (level: number) => {
-    if (!isDark) {
-      switch (level) {
-        case 1:
-          return "#9be9a8";
-        case 2:
-          return "#40c463";
-        case 3:
-          return "#30a14e";
-        case 4:
-          return "#216e39";
-        default:
-          return "#e2e8f0";
-      }
-    }
-    switch (level) {
-      case 1:
-        return "#0e4429";
-      case 2:
-        return "#006d32";
-      case 3:
-        return "#26a641";
-      case 4:
-        return "#39d353";
-      default:
-        return "#161b22";
-    }
-  };
-
   return (
-    <section id="coding" ref={ref} className="py-16 sm:py-24 relative">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
+    <section id="coding" ref={ref} className="py-20 sm:py-24 bg-transparent relative overflow-hidden">
+      <div className="aurora-bg" aria-hidden />
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 relative z-10">
         {/* Section Header */}
-        <div className={`text-center max-w-2xl mx-auto mb-10 sm:mb-12 ${isVisible ? "scroll-animate" : "opacity-0"}`}>
-          <span className="eyebrow justify-center">Engineering Velocity</span>
-          <h2 className="display-heading text-3xl sm:text-5xl font-extrabold mt-4 tracking-tight">
-            Coding &amp; Developer Ecosystem
+        <div className={`text-center mb-10 sm:mb-12 ${isVisible ? "scroll-animate" : "opacity-0"}`}>
+          <span className="eyebrow justify-center">Live Developer Telemetry</span>
+          <h2 className="display-heading text-4xl sm:text-5xl md:text-6xl font-bold mt-4 mb-3">
+            Coding Journey
           </h2>
-          <p className="text-muted-foreground text-base mt-3">
-            Consistent algorithmic problem solving, open-source engineering, and Google Developer integrations.
+          <p className="text-muted-foreground text-base sm:text-lg">
+            Daily engineering consistency, algorithmic depth, and Google Developer credentials
           </p>
         </div>
 
-        {/* Profile Links */}
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8">
+        {/* Profile Links including Google Developer integration */}
+        <div
+          className={`flex flex-wrap justify-center gap-3 sm:gap-4 mb-10 ${
+            revealStage >= 1 ? "scroll-animate" : "opacity-0"
+          }`}
+        >
           <PlatformLink name="LeetCode" url={LEETCODE_URL} user="BhavyaKansal20" icon={<LeetCodeIcon />} />
           <PlatformLink name="GeeksforGeeks" url={GFG_URL} user="kansalbhavya20" icon={<GfgIcon />} />
-          <PlatformLink
-            name="GitHub"
-            url={GITHUB_URL}
-            user="BhavyaKansal20"
-            icon={<Github className="w-5 h-5 text-foreground" />}
-          />
+          <PlatformLink name="GitHub" url={GITHUB_URL} user="BhavyaKansal20" icon={<Github className="w-5 h-5 text-foreground" />} />
           <PlatformLink name="Google Dev" url={GOOGLE_DEV_URL} user="kansalbhavya20" icon={<GoogleIcon />} />
         </div>
 
         {/* Stat Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          {statCards.map((s) => (
-            <div
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          {statCards.map((s, idx) => (
+            <StatCard
               key={s.label}
-              className="surface-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between"
-            >
-              <div className="flex items-center justify-between mb-2">
-                <p className="text-xs font-semibold text-muted-foreground">{s.label}</p>
-                {s.icon}
-              </div>
-              {s.text ? (
-                <p className="text-lg sm:text-xl font-bold text-foreground truncate">{s.text}</p>
-              ) : (
-                <p className="text-2xl sm:text-3xl font-extrabold text-foreground tabular-nums">
-                  <AnimatedCount target={s.value ?? 0} isVisible={isVisible} />
-                </p>
-              )}
-              <p className="text-[11px] text-muted-foreground mt-1">{s.sub}</p>
-            </div>
+              label={s.label}
+              value={s.value}
+              text={s.text}
+              sub={s.sub}
+              icon={s.icon}
+              isVisible={isVisible}
+              revealStage={revealStage}
+              delayIdx={idx}
+            />
           ))}
         </div>
 
         {/* Charts Row */}
         <div className="grid md:grid-cols-2 gap-6 mb-6">
           {/* Problem Breakdown */}
-          <div className="surface-card rounded-3xl p-5 sm:p-6">
-            <h3 className="text-base sm:text-lg font-bold flex items-center gap-2 mb-4 text-foreground">
-              <Target className="w-4.5 h-4.5 text-accent" /> Problem Breakdown (LeetCode)
+          <div
+            className={`glass-card rounded-3xl p-6 ${revealStage >= 4 ? "scroll-animate" : "opacity-0"}`}
+            style={revealStage >= 4 ? { animationDelay: "50ms" } : undefined}
+          >
+            <h3 className="text-lg font-bold flex items-center gap-2 mb-6 text-foreground">
+              <Target className="w-5 h-5 text-accent" /> Problem Breakdown
             </h3>
-            <div className="flex flex-col items-center justify-between gap-3 h-[220px]">
+            <div className="flex flex-col items-center justify-between gap-4 h-[220px]">
               <div className="w-full flex-1 flex justify-center items-center">
-                <ResponsiveContainer width="100%" height={185}>
+                <ResponsiveContainer width="100%" height={200}>
                   <PieChart>
                     <Pie
                       data={[
@@ -460,10 +479,10 @@ const CodingDashboard = () => {
                       dataKey="value"
                       nameKey="name"
                       cx="50%"
-                      cy="54%"
-                      innerRadius={48}
-                      outerRadius={76}
-                      paddingAngle={5}
+                      cy="50%"
+                      innerRadius={50}
+                      outerRadius={80}
+                      paddingAngle={6}
                       cornerRadius={6}
                       startAngle={-45}
                       endAngle={225}
@@ -480,8 +499,8 @@ const CodingDashboard = () => {
                         <Cell
                           key={`cell-${index}`}
                           fill={entry.color}
-                          stroke={isDark ? "rgba(255,255,255,0.06)" : "rgba(15,23,42,0.06)"}
-                          strokeWidth={activeIndex === index ? 3 : 1}
+                          stroke="rgba(128,128,128,0.15)"
+                          strokeWidth={activeIndex === index ? 4 : 1}
                         />
                       ))}
                     </Pie>
@@ -489,15 +508,23 @@ const CodingDashboard = () => {
                   </PieChart>
                 </ResponsiveContainer>
               </div>
-              <div className="w-full flex justify-center gap-5 flex-shrink-0">
+              <div className="w-full flex justify-center gap-4 flex-shrink-0">
                 {[
                   { label: "Easy", val: stats.lcEasy, color: COLORS.Easy },
                   { label: "Medium", val: stats.lcMedium, color: COLORS.Medium },
                   { label: "Hard", val: stats.lcHard, color: COLORS.Hard },
-                ].map((d) => (
-                  <div key={d.label} className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: d.color }} />
-                    <span className="text-xs sm:text-sm font-medium text-muted-foreground">
+                ].map((d, index) => (
+                  <div
+                    key={d.label}
+                    className="flex items-center gap-2"
+                    style={{
+                      opacity: revealStage >= 4 ? 1 : 0,
+                      transition: "opacity 300ms ease",
+                      transitionDelay: `${index * 80}ms`,
+                    }}
+                  >
+                    <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: d.color }} />
+                    <span className="text-sm font-medium text-muted-foreground">
                       {d.label}: <strong className="text-foreground font-bold">{d.val}</strong>
                     </span>
                   </div>
@@ -507,9 +534,12 @@ const CodingDashboard = () => {
           </div>
 
           {/* Rating Progress */}
-          <div className="surface-card rounded-3xl p-5 sm:p-6">
-            <h3 className="text-base sm:text-lg font-bold flex items-center gap-2 mb-4 text-foreground">
-              <TrendingUp className="w-4.5 h-4.5 text-accent" /> Contest Rating Progress
+          <div
+            className={`glass-card rounded-3xl p-6 ${revealStage >= 3 ? "scroll-animate" : "opacity-0"}`}
+            style={revealStage >= 3 ? { animationDelay: "60ms" } : undefined}
+          >
+            <h3 className="text-lg font-bold flex items-center gap-2 mb-6 text-foreground">
+              <TrendingUp className="w-5 h-5 text-accent" /> Rating Progress
             </h3>
             {(() => {
               const hasData = stats.ratingHistory.length > 0;
@@ -529,137 +559,129 @@ const CodingDashboard = () => {
                   ];
 
               return (
-                <ResponsiveContainer width="100%" height={215}>
-                  <LineChart data={chartData} margin={{ left: -16, right: 12, top: 8, bottom: 10 }}>
-                    <XAxis
-                      dataKey="label"
-                      stroke={isDark ? "#64748b" : "#94a3b8"}
-                      tick={{ fontSize: 11, fill: isDark ? "#94a3b8" : "#64748b" }}
-                      tickLine={false}
-                      axisLine={false}
-                      dy={6}
-                    />
-                    <YAxis
-                      stroke={isDark ? "#64748b" : "#94a3b8"}
-                      tick={{ fontSize: 11, fill: isDark ? "#94a3b8" : "#64748b" }}
-                      tickLine={false}
-                      axisLine={false}
-                      dx={-4}
-                    />
-                    <Tooltip content={<RatingTooltip />} />
-                    <Line
-                      type="monotone"
-                      dataKey="rating"
-                      stroke="#f59e0b"
-                      strokeWidth={2.5}
-                      dot={{ fill: isDark ? "#0f172a" : "#ffffff", r: 3.5, stroke: "#f59e0b", strokeWidth: 2 }}
-                      activeDot={{ fill: "#f59e0b", r: 5.5 }}
-                      animationDuration={600}
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
+                <div className="relative">
+                  <ResponsiveContainer width="100%" height={220}>
+                    <LineChart data={chartData} margin={{ left: -15, right: 15, top: 8, bottom: 24 }}>
+                      <XAxis
+                        dataKey="label"
+                        stroke={isDarkTheme ? "#94a3b8" : "#64748b"}
+                        tick={{ fontSize: 10, fill: isDarkTheme ? "#94a3b8" : "#475569" }}
+                        tickLine={false}
+                        axisLine={false}
+                        dy={10}
+                      />
+                      <YAxis
+                        stroke={isDarkTheme ? "#94a3b8" : "#64748b"}
+                        tick={{ fontSize: 11, fill: isDarkTheme ? "#94a3b8" : "#475569" }}
+                        tickLine={false}
+                        axisLine={false}
+                        dx={-5}
+                      />
+                      <Tooltip content={<RatingTooltip />} />
+                      <Line
+                        type="monotone"
+                        dataKey="rating"
+                        stroke="#f59e0b"
+                        strokeWidth={3}
+                        dot={{
+                          fill: isDarkTheme ? "#1e293b" : "#ffffff",
+                          r: 4,
+                          stroke: "#f59e0b",
+                          strokeWidth: 2,
+                        }}
+                        activeDot={{ fill: "#f59e0b", r: 6 }}
+                        animationDuration={900}
+                        animationEasing="ease-out"
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
               );
             })()}
           </div>
         </div>
 
-        {/* Google Developer & Ecosystem Memberships + GitHub Heatmap */}
-        <div className="grid lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-4 surface-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-base sm:text-lg font-bold text-foreground flex items-center gap-2">
-                  <GoogleIcon />
-                  Developer Programs
-                </h3>
-                <a
-                  href={GOOGLE_DEV_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-semibold text-accent inline-flex items-center gap-1 hover:underline"
-                >
-                  g.dev <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-2xl bg-secondary/60 border border-border/80 flex flex-col items-center text-center gap-2">
-                  <img
-                    src="/badges/io-2026-registered-circle.png"
-                    alt="Google I/O 2026 Registered Badge"
-                    loading="lazy"
-                    className="w-14 h-14 object-contain"
-                  />
-                  <div>
-                    <p className="text-xs font-bold text-foreground">Google I/O 2026</p>
-                    <p className="text-[11px] text-muted-foreground">Registered Developer</p>
-                  </div>
-                </div>
-                <div className="p-3 rounded-2xl bg-secondary/60 border border-border/80 flex flex-col items-center text-center gap-2">
-                  <img
-                    src="/badges/nvidia-community-circle.png"
-                    alt="NVIDIA Developer Program Badge"
-                    loading="lazy"
-                    className="w-14 h-14 object-contain"
-                  />
-                  <div>
-                    <p className="text-xs font-bold text-foreground">NVIDIA Developer</p>
-                    <p className="text-[11px] text-muted-foreground">Community Member</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <p className="text-xs text-muted-foreground mt-4">
-              {stats.googleBadges}+ verified Google Developer Program badges earned across Cloud, AI &amp; ML tracks.
-            </p>
+        {/* GitHub Heatmap (Theme-adaptive light & dark!) */}
+        <div
+          className={`glass-card rounded-3xl p-5 sm:p-6 md:p-8 ${
+            revealStage >= 6 ? "scroll-animate" : "opacity-0"
+          }`}
+          style={revealStage >= 6 ? { animationDelay: "100ms" } : undefined}
+        >
+          <div className="flex items-center justify-between gap-3 mb-5">
+            <h3 className="text-xl font-bold flex items-center gap-3 text-foreground">
+              <Github className="w-5 h-5" /> GitHub Contributions
+            </h3>
+            <span className="text-xs text-muted-foreground hidden sm:inline">Past 365 Days</span>
           </div>
+          <div className="overflow-x-auto select-none py-2 pr-2">
+            {githubLoading ? (
+              <div className="h-[120px] flex items-center justify-center text-muted-foreground">
+                Loading contribution graph...
+              </div>
+            ) : (
+              (() => {
+                const sorted = [...contributionValues].sort((a, b) => a.date.localeCompare(b.date));
+                const getContributionLevel = (count: number) => {
+                  if (count === 0) return 0;
+                  if (count <= 2) return 1;
+                  if (count <= 5) return 2;
+                  if (count <= 8) return 3;
+                  return 4;
+                };
 
-          <div className="lg:col-span-8 surface-card rounded-3xl p-5 sm:p-6">
-            <div className="flex items-center justify-between gap-3 mb-5">
-              <h3 className="text-base sm:text-lg font-bold flex items-center gap-2.5 text-foreground">
-                <Github className="w-5 h-5" /> GitHub Contributions
-              </h3>
-              <span className="text-xs font-mono text-muted-foreground">
-                {stats.activeDays} active days
-              </span>
-            </div>
-            <div className="overflow-x-auto select-none py-1">
-              {githubLoading && contributionValues.length === 0 ? (
-                <div className="h-[115px] flex items-center justify-center text-sm text-muted-foreground">
-                  Loading contribution graph...
-                </div>
-              ) : (
-                (() => {
-                  const sorted = [...contributionValues].sort((a, b) => a.date.localeCompare(b.date));
-                  return (
-                    <div
-                      className="grid gap-[3px] min-w-[600px] w-full select-none"
-                      style={{ gridTemplateColumns: "repeat(53, minmax(0, 1fr))" }}
-                    >
-                      {Array.from({ length: 53 }).map((_, colIndex) => (
-                        <div key={colIndex} className="grid grid-rows-7 gap-[3px]">
-                          {Array.from({ length: 7 }).map((_, rowIndex) => {
-                            const index = colIndex * 7 + rowIndex;
-                            const day = sorted[index];
-                            if (!day) return <div key={rowIndex} className="aspect-square" />;
-                            const level = getContributionLevel(day.count);
-                            const color = getContributionColor(level);
+                const getContributionColor = (level: number) => {
+                  if (isDarkTheme) {
+                    switch (level) {
+                      case 1: return "#0e4429";
+                      case 2: return "#006d32";
+                      case 3: return "#26a641";
+                      case 4: return "#39d353";
+                      default: return "rgba(255, 255, 255, 0.06)";
+                    }
+                  }
+                  switch (level) {
+                    case 1: return "#9be9a8";
+                    case 2: return "#40c463";
+                    case 3: return "#30a14e";
+                    case 4: return "#216e39";
+                    default: return "#e8edf5";
+                  }
+                };
 
-                            return (
-                              <div
-                                key={day.date}
-                                className="aspect-square rounded-[2px] transition-transform duration-150 hover:scale-125"
-                                style={{ backgroundColor: color }}
-                                title={`${day.date}: ${day.count} contributions`}
-                              />
-                            );
-                          })}
-                        </div>
-                      ))}
-                    </div>
-                  );
-                })()
-              )}
-            </div>
+                return (
+                  <div
+                    className="grid gap-[3px] min-w-[640px] w-full select-none"
+                    style={{ gridTemplateColumns: "repeat(53, minmax(0, 1fr))" }}
+                  >
+                    {Array.from({ length: 53 }).map((_, colIndex) => (
+                      <div key={colIndex} className="grid grid-rows-7 gap-[3px]">
+                        {Array.from({ length: 7 }).map((_, rowIndex) => {
+                          const index = colIndex * 7 + rowIndex;
+                          const day = sorted[index];
+                          if (!day) return <div key={rowIndex} className="aspect-square" />;
+
+                          const level = getContributionLevel(day.count);
+                          const color = getContributionColor(level);
+
+                          return (
+                            <div
+                              key={day.date}
+                              className="aspect-square rounded-[3px] transition-transform duration-150 hover:scale-125 cursor-pointer"
+                              style={{
+                                backgroundColor: color,
+                                boxShadow: level > 0 ? `0 0 3px ${color}60` : "none",
+                              }}
+                              title={`${day.date}: ${day.count} contributions`}
+                            />
+                          );
+                        })}
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()
+            )}
           </div>
         </div>
       </div>

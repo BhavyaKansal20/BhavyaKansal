@@ -14,42 +14,22 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import MobileFAB from "@/components/MobileFAB";
+import Preloader from "@/components/Preloader";
 
 const CommandPalette = lazy(() => import("@/components/CommandPalette"));
 
 const queryClient = new QueryClient();
+const isVercelHost =
+  typeof window !== "undefined" && /\.vercel\.app$/i.test(window.location.hostname);
 
 const RootLayout = () => {
-  const [paletteMounted, setPaletteMounted] = useState(false);
-
-  useEffect(() => {
-    if (paletteMounted) return;
-
-    const handleKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setPaletteMounted(true);
-      }
-    };
-    const handleOpen = () => setPaletteMounted(true);
-
-    window.addEventListener("keydown", handleKey);
-    window.addEventListener("open-command-palette", handleOpen);
-    return () => {
-      window.removeEventListener("keydown", handleKey);
-      window.removeEventListener("open-command-palette", handleOpen);
-    };
-  }, [paletteMounted]);
-
   return (
     <>
       <ScrollRestoration />
       <Outlet />
-      {paletteMounted && (
-        <Suspense fallback={null}>
-          <CommandPalette defaultOpen={true} />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        <CommandPalette />
+      </Suspense>
       <MobileFAB />
     </>
   );
@@ -65,11 +45,9 @@ const router = createBrowserRouter([
   },
 ]);
 
-const isLocalPreview =
-  typeof window !== "undefined" &&
-  /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
-
 const App = () => {
+  const [showPreloader, setShowPreloader] = useState(true);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     const ua = navigator.userAgent || "";
@@ -87,15 +65,19 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        {showPreloader && (
+          <Preloader
+            onDone={() => setShowPreloader(false)}
+            enterDurationMs={260}
+            exitAfterMs={380}
+            exitDurationMs={240}
+          />
+        )}
         <Toaster />
         <Sonner />
         <RouterProvider router={router} />
-        {!isLocalPreview && (
-          <>
-            <Analytics />
-            <SpeedInsights />
-          </>
-        )}
+        {isVercelHost && <Analytics />}
+        {isVercelHost && <SpeedInsights />}
       </TooltipProvider>
     </QueryClientProvider>
   );

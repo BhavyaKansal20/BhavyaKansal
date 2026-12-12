@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Award, ChevronLeft, ChevronRight, FileCheck2, Images, Sparkles, Trophy, Building2 } from "lucide-react";
+import { Award, Building2, ChevronLeft, ChevronRight, FileCheck2, Images, Play, Pause, Sparkles, Trophy } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useTiltCard } from "@/hooks/useTiltCard";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
@@ -17,6 +18,7 @@ interface MilestoneEntry {
   subtitle: string;
   highlightBadge: string;
   description: string;
+  accentColor: string;
   photos: PhotoItem[];
   certificate?: {
     label: string;
@@ -32,15 +34,16 @@ const milestoneEntries: MilestoneEntry[] = [
     id: "sih-hackathon",
     group: "Milestones & Honors",
     title: "SIH Internal Hackathon",
-    subtitle: "2× Second Runner-Up & Organizer Volunteer · Smart India Hackathon Initiatives",
+    subtitle: "Organizer Volunteer · Internal Smart India Hackathon Initiatives",
     highlightBadge: "2× Second Runner-Up",
     description:
-      "Recognized as organizer volunteer for Internal Smart India Hackathon selection initiatives alongside securing 2× Second Runner-Up honors at Thapar Institute.",
+      "Recognized as organizer volunteer Internal Smart India Hackathon selection initiatives alongside earning 2× Second Runner-Up honors.",
+    accentColor: "#f59e0b",
     photos: [
       {
         src: "/SIH photos/WhatsApp Image 2026-12-12 at 23.32.55 (1).jpeg",
         caption: "Volunteering & organizing Thapar Internal SIH 2026 under CSED Department",
-        objectPosition: "object-[50%_42%]",
+        objectPosition: "object-[50%_38%]",
       },
       {
         src: "/SIH photos/WhatsApp Image 2026-12-12 at 23.32.55 (2).jpeg",
@@ -49,7 +52,7 @@ const milestoneEntries: MilestoneEntry[] = [
       },
       {
         src: "/certificates/tpc hackathon.jpg",
-        caption: "Internal Hackathon 2025 — 3rd Position / 2nd Runner-Up Official Certificate",
+        caption: "Internal Hackathon 2025 — 3rd Position / 2nd Runner-Up Certificate",
         objectPosition: "object-center",
       },
     ],
@@ -62,31 +65,32 @@ const milestoneEntries: MilestoneEntry[] = [
   {
     id: "iit-ropar-internship",
     group: "Milestones & Honors",
-    title: "IIT Ropar × NIELIT Ropar Research Internship",
-    subtitle: "6-Month Applied AI & ML Industrial Research · Grade S (90/100)",
+    title: "IIT Ropar × NIELIT Ropar",
+    subtitle: "6-Month Applied AI & ML Research Internship · Grade S (90/100)",
     highlightBadge: "26 Weeks · Grade S",
     description:
       "Completed a six-month research internship focused on applied AI, machine learning, and research-oriented development.",
+    accentColor: "#10b981",
     photos: [
       {
         src: "/IITR Photos/WhatsApp Image 2026-12-12 at 23.42.10.jpeg",
-        caption: "At the IIT Ropar main entrance gate during the six-month research term",
+        caption: "At IIT Ropar main gate during the six-month research internship",
         objectPosition: "object-center",
       },
       {
         src: "/IITR Photos/WhatsApp Image 2026-12-12 at 23.42.10 (3).jpeg",
-        caption: "With fellow researchers and interns at IIT Ropar Research Scholars showcase wall",
+        caption: "With fellow interns at IIT Ropar Research Scholars showcase wall",
         objectPosition: "object-center",
       },
       {
         src: "/IITR Photos/WhatsApp Image 2026-12-12 at 23.42.10 (2).jpeg",
-        caption: "Developing applied AI and computer vision workflows at IIT Ropar AI Lab",
+        caption: "Developing applied AI & computer vision pipelines at IIT Ropar",
         objectPosition: "object-[50%_35%]",
       },
       {
         src: "/IITR Photos/WhatsApp Image 2026-12-12 at 23.42.10 (1).jpeg",
-        caption: "Indian Institute of Technology Ropar campus landmark during internship",
-        objectPosition: "object-[50%_62%]",
+        caption: "Indian Institute of Technology Ropar campus landmark",
+        objectPosition: "object-[50%_58%]",
       },
     ],
     certificate: {
@@ -99,51 +103,52 @@ const milestoneEntries: MilestoneEntry[] = [
     id: "ai-impact-summit",
     group: "Professional Exposure",
     title: "AI Impact Summit Delhi 2026",
-    subtitle: "Organized by Indian Govt | Ministry of Education | MeitY",
+    subtitle: "Special Invite Guest · Organized by Indian Govt | Ministry of Education | MeitY",
     highlightBadge: "VIP Guest Delegate",
     description:
-      "Participated as a Special Invite VIP guest delegate at the AI Impact Summit 2026 in New Delhi, engaging with developments across India's sovereign AI, cloud, and deep-tech ecosystem.",
+      "Participated as a VIP guest delegate at the AI Impact Summit 2026, engaging with developments across the AI ecosystem.",
+    accentColor: "#6366f1",
     photos: [
       {
         src: "/AI Impact photos/WhatsApp Image 2026-12-09 at 13.08.53.jpeg",
-        caption: "At the Google × AI Impact Summit Pavilion in New Delhi",
-        objectPosition: "object-[50%_38%]",
+        caption: "Google × AI Impact Summit Pavilion, New Delhi",
+        objectPosition: "object-[50%_35%]",
       },
       {
         src: "/AI Impact photos/WhatsApp Image 2026-12-12 at 23.48.32 (2).jpeg",
-        caption: "Attending India AI Impact Expo 2026 as Special Invite VIP delegate",
+        caption: "VIP Guest Delegate — India AI Impact Expo 2026",
       },
       {
         src: "/AI Impact photos/WhatsApp Image 2026-12-12 at 23.48.31.jpeg",
-        caption: "Main Plenary Stage at AI Impact Summit India 2026",
+        caption: "Plenary Stage at India AI Impact Summit 2026",
       },
       {
         src: "/AI Impact photos/WhatsApp Image 2026-12-12 at 23.48.32 (1).jpeg",
-        caption: "Bharat Mandapam international flags courtyard — India AI Impact Summit 2026",
+        caption: "Bharat Mandapam International Flags Courtyard, New Delhi",
       },
       {
         src: "/AI Impact photos/WhatsApp Image 2026-12-12 at 23.48.32.jpeg",
-        caption: "Pax Silica — Securing the Silicon Supply Chain ministerial session",
+        caption: "Pax Silica — Silicon Supply Chain Ministerial Session",
       },
       {
         src: "/AI Impact photos/WhatsApp Image 2026-12-12 at 23.48.30 (1).jpeg",
-        caption: "Welfare for All, Happiness of All — AI Impact Summit India 2026 installation",
+        caption: "India AI Impact Summit Installation — Bharat Mandapam",
       },
       {
         src: "/AI Impact photos/WhatsApp Image 2026-12-09 at 13.09.29.jpeg",
-        caption: "Exploring Sovereign AI & cloud infrastructure booths across the summit exhibition",
+        caption: "Sovereign AI & Cloud Infrastructure Pavilions",
       },
       {
         src: "/AI Impact photos/WhatsApp Image 2026-12-09 at 13.09.29 (1).jpeg",
-        caption: "Cybersecurity & AI enterprise infrastructure showcases at the Summit",
+        caption: "Enterprise AI & Security Showcases at Bharat Mandapam",
       },
       {
         src: "/AI Impact photos/WhatsApp Image 2026-12-09 at 13.09.29 (2).jpeg",
-        caption: "Made in Bharat Sovereign AI & Voice Agent exhibition floor",
+        caption: "Made in Bharat Sovereign AI & Voice Agent Floor",
       },
       {
         src: "/AI Impact photos/WhatsApp Image 2026-12-12 at 23.48.30.jpeg",
-        caption: "Panchtatva architectural hall at Bharat Mandapam Summit venue",
+        caption: "Bharat Mandapam Panchtatva Hall",
       },
     ],
   },
@@ -151,31 +156,32 @@ const milestoneEntries: MilestoneEntry[] = [
     id: "convergence-india",
     group: "Professional Exposure",
     title: "Convergence India Expo 2026",
-    subtitle: "Technology & Innovation Exposure · Startup Hub Expo",
+    subtitle: "Technology & Innovation Exposure · VIP Guest Delegate",
     highlightBadge: "VIP Guest Delegate",
     description:
-      "Participated as a VIP guest delegate in the technology exhibition ecosystem, exploring developments across emerging technologies, hardware, and deep-tech innovation.",
+      "Participated as a VIP guest delegate in the technology exhibition ecosystem, exploring developments across emerging technologies and innovation.",
+    accentColor: "#0ea5e9",
     photos: [
       {
         src: "/Convergence photos/WhatsApp Image 2026-12-13 at 00.07.05.jpeg",
-        caption: "33rd Convergence India Expo & Startup Hub Entrance — Hall 5",
-        objectPosition: "object-[50%_58%]",
+        caption: "33rd Convergence India Expo & Startup Hub Entrance",
+        objectPosition: "object-[50%_55%]",
       },
       {
         src: "/Convergence photos/WhatsApp Image 2026-12-13 at 00.07.05 (2).jpeg",
-        caption: "Global technology & smart infrastructure pavilions at Convergence India Expo",
+        caption: "Global Tech & Smart Infrastructure Pavilions",
       },
       {
         src: "/Convergence photos/WhatsApp Image 2026-12-13 at 00.07.05 (3).jpeg",
-        caption: "Startup Hub Expo founder & innovation panel discussion",
+        caption: "Startup Hub Expo Founder & Innovation Panel",
       },
       {
         src: "/Convergence photos/WhatsApp Image 2026-12-13 at 00.07.04.jpeg",
-        caption: "Mobility, deep-tech, and hardware showcases across the Convergence India floor",
+        caption: "Emerging Mobility, Hardware & Deep-Tech Floor",
       },
       {
         src: "/Convergence photos/WhatsApp Image 2026-12-13 at 00.07.05 (1).jpeg",
-        caption: "Networking and engaging with founders and attendees at Startup Hub",
+        caption: "Engaging with founders across the Startup Hub ecosystem",
       },
     ],
   },
@@ -183,27 +189,309 @@ const milestoneEntries: MilestoneEntry[] = [
 
 type GroupFilter = "All" | "Milestones & Honors" | "Professional Exposure";
 
+const KineticMilestoneCard = ({
+  entry,
+  onInspectGallery,
+  onInspectCertificate,
+}: {
+  entry: MilestoneEntry;
+  onInspectGallery: (entry: MilestoneEntry, startIndex: number) => void;
+  onInspectCertificate: (cert: NonNullable<MilestoneEntry["certificate"]>, title: string) => void;
+}) => {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const tilt = useTiltCard(5);
+  const photos = entry.photos;
+
+  // Auto-cycle stacked 3D photo deck smoothly unless hovered
+  useEffect(() => {
+    if (isPaused || photos.length <= 1) return;
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % photos.length);
+    }, 3400);
+    return () => window.clearInterval(timer);
+  }, [isPaused, photos.length]);
+
+  const prevIdx = (activeIdx - 1 + photos.length) % photos.length;
+  const nextIdx = (activeIdx + 1) % photos.length;
+
+  return (
+    <article
+      ref={tilt.cardRef}
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={() => {
+        tilt.onMouseLeave();
+        setIsPaused(false);
+      }}
+      onMouseEnter={() => setIsPaused(true)}
+      className="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5 relative overflow-hidden group"
+    >
+      <div className="card-spotlight" ref={tilt.spotRef} />
+
+      {/* Accent top sweep */}
+      <div
+        className="absolute inset-x-0 top-0 h-[2.5px] z-20"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${entry.accentColor}, transparent)`,
+        }}
+      />
+
+      <div className="space-y-4">
+        {/* Card Header Metadata */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground">
+            {entry.group === "Milestones & Honors" ? (
+              <Trophy className="w-3.5 h-3.5" style={{ color: entry.accentColor }} />
+            ) : (
+              <Building2 className="w-3.5 h-3.5" style={{ color: entry.accentColor }} />
+            )}
+            {entry.group}
+          </span>
+
+          <span
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border"
+            style={{
+              color: entry.accentColor,
+              backgroundColor: `${entry.accentColor}14`,
+              borderColor: `${entry.accentColor}35`,
+            }}
+          >
+            <Sparkles className="w-3 h-3" />
+            {entry.highlightBadge}
+          </span>
+        </div>
+
+        <div>
+          <h3 className="text-xl sm:text-2xl font-bold text-foreground leading-snug">{entry.title}</h3>
+          <p className="text-xs sm:text-sm font-semibold text-accent mt-0.5">{entry.subtitle}</p>
+          <p className="text-sm text-muted-foreground mt-2 leading-relaxed" style={{ textAlign: "justify" }}>
+            {entry.description}
+          </p>
+        </div>
+
+        {/* ── Unique Kinetic 3D Stacked Photo Stage ── */}
+        <div className="relative pt-2 pb-1">
+          <div className="relative h-60 sm:h-64 w-full flex items-center justify-center perspective-[1200px]">
+            {/* Left fanned ghost layer */}
+            {photos.length > 2 && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-4 top-2 bottom-2 rounded-2xl overflow-hidden border border-border/60 shadow-md opacity-45 -rotate-3 -translate-x-2 scale-[0.94] transition-transform duration-500 group-hover:-rotate-6 group-hover:-translate-x-3 pointer-events-none"
+              >
+                <img
+                  src={safeUrl(photos[prevIdx].src)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover blur-[1px]"
+                />
+              </div>
+            )}
+
+            {/* Right fanned ghost layer */}
+            {photos.length > 1 && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-4 top-2 bottom-2 rounded-2xl overflow-hidden border border-border/60 shadow-md opacity-55 rotate-3 translate-x-2 scale-[0.95] transition-transform duration-500 group-hover:rotate-6 group-hover:translate-x-3 pointer-events-none"
+              >
+                <img
+                  src={safeUrl(photos[nextIdx].src)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover blur-[0.5px]"
+                />
+              </div>
+            )}
+
+            {/* Front Active Photo Stage */}
+            <div
+              onClick={() => onInspectGallery(entry, activeIdx)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onInspectGallery(entry, activeIdx);
+                }
+              }}
+              className="relative z-10 w-full h-full rounded-2xl overflow-hidden border border-border/80 bg-slate-950 shadow-2xl cursor-pointer group/stage"
+            >
+              <img
+                key={photos[activeIdx].src}
+                src={safeUrl(photos[activeIdx].src)}
+                alt={photos[activeIdx].caption}
+                loading="lazy"
+                decoding="async"
+                className={`w-full h-full object-cover ${photos[activeIdx].objectPosition || "object-center"} transition-transform duration-700 ease-out group-hover/stage:scale-[1.04]`}
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
+
+              {/* Top Controls Overlay */}
+              <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsPaused((p) => !p);
+                  }}
+                  aria-label={isPaused ? "Resume slideshow" : "Pause slideshow"}
+                  className="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[10px] font-semibold border border-white/15 inline-flex items-center gap-1 hover:bg-black/75 transition-colors"
+                >
+                  {isPaused ? <Play className="w-2.5 h-2.5" /> : <Pause className="w-2.5 h-2.5" />}
+                  <span>{activeIdx + 1} / {photos.length}</span>
+                </button>
+
+                <span className="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[10px] font-semibold border border-white/15 inline-flex items-center gap-1">
+                  <Images className="w-3 h-3" />
+                  Click to Expand
+                </span>
+              </div>
+
+              {/* Prev/Next Navigation Arrows */}
+              {photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous milestone photo"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveIdx(prevIdx);
+                    }}
+                    className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center border border-white/15 transition-opacity opacity-90 sm:opacity-0 sm:group-hover/stage:opacity-100 z-10"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next milestone photo"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveIdx(nextIdx);
+                    }}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center border border-white/15 transition-opacity opacity-90 sm:opacity-0 sm:group-hover/stage:opacity-100 z-10"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
+              )}
+
+              {/* Bottom Caption */}
+              <div className="absolute bottom-2.5 left-3 right-3 z-10 pointer-events-none">
+                <p className="text-xs sm:text-[13px] font-medium text-white line-clamp-2 drop-shadow-sm">
+                  {photos[activeIdx].caption}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* ── Synchronized Continuous Gliding Mini-Filmstrip ── */}
+          {photos.length > 1 && (
+            <div className="mt-3 relative overflow-hidden rounded-xl border border-border/60 bg-secondary/40 p-1.5 group/strip">
+              <div className="animate-filmstrip flex gap-2">
+                {[...photos, ...photos].map((photo, idx) => {
+                  const realIdx = idx % photos.length;
+                  const isActive = realIdx === activeIdx;
+                  return (
+                    <button
+                      key={`${photo.src}-${idx}`}
+                      type="button"
+                      onMouseEnter={() => {
+                        setIsPaused(true);
+                        setActiveIdx(realIdx);
+                      }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setIsPaused(true);
+                        setActiveIdx(realIdx);
+                      }}
+                      aria-label={`Select photo ${realIdx + 1}`}
+                      className={`relative flex-shrink-0 w-14 h-11 rounded-lg overflow-hidden border-2 transition-all duration-200 ${
+                        isActive
+                          ? "scale-105 shadow-md opacity-100"
+                          : "border-transparent opacity-65 hover:opacity-100"
+                      }`}
+                      style={isActive ? { borderColor: entry.accentColor } : undefined}
+                    >
+                      <img
+                        src={safeUrl(photo.src)}
+                        alt={photo.caption}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Card Footer Actions */}
+      <div className="pt-3.5 border-t border-border/60 flex flex-wrap items-center justify-between gap-2">
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() => onInspectGallery(entry, activeIdx)}
+          className="rounded-full gap-1.5 px-4 text-xs font-semibold border-border bg-card/60 hover:bg-secondary"
+        >
+          <Images className="w-3.5 h-3.5 text-accent" />
+          Open Album ({photos.length})
+        </Button>
+
+        {entry.certificate && (
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => onInspectCertificate(entry.certificate!, entry.title)}
+            className="rounded-full gap-1.5 px-4 text-xs font-semibold"
+          >
+            <FileCheck2 className="w-3.5 h-3.5" />
+            {entry.certificate.label}
+          </Button>
+        )}
+      </div>
+    </article>
+  );
+};
+
 const Achievements = () => {
   const { ref, isVisible } = useScrollAnimation();
   const [groupFilter, setGroupFilter] = useState<GroupFilter>("All");
   const [galleryState, setGalleryState] = useState<{ entry: MilestoneEntry; index: number } | null>(null);
+  const [certPreview, setCertPreview] = useState<{ title: string; src: string; originalUrl: string } | null>(null);
 
   const visibleEntries = milestoneEntries.filter(
-    (item) => groupFilter === "All" || item.group === groupFilter
+    (entry) => groupFilter === "All" || entry.group === groupFilter
   );
 
+  // Build flat panoramic photo streams from all 4 achievement folders for the live kinetic marquee
+  const allStreamPhotos = milestoneEntries.flatMap((entry) =>
+    entry.photos.map((photo, idx) => ({ entry, photo, idx }))
+  );
+  const rowA = [...allStreamPhotos, ...allStreamPhotos];
+  const rowB = [...allStreamPhotos.slice().reverse(), ...allStreamPhotos.slice().reverse()];
+
+  // Keyboard navigation inside fullscreen gallery
   useEffect(() => {
+    if (!galleryState) return;
     const onKey = (e: KeyboardEvent) => {
-      if (!galleryState) return;
-      if (e.key === "ArrowRight") {
-        setGalleryState((prev) =>
-          prev ? { ...prev, index: (prev.index + 1) % prev.entry.photos.length } : null
-        );
-      } else if (e.key === "ArrowLeft") {
+      if (e.key === "ArrowLeft") {
         setGalleryState((prev) =>
           prev
             ? { ...prev, index: (prev.index - 1 + prev.entry.photos.length) % prev.entry.photos.length }
             : null
+        );
+      } else if (e.key === "ArrowRight") {
+        setGalleryState((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.entry.photos.length } : null
         );
       }
     };
@@ -211,36 +499,34 @@ const Achievements = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [galleryState]);
 
-  const openPhoto = (entry: MilestoneEntry, index = 0) => {
-    setGalleryState({ entry, index });
-  };
-
   return (
-    <section id="achievements" ref={ref} className="py-16 sm:py-24 relative">
+    <section id="achievements" ref={ref} className="py-20 sm:py-24 bg-transparent relative overflow-hidden">
+      <div className="aurora-bg" aria-hidden />
       <div className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
-        {/* Section Header */}
-        <div className={`mb-10 sm:mb-14 ${isVisible ? "scroll-animate" : "opacity-0"}`}>
+        {/* Editorial Header */}
+        <div className={`mb-10 sm:mb-12 ${isVisible ? "scroll-animate" : "opacity-0"}`}>
           <span className="eyebrow">Milestones</span>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mt-4">
             <div>
-              <h2 className="display-heading text-3xl sm:text-5xl font-extrabold tracking-tight">
+              <h2 className="display-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight">
                 Recognition Along the Journey.
               </h2>
               <p className="text-muted-foreground text-base sm:text-lg mt-3 max-w-2xl">
-                Hackathon honors, national research training, and VIP delegate exposure across India's flagship AI and deep-tech summits.
+                Hackathon honors, national research internships, and VIP government &amp; industry summit representation.
               </p>
             </div>
 
+            {/* Filter Switcher */}
             <div className="flex overflow-x-auto pb-1">
-              <div className="inline-flex items-center bg-secondary/80 rounded-full p-1 border border-border min-w-max gap-1">
+              <div className="clay-well inline-flex items-center rounded-2xl p-1.5 border border-border min-w-max gap-1">
                 {(["All", "Milestones & Honors", "Professional Exposure"] as GroupFilter[]).map((tab) => (
                   <button
                     key={tab}
                     type="button"
                     onClick={() => setGroupFilter(tab)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+                    className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
                       groupFilter === tab
-                        ? "bg-foreground text-background shadow-sm"
+                        ? "bg-foreground text-background shadow-md"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
@@ -253,138 +539,90 @@ const Achievements = () => {
           <div className="section-rule mt-8" />
         </div>
 
-        {/* Showcase Exhibition Grid */}
-        <div className="grid lg:grid-cols-2 gap-6 sm:gap-8">
-          {visibleEntries.map((entry) => {
-            const cover = entry.photos[0];
-            const thumbs = entry.photos.slice(1, 4);
-            const remainingCount = Math.max(0, entry.photos.length - 4);
-            const isExposure = entry.group === "Professional Exposure";
+        {/* 2x2 Kinetic Stacked Milestone Grid */}
+        <div className="grid lg:grid-cols-2 gap-7 sm:gap-8">
+          {visibleEntries.map((entry) => (
+            <KineticMilestoneCard
+              key={entry.id}
+              entry={entry}
+              onInspectGallery={(selected, startIndex) => setGalleryState({ entry: selected, index: startIndex })}
+              onInspectCertificate={(cert, entryTitle) =>
+                setCertPreview({ title: `${entryTitle} — ${cert.label}`, src: cert.src, originalUrl: cert.originalUrl })
+              }
+            />
+          ))}
+        </div>
 
-            return (
-              <article key={entry.id} className="surface-card rounded-3xl overflow-hidden flex flex-col">
-                {/* Interactive Multi-Photo Collage Header */}
-                <div className="p-3 pb-0">
-                  <div className="grid grid-cols-12 gap-2 h-56 sm:h-64 rounded-2xl overflow-hidden bg-slate-900">
-                    {/* Primary Featured Photo */}
-                    <button
-                      type="button"
-                      onClick={() => openPhoto(entry, 0)}
-                      className={`${thumbs.length > 0 ? "col-span-8" : "col-span-12"} relative h-full min-h-0 w-full overflow-hidden group cursor-pointer focus:outline-none`}
-                      aria-label={`Open gallery for ${entry.title}`}
-                    >
-                      <img
-                        src={safeUrl(cover.src)}
-                        alt={cover.caption}
-                        loading="lazy"
-                        decoding="async"
-                        className={`absolute inset-0 w-full h-full object-cover ${cover.objectPosition ?? "object-center"} transition-transform duration-500 group-hover:scale-105`}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20 pointer-events-none" />
-                      <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md text-white border border-white/15">
-                        {isExposure ? <Building2 className="w-3 h-3 text-cyan-400" /> : <Trophy className="w-3 h-3 text-amber-400" />}
-                        {entry.group}
-                      </span>
-                    </button>
+        {/* Continuous Dual-Direction Panoramic Moment Ribbon */}
+        <div className="mt-14 space-y-4">
+          <div className="flex items-center justify-between">
+            <span className="eyebrow">Live Field Highlights Stream</span>
+            <span className="text-xs text-muted-foreground hidden sm:inline">
+              Hover to pause · Click any frame to inspect
+            </span>
+          </div>
 
-                    {/* Side Photo Strip */}
-                    {thumbs.length > 0 && (
-                      <div
-                        className={`col-span-4 grid gap-2 h-full min-h-0 ${
-                          thumbs.length === 1
-                            ? "grid-rows-1"
-                            : thumbs.length === 2
-                            ? "grid-rows-2"
-                            : "grid-rows-3"
-                        }`}
-                      >
-                        {thumbs.map((photo, tIdx) => {
-                          const realIndex = tIdx + 1;
-                          const isLastThumbWithMore = tIdx === thumbs.length - 1 && remainingCount > 0;
-                          return (
-                            <button
-                              key={photo.src}
-                              type="button"
-                              onClick={() => openPhoto(entry, realIndex)}
-                              className="relative w-full h-full min-h-0 overflow-hidden group cursor-pointer focus:outline-none bg-slate-800"
-                              aria-label={`View photo ${realIndex + 1} of ${entry.title}`}
-                            >
-                              <img
-                                src={safeUrl(photo.src)}
-                                alt={photo.caption}
-                                loading="lazy"
-                                decoding="async"
-                                className={`absolute inset-0 w-full h-full object-cover ${photo.objectPosition ?? "object-center"} transition-transform duration-500 group-hover:scale-110`}
-                              />
-                              {isLastThumbWithMore && (
-                                <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px] flex items-center justify-center text-white text-xs sm:text-sm font-bold">
-                                  +{remainingCount} more
-                                </div>
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </div>
+          <div className="glass-card rounded-3xl p-4 sm:p-5 overflow-hidden kinetic-pause-hover relative">
+            {/* Fade Masks */}
+            <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-r from-background/90 to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-l from-background/90 to-transparent z-10 pointer-events-none" />
 
-                {/* Details */}
-                <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-accent/10 text-accent border border-accent/25">
-                        <Sparkles className="w-3 h-3" />
-                        {entry.highlightBadge}
-                      </span>
-                      <span className="text-xs font-mono text-muted-foreground">
-                        {entry.photos.length} Photos
-                      </span>
-                    </div>
+            <div className="space-y-3 overflow-hidden">
+              {/* Track 1 — Left */}
+              <div className="animate-kinetic-left flex gap-3">
+                {rowA.map(({ entry, photo, idx }, i) => (
+                  <button
+                    key={`rowA-${entry.id}-${idx}-${i}`}
+                    type="button"
+                    onClick={() => setGalleryState({ entry, index: idx })}
+                    className="relative flex-shrink-0 w-44 sm:w-52 h-28 sm:h-32 rounded-2xl overflow-hidden border border-border/70 group/frame cursor-pointer hover:scale-[1.03] transition-transform duration-300"
+                  >
+                    <img
+                      src={safeUrl(photo.src)}
+                      alt={photo.caption}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full object-cover ${photo.objectPosition || "object-center"}`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover/frame:opacity-95 transition-opacity" />
+                    <span className="absolute bottom-2 left-2.5 right-2.5 text-left text-[11px] font-semibold text-white truncate">
+                      {entry.title}
+                    </span>
+                  </button>
+                ))}
+              </div>
 
-                    <h3 className="text-xl font-bold text-foreground leading-snug">{entry.title}</h3>
-                    <p className="text-xs sm:text-sm font-medium text-muted-foreground">{entry.subtitle}</p>
-                    <p className="text-sm text-muted-foreground leading-relaxed pt-1">{entry.description}</p>
-                  </div>
-
-                  {/* Card Footer */}
-                  <div className="pt-3.5 border-t border-border/70 flex flex-wrap items-center gap-2.5">
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={() => openPhoto(entry, 0)}
-                      className="rounded-full gap-2 px-4 text-xs font-semibold bg-foreground text-background hover:opacity-90"
-                    >
-                      <Images className="w-3.5 h-3.5" />
-                      View Photos ({entry.photos.length})
-                    </Button>
-
-                    {entry.certificate && (
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={() => {
-                          const certIndex = entry.photos.findIndex((p) => p.src === entry.certificate!.src);
-                          openPhoto(entry, certIndex >= 0 ? certIndex : 0);
-                        }}
-                        className="rounded-full gap-1.5 px-4 text-xs font-semibold border-border"
-                      >
-                        <FileCheck2 className="w-3.5 h-3.5 text-accent" />
-                        {entry.certificate.label}
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+              {/* Track 2 — Right */}
+              <div className="animate-kinetic-right flex gap-3">
+                {rowB.map(({ entry, photo, idx }, i) => (
+                  <button
+                    key={`rowB-${entry.id}-${idx}-${i}`}
+                    type="button"
+                    onClick={() => setGalleryState({ entry, index: idx })}
+                    className="relative flex-shrink-0 w-44 sm:w-52 h-28 sm:h-32 rounded-2xl overflow-hidden border border-border/70 group/frame cursor-pointer hover:scale-[1.03] transition-transform duration-300"
+                  >
+                    <img
+                      src={safeUrl(photo.src)}
+                      alt={photo.caption}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full object-cover ${photo.objectPosition || "object-center"}`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover/frame:opacity-95 transition-opacity" />
+                    <span className="absolute bottom-2 left-2.5 right-2.5 text-left text-[11px] font-semibold text-white truncate">
+                      {photo.caption}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Fullscreen Interactive Photo Gallery Lightbox */}
+      {/* Fullscreen Interactive Photo Album Lightbox */}
       <Dialog open={Boolean(galleryState)} onOpenChange={(open) => !open && setGalleryState(null)}>
-        <DialogContent className="max-w-5xl w-[95vw] max-h-[92vh] overflow-y-auto p-4 sm:p-6 bg-card border border-border rounded-2xl">
+        <DialogContent className="max-w-5xl w-[95vw] max-h-[92vh] overflow-y-auto p-4 sm:p-6 bg-card border border-border rounded-3xl">
           {galleryState && (
             <>
               <DialogHeader className="pr-8 text-left">
@@ -393,7 +631,7 @@ const Achievements = () => {
                     <Award className="w-3 h-3" />
                     {galleryState.entry.highlightBadge}
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground">
+                  <span className="text-xs font-semibold text-muted-foreground tabular-nums">
                     {galleryState.index + 1} / {galleryState.entry.photos.length}
                   </span>
                 </div>
@@ -405,8 +643,7 @@ const Achievements = () => {
                 </p>
               </DialogHeader>
 
-              {/* Main Stage */}
-              <div className="relative mt-2 rounded-xl overflow-hidden bg-slate-950 border border-border flex items-center justify-center min-h-[280px] sm:min-h-[420px]">
+              <div className="relative mt-2 rounded-2xl overflow-hidden bg-slate-950 border border-border flex items-center justify-center min-h-[280px] sm:min-h-[420px]">
                 <img
                   src={safeUrl(galleryState.entry.photos[galleryState.index].src)}
                   alt={galleryState.entry.photos[galleryState.index].caption}
@@ -448,7 +685,6 @@ const Achievements = () => {
                 )}
               </div>
 
-              {/* Thumbnail Strip */}
               {galleryState.entry.photos.length > 1 && (
                 <div className="flex gap-2 overflow-x-auto pt-2 pb-1">
                   {galleryState.entry.photos.map((photo, idx) => (
@@ -458,7 +694,7 @@ const Achievements = () => {
                       onClick={() => setGalleryState((prev) => (prev ? { ...prev, index: idx } : null))}
                       className={`relative flex-shrink-0 w-16 h-16 sm:w-20 sm:h-16 rounded-lg overflow-hidden border-2 transition-all ${
                         idx === galleryState.index
-                          ? "border-accent ring-2 ring-accent/30 scale-[1.02]"
+                          ? "border-accent ring-2 ring-accent/30 scale-[1.03]"
                           : "border-transparent opacity-65 hover:opacity-100"
                       }`}
                     >
@@ -472,6 +708,35 @@ const Achievements = () => {
                   ))}
                 </div>
               )}
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Certificate Lightbox Modal */}
+      <Dialog open={Boolean(certPreview)} onOpenChange={(open) => !open && setCertPreview(null)}>
+        <DialogContent className="max-w-4xl w-[94vw] max-h-[90vh] overflow-y-auto p-4 sm:p-6 bg-card border border-border rounded-3xl">
+          {certPreview && (
+            <>
+              <DialogHeader className="pr-8 text-left">
+                <DialogTitle className="text-lg sm:text-xl font-bold text-foreground">
+                  {certPreview.title}
+                </DialogTitle>
+              </DialogHeader>
+              <div className="mt-3 rounded-2xl overflow-hidden border border-border bg-secondary/40 flex items-center justify-center p-2">
+                <img
+                  src={safeUrl(certPreview.src)}
+                  alt={certPreview.title}
+                  className="max-h-[66vh] w-auto object-contain rounded-xl"
+                />
+              </div>
+              <div className="mt-4 flex justify-end">
+                <a href={safeUrl(certPreview.originalUrl)} target="_blank" rel="noopener noreferrer">
+                  <Button size="sm" className="rounded-full gap-2 px-5 font-semibold">
+                    Open Original Document
+                  </Button>
+                </a>
+              </div>
             </>
           )}
         </DialogContent>

@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Award, ExternalLink, FileCheck2, Briefcase, GraduationCap, Users } from "lucide-react";
+import { Award, Briefcase, ExternalLink, FileCheck2, GraduationCap, Maximize2, Users } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useTiltCard } from "@/hooks/useTiltCard";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
@@ -10,7 +11,7 @@ interface CertificateAttachment {
   previewImage: string;
   originalUrl: string;
   isPdf?: boolean;
-  credentialMeta?: string;
+  meta: string;
 }
 
 interface TimelineItem {
@@ -19,28 +20,107 @@ interface TimelineItem {
   company: string;
   subOrg?: string;
   period: string;
-  type: "leadership" | "work" | "education" | "training";
-  badge?: string;
   summary: string;
   highlightsTitle?: string;
   highlights?: string[];
   tech: string[];
-  logos: { src: string; alt: string }[];
+  logos?: { src: string; alt: string }[];
+  type: "education" | "work" | "training" | "leadership";
+  badge?: string;
   certificate?: CertificateAttachment;
 }
 
+const safeUrl = (path: string) => encodeURI(path).replace(/\(/g, "%28").replace(/\)/g, "%29");
+
 const timelineData: TimelineItem[] = [
+  {
+    date: "2023 – 2026",
+    period: "Aug 2023 – Jun 2026",
+    title: "Diploma in Computer Science Engineering",
+    company: "Thapar Polytechnic College",
+    subOrg: "Patiala, Punjab",
+    type: "education",
+    summary:
+      "Built strong foundations in Python programming, data structures, algorithms, databases, and software development — setting the stage for advanced AI systems engineering.",
+    tech: ["Python", "DSA", "Core CS", "Software Development", "C++"],
+    logos: [{ src: "/tpc_logo.png", alt: "Thapar Polytechnic College Logo" }],
+  },
+  {
+    date: "JUN 2025 – AUG 2025",
+    period: "Jun 2025 – Aug 2025 · 6 Weeks",
+    title: "Summer Trainee — Python, AI/ML & Cybersecurity",
+    company: "Thapar Polytechnic College",
+    subOrg: "Department of Computer Science & Engineering · Patiala",
+    type: "training",
+    badge: "Cert #1256",
+    summary:
+      "Completed six-week intensive summer training on 'Python Powered Projects: From AI to Arcade' through practical engineering labs, model implementation workshops, and mini-projects.",
+    tech: ["Python", "Machine Learning", "Cybersecurity", "Hands-on Labs"],
+    logos: [{ src: "/tpc_logo.png", alt: "Thapar Polytechnic College Logo" }],
+    certificate: {
+      title: "Summer Training Certificate — Thapar Polytechnic College",
+      subtitle: "Sr. No. TPC/CSED/ST/1256 · Python Powered Projects: From AI to Arcade",
+      previewImage: "/certificates/tpc summer training.jpg",
+      originalUrl: "/certificates/tpc summer training.jpg",
+      meta: "6 Weeks · 21 June 2025 to 1 August 2025",
+    },
+  },
+  {
+    date: "JAN 2026 – JUL 2026",
+    period: "Jan 2026 – Jul 2026 · 26 Weeks",
+    title: "AI/ML Developer & Research Intern",
+    company: "IIT Ropar × NIELIT Ropar",
+    subOrg: "Applied AI & ML R&D Internship · Ropar, Punjab",
+    type: "work",
+    badge: "Grade S · 90/100",
+    summary:
+      "Worked on applied artificial intelligence and machine learning initiatives in a research and development environment across computer vision, healthcare applications, deep learning, image processing, gesture recognition, and intelligent software systems.",
+    highlightsTitle: "Areas of contribution",
+    highlights: [
+      "Developed and experimented with machine learning and deep learning models.",
+      "Worked on computer vision and image-processing pipelines.",
+      "Explored healthcare-focused AI applications.",
+      "Implemented model integration into functional software applications.",
+      "Contributed to AI-driven system development and experimentation.",
+      "Worked across development, testing, evaluation, and deployment workflows.",
+    ],
+    tech: ["Python", "Machine Learning", "Deep Learning", "Computer Vision", "TensorFlow", "PyTorch", "OpenCV"],
+    logos: [
+      { src: "/iit_logo.png", alt: "IIT Ropar Logo" },
+      { src: "/nielit_logo.png", alt: "NIELIT Logo" },
+    ],
+    certificate: {
+      title: "IIT Ropar × NIELIT Industrial AI/ML Certificate",
+      subtitle: "Certificate No. 20324 · Roll No. PJ153/4 · Grade S (90/100) · Project: ChromaCrystal UHD",
+      previewImage: "/certificates/iit-certificate.jpg",
+      originalUrl: "/certificates/iit certificate.pdf",
+      isPdf: true,
+      meta: "26 Weeks Duration · 05.01.2026 to 04.07.2026",
+    },
+  },
+  {
+    date: "JUL 2026 – JUN 2029",
+    period: "Jul 2026 – Jun 2029",
+    title: "B.E. — Data Science & Artificial Intelligence",
+    company: "Thapar Institute of Engineering & Technology",
+    subOrg: "Patiala, Punjab",
+    type: "education",
+    summary:
+      "Pursuing undergraduate coursework in deep learning, statistical modeling, and scalable AI engineering — focused on production-grade intelligent systems at TIET.",
+    tech: ["Deep Learning", "Data Science", "AI Systems", "Software Engineering", "Research"],
+    logos: [{ src: "/tiet_logo.png", alt: "TIET Logo" }],
+  },
   {
     date: "PRESENT",
     period: "2026 – Present",
     title: "General Secretary",
     company: "CODE METRICS Research Society",
-    subOrg: "Thapar Institute of Engineering & Technology (TIET) · Operating under CSED & DORSP",
+    subOrg: "Thapar Institute of Engineering & Technology, operating under CSED and DORSP.",
     type: "leadership",
-    badge: "Student Research Leadership",
+    badge: "4 Departments · TICSR",
     summary:
-      "Thapar Institute of Engineering & Technology, operating under CSED and DORSP. As General Secretary, I oversee society operations, coordinate across 4 departments (Research, Tech, Marketing & PR, Media & Design), and drive initiatives that bridge academic research with real-world innovation.",
-    highlightsTitle: "Key Responsibilities & Highlights",
+      "As General Secretary, I oversee society operations, coordinate across 4 departments (Research, Tech, Marketing & PR, Media & Design), and drive initiatives that bridge academic research with real-world innovation.",
+    highlightsTitle: "Key responsibilities & highlights",
     highlights: [
       "Spearheading society strategy, team coordination, and event execution",
       "Collaborating with faculty leadership including Dr. Prashant Singh Rana (President, Associate Professor & Associate Head, CSED) and Ishan Jindal Sir",
@@ -59,318 +139,379 @@ const timelineData: TimelineItem[] = [
       { src: "/tiet_logo.png", alt: "TIET Logo" },
     ],
   },
-  {
-    date: "JAN 2026 – JUL 2026",
-    period: "Jan 2026 – Jul 2026 · 26 Weeks",
-    title: "AI/ML Developer & Research Intern",
-    company: "IIT Ropar × NIELIT Ropar",
-    subOrg: "Applied AI & Machine Learning Research Internship · Ropar, Punjab",
-    type: "work",
-    badge: "Grade S (90/100)",
-    summary:
-      "Worked on applied artificial intelligence and machine learning initiatives in a research and development environment. My work involved exploring and implementing AI-based solutions across computer vision, healthcare applications, deep learning, image processing, gesture recognition, and intelligent software systems.",
-    highlightsTitle: "Areas of Contribution",
-    highlights: [
-      "Developed and experimented with machine learning and deep learning models.",
-      "Worked on computer vision and image-processing pipelines.",
-      "Explored healthcare-focused AI applications.",
-      "Implemented model integration into functional software applications.",
-      "Contributed to AI-driven system development and experimentation.",
-      "Worked across development, testing, evaluation, and deployment workflows.",
-    ],
-    tech: [
-      "Python",
-      "Machine Learning",
-      "Deep Learning",
-      "Computer Vision",
-      "TensorFlow",
-      "PyTorch",
-      "OpenCV",
-    ],
-    logos: [
-      { src: "/iit_logo.png", alt: "IIT Ropar Logo" },
-      { src: "/nielit_logo.png", alt: "NIELIT Logo" },
-    ],
-    certificate: {
-      title: "IIT Ropar × NIELIT Industrial AI/ML Certificate",
-      subtitle: "Certificate No. 20324 · Roll No. PJ153/4 · Grade S (90/100) · Project: ChromaCrystal UHD",
-      previewImage: "/certificates/iit-certificate.jpg",
-      originalUrl: "/certificates/iit certificate.pdf",
-      isPdf: true,
-      credentialMeta: "26 Weeks Duration · 05.01.2026 to 04.07.2026",
-    },
-  },
-  {
-    date: "JUL 2026 – JUN 2029",
-    period: "Jul 2026 – Jun 2029",
-    title: "B.E. — Data Science & Artificial Intelligence",
-    company: "Thapar Institute of Engineering & Technology (TIET)",
-    subOrg: "Patiala, Punjab",
-    type: "education",
-    summary:
-      "Pursuing undergraduate studies in Data Science and Artificial Intelligence, focusing on deep learning architectures, statistical modeling, research methodology, and production-scale AI engineering.",
-    tech: ["Deep Learning", "Data Science", "AI Systems", "Software Engineering", "Research"],
-    logos: [{ src: "/tiet_logo.png", alt: "TIET Logo" }],
-  },
-  {
-    date: "JUN 2025 – AUG 2025",
-    period: "Jun 2025 – Aug 2025 · 6 Weeks",
-    title: "Summer Trainee — Python, AI/ML & Cybersecurity",
-    company: "Thapar Polytechnic College",
-    subOrg: "Department of Computer Science & Engineering · Patiala",
-    type: "training",
-    badge: "Sr. No. TPC/CSED/ST/1256",
-    summary:
-      "Completed six-week intensive summer training on 'Python Powered Projects: From AI to Arcade' — building applied Python, AI/ML, and cybersecurity workflows through hands-on engineering labs and mini-projects.",
-    tech: ["Python", "Machine Learning", "Cybersecurity", "Applied Projects"],
-    logos: [{ src: "/tpc_logo.png", alt: "Thapar Polytechnic College Logo" }],
-    certificate: {
-      title: "Summer Training Certificate — Thapar Polytechnic College",
-      subtitle: "Sr. No. TPC/CSED/ST/1256 · Python Powered Projects: From AI to Arcade",
-      previewImage: "/certificates/tpc summer training.jpg",
-      originalUrl: "/certificates/tpc summer training.jpg",
-      credentialMeta: "6 Weeks · 21 June 2025 to 1 August 2025",
-    },
-  },
-  {
-    date: "AUG 2023 – JUN 2026",
-    period: "Aug 2023 – Jun 2026",
-    title: "Diploma in Computer Science Engineering",
-    company: "Thapar Polytechnic College",
-    subOrg: "Patiala, Punjab",
-    type: "education",
-    summary:
-      "Built strong foundations in Python programming, data structures, algorithms, databases, and full-stack software development — laying the groundwork for advanced AI systems research and deployment.",
-    tech: ["Python", "DSA", "Core CS", "Software Development", "C++"],
-    logos: [{ src: "/tpc_logo.png", alt: "Thapar Polytechnic College Logo" }],
-  },
 ];
 
-const typeMeta: Record<
-  TimelineItem["type"],
-  { label: string; dotClass: string; badgeClass: string; icon: typeof Briefcase }
-> = {
-  leadership: {
-    label: "Leadership",
-    dotClass: "bg-indigo-600 dark:bg-indigo-400",
-    badgeClass: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25",
-    icon: Users,
-  },
-  work: {
-    label: "Experience",
-    dotClass: "bg-emerald-600 dark:bg-emerald-400",
-    badgeClass: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25",
-    icon: Briefcase,
-  },
-  training: {
-    label: "Training",
-    dotClass: "bg-amber-600 dark:bg-amber-400",
-    badgeClass: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25",
-    icon: Award,
-  },
-  education: {
-    label: "Education",
-    dotClass: "bg-blue-600 dark:bg-blue-400",
-    badgeClass: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25",
-    icon: GraduationCap,
-  },
+const typeColors: Record<TimelineItem["type"], string> = {
+  leadership: "bg-indigo-500",
+  work: "bg-emerald-500",
+  training: "bg-amber-500",
+  education: "bg-blue-500",
 };
 
-const safeUrl = (path: string) => encodeURI(path).replace(/\(/g, "%28").replace(/\)/g, "%29");
+const typeRingGlow: Record<TimelineItem["type"], string> = {
+  leadership: "rgba(99, 102, 241, 0.55)",
+  work: "rgba(16, 185, 129, 0.55)",
+  training: "rgba(245, 158, 11, 0.55)",
+  education: "rgba(59, 130, 246, 0.55)",
+};
 
-const Timeline = () => {
-  const { ref, isVisible } = useScrollAnimation();
-  const [activeCertificate, setActiveCertificate] = useState<CertificateAttachment | null>(null);
+const typeLabel: Record<TimelineItem["type"], string> = {
+  leadership: "Leadership",
+  work: "Experience",
+  training: "Training",
+  education: "Education",
+};
+
+const typeIcon: Record<TimelineItem["type"], typeof Briefcase> = {
+  leadership: Users,
+  work: Briefcase,
+  training: Award,
+  education: GraduationCap,
+};
+
+const TiltCard = ({
+  item,
+  revealed,
+  onOpenCertificate,
+}: {
+  item: TimelineItem;
+  revealed: boolean;
+  onOpenCertificate: (cert: CertificateAttachment) => void;
+}) => {
+  const { cardRef, spotRef, onMouseMove, onMouseLeave } = useTiltCard(6);
+  const TypeIcon = typeIcon[item.type];
 
   return (
-    <section id="timeline" ref={ref} className="py-16 sm:py-24 relative">
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 relative z-10">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <span className="eyebrow">Experience &amp; Education</span>
-          <h2 className="display-heading text-3xl sm:text-5xl font-extrabold mt-4 tracking-tight">
-            Tracing the Arc.
+    <div
+      ref={cardRef}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+      onClick={(e) => {
+        const rect = cardRef.current?.getBoundingClientRect();
+        if (!rect || !cardRef.current) return;
+        const ripple = document.createElement("div");
+        ripple.className = "card-ripple-effect";
+        ripple.style.left = `${e.clientX - rect.left}px`;
+        ripple.style.top = `${e.clientY - rect.top}px`;
+        cardRef.current.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 650);
+      }}
+      className={`glass-card group h-full p-4 sm:p-5 rounded-2xl relative overflow-hidden flex flex-col justify-between foil-sweep
+        transition-all duration-300 ease-out will-change-transform
+        ${revealed ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-4 scale-95"}`}
+    >
+      <div className="card-spotlight" ref={spotRef} />
+
+      <div>
+        {/* Category Header */}
+        <div className="flex flex-wrap items-center justify-between gap-1.5 mb-3">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className={`w-2 h-2 rounded-full ${typeColors[item.type]} flex-shrink-0`} />
+            <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-semibold inline-flex items-center gap-1 whitespace-nowrap">
+              <TypeIcon className="w-3 h-3 flex-shrink-0" />
+              {typeLabel[item.type]}
+            </span>
+          </div>
+          {item.badge && (
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-accent/10 text-accent border border-accent/20 whitespace-nowrap">
+              {item.badge}
+            </span>
+          )}
+        </div>
+
+        {/* Date, Role & Company */}
+        <p className="text-xs text-muted-foreground mb-1 font-medium tabular-nums">{item.period}</p>
+        <h3 className="text-base sm:text-lg font-bold mb-1 text-foreground leading-snug">{item.title}</h3>
+        <p className="text-sm font-semibold text-foreground/85">{item.company}</p>
+        {item.subOrg && (
+          <p className="text-xs text-muted-foreground mt-0.5 leading-snug">{item.subOrg}</p>
+        )}
+
+        {/* Institutional Logos */}
+        {item.logos && item.logos.length > 0 && (
+          <div className="mt-3 mb-3 flex flex-wrap items-center gap-2">
+            {item.logos.map((logo) => (
+              <div
+                key={logo.src}
+                className="clay-well w-9 h-9 rounded-lg border border-border/70 p-1 flex items-center justify-center"
+              >
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Summary */}
+        <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed mt-2 text-left">
+          {item.summary}
+        </p>
+
+        {/* Detailed Contributions / Highlights */}
+        {item.highlights && item.highlights.length > 0 && (
+          <div className="mt-3 pt-2.5 border-t border-border/50 space-y-1.5">
+            {item.highlightsTitle && (
+              <p className="text-[10px] uppercase tracking-[0.18em] font-semibold text-foreground/80">
+                {item.highlightsTitle}
+              </p>
+            )}
+            <ul className="space-y-1">
+              {item.highlights.map((bullet, idx) => (
+                <li key={idx} className="flex items-start gap-1.5 text-[11.5px] sm:text-xs text-muted-foreground leading-snug">
+                  <span className={`w-1.5 h-1.5 rounded-full ${typeColors[item.type]} mt-1.5 flex-shrink-0`} />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-4 space-y-3">
+        {/* Clickable Certificate Attachment */}
+        {item.certificate && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenCertificate(item.certificate!);
+            }}
+            className="w-full group/cert flex items-center justify-between gap-2.5 p-2 rounded-xl border border-accent/25 bg-accent/8 hover:bg-accent/15 text-left transition-all cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <img
+                src={safeUrl(item.certificate.previewImage)}
+                alt={item.certificate.title}
+                loading="lazy"
+                decoding="async"
+                className="w-10 h-8 rounded-md object-cover border border-border flex-shrink-0"
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-foreground truncate flex items-center gap-1">
+                  <FileCheck2 className="w-3.5 h-3.5 text-accent flex-shrink-0" />
+                  <span>View Certificate</span>
+                </p>
+                <p className="text-[10px] text-muted-foreground truncate">{item.certificate.meta}</p>
+              </div>
+            </div>
+            <Maximize2 className="w-3.5 h-3.5 text-accent flex-shrink-0 transition-transform group-hover/cert:scale-110" />
+          </button>
+        )}
+
+        {/* Skills / Tech Badges */}
+        <div className="flex flex-wrap gap-1.5">
+          {item.tech.map((tag) => (
+            <span
+              key={tag}
+              className="tech-chip inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-secondary/85 text-foreground font-medium border border-border/60 hover:border-accent/40"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const TimelineItemDesktop = ({
+  item,
+  index,
+  total,
+  onOpenCertificate,
+}: {
+  item: TimelineItem;
+  index: number;
+  total: number;
+  onOpenCertificate: (cert: CertificateAttachment) => void;
+}) => {
+  const { ref, isVisible } = useScrollAnimation();
+  const reverseIdx = total - 1 - index;
+  // Snappy instant-feel right-to-left stagger (max ~180ms total instead of 1400ms lag)
+  const delayMs = reverseIdx * 45;
+
+  return (
+    <div className="flex-1 flex flex-col items-stretch group relative min-w-0">
+      {/* Node Dot & Connector Stem riding the horizontal Arc */}
+      <div className="absolute top-[-10px] left-1/2 -translate-x-1/2 flex flex-col items-center z-10 pointer-events-none">
+        <div
+          className={`w-4 h-4 rounded-full border-2 transition-all duration-300 bg-background ${
+            isVisible
+              ? `${typeColors[item.type]} border-white/60 dark:border-white/40 scale-110 group-hover:scale-125`
+              : "border-border scale-75 opacity-60"
+          }`}
+          style={{
+            transitionDelay: `${delayMs}ms`,
+            boxShadow: isVisible ? `0 0 14px ${typeRingGlow[item.type]}` : undefined,
+          }}
+        />
+        <div
+          className={`h-6 w-px transition-all duration-300 bg-gradient-to-b ${
+            isVisible ? "from-accent/50 to-transparent" : "from-border to-transparent opacity-0"
+          }`}
+          style={{ transitionDelay: `${delayMs}ms` }}
+        />
+      </div>
+
+      <div
+        ref={ref}
+        className="w-full flex-1 pt-7 transition-all duration-300 ease-out"
+        style={{
+          opacity: isVisible ? 1 : 0,
+          transform: isVisible ? "translateY(0)" : "translateY(14px)",
+          transitionDelay: `${delayMs}ms`,
+        }}
+      >
+        <TiltCard item={item} revealed={isVisible} onOpenCertificate={onOpenCertificate} />
+      </div>
+    </div>
+  );
+};
+
+const TimelineItemMobile = ({
+  item,
+  onOpenCertificate,
+}: {
+  item: TimelineItem;
+  onOpenCertificate: (cert: CertificateAttachment) => void;
+}) => {
+  const { ref, isVisible } = useScrollAnimation();
+
+  return (
+    <div ref={ref} className="relative">
+      <div className="absolute -left-[25px] top-4 z-10">
+        <div
+          className={`w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ${
+            isVisible
+              ? `${typeColors[item.type]} border-white/60 shadow-lg scale-110`
+              : "bg-background border-border scale-75 opacity-60"
+          }`}
+          style={{
+            boxShadow: isVisible ? `0 0 12px ${typeRingGlow[item.type]}` : undefined,
+          }}
+        />
+      </div>
+      <div
+        className="ml-3 transition-all duration-300 ease-out"
+        style={{
+          opacity: isVisible ? 1 : 0,
+          transform: isVisible ? "translateY(0)" : "translateY(12px)",
+        }}
+      >
+        <TiltCard item={item} revealed={isVisible} onOpenCertificate={onOpenCertificate} />
+      </div>
+    </div>
+  );
+};
+
+const Timeline = () => {
+  const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation();
+  const { ref: trackRef, isVisible: trackVisible } = useScrollAnimation();
+  const [activeCertificate, setActiveCertificate] = useState<CertificateAttachment | null>(null);
+  const total = timelineData.length;
+
+  return (
+    <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden" id="timeline">
+      <div className="aurora-bg" aria-hidden />
+      <div className="max-w-[96rem] mx-auto relative z-10">
+        <div
+          ref={titleRef}
+          className={`${titleVisible ? "scroll-animate" : "opacity-0"} text-center mb-14 lg:mb-20`}
+        >
+          <span className="eyebrow justify-center">The Journey</span>
+          <h2 className="display-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mt-4">
+            Tracing the Arc
           </h2>
-          <p className="text-muted-foreground text-base sm:text-lg mt-3 leading-relaxed">
-            Academic foundations, research internships, and leadership roles driving real-world AI systems.
+          <p className="text-muted-foreground mt-4 max-w-xl mx-auto text-sm sm:text-base">
+            From foundations to frontier — revealed right to left, the way the story was built.
           </p>
         </div>
 
-        {/* Vertical Architectural Timeline (Instant reveal on scroll — zero artificial lag) */}
-        <div className="relative pl-6 sm:pl-10 space-y-6 sm:space-y-8">
-          {/* Vertical Spine */}
+        {/* Desktop Right-to-Left Architectural Horizontal Arc */}
+        <div className="hidden xl:block relative mt-8">
+          <div className="absolute top-6 left-0 right-0 h-px bg-border" />
+
           <div
-            aria-hidden="true"
-            className="absolute left-2 sm:left-3.5 top-2 bottom-2 w-px bg-gradient-to-b from-accent/60 via-border to-transparent"
+            ref={trackRef}
+            className="absolute top-6 left-0 right-0 h-[2px] bg-gradient-to-l from-indigo-500 via-accent to-emerald-500 transition-transform duration-500 ease-out origin-right"
+            style={{
+              transform: `scaleX(${trackVisible ? 1 : 0})`,
+              willChange: "transform",
+              boxShadow: "0 0 12px hsl(var(--accent) / 0.55)",
+            }}
           />
 
-          {timelineData.map((item) => {
-            const meta = typeMeta[item.type];
-            const TypeIcon = meta.icon;
-
-            return (
-              <div
+          <div className="grid grid-cols-5 items-stretch pt-4 gap-3.5 relative z-10">
+            {[...timelineData].reverse().map((item, index) => (
+              <TimelineItemDesktop
                 key={`${item.title}-${item.date}`}
-                className={`relative transition-opacity duration-300 ${
-                  isVisible ? "opacity-100" : "opacity-95"
-                }`}
-              >
-                {/* Node dot on spine */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[22px] sm:-left-[30px] top-7 w-3.5 h-3.5 rounded-full ring-4 ring-background ${meta.dotClass}`}
-                />
+                item={item}
+                index={index}
+                total={total}
+                onOpenCertificate={setActiveCertificate}
+              />
+            ))}
+          </div>
+        </div>
 
-                <article className="surface-card rounded-2xl sm:rounded-3xl p-5 sm:p-7">
-                  {/* Top Metadata Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
-                    <div className="flex items-start gap-3.5 sm:gap-4">
-                      {/* Institution Logos */}
-                      <div className="flex items-center -space-x-2 flex-shrink-0 pt-0.5">
-                        {item.logos.map((logo) => (
-                          <div
-                            key={logo.src}
-                            className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border border-border/80 shadow-xs p-1.5 flex items-center justify-center overflow-hidden"
-                          >
-                            <img
-                              src={logo.src}
-                              alt={logo.alt}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-full h-full object-contain"
-                            />
-                          </div>
-                        ))}
-                      </div>
+        {/* Mobile & Tablet Vertical Tracing the Arc Spine */}
+        <div className="xl:hidden relative pl-7 sm:pl-8 mt-6">
+          <div className="absolute left-3.5 top-0 bottom-0 w-px bg-border" />
+          <div
+            className="absolute left-3.5 top-0 w-[2px] bg-gradient-to-b from-indigo-500 via-accent to-emerald-500 transition-transform duration-500 ease-out origin-top"
+            style={{
+              height: "100%",
+              transform: `scaleY(${trackVisible || titleVisible ? 1 : 0})`,
+              willChange: "transform",
+              boxShadow: "0 0 10px hsl(var(--accent) / 0.5)",
+            }}
+          />
 
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${meta.badgeClass}`}
-                          >
-                            <TypeIcon className="w-3 h-3" />
-                            {meta.label}
-                          </span>
-                          <span className="text-xs font-mono font-medium text-muted-foreground tabular-nums">
-                            {item.period}
-                          </span>
-                          {item.badge && (
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-secondary text-foreground border border-border">
-                              {item.badge}
-                            </span>
-                          )}
-                        </div>
-
-                        <h3 className="text-xl sm:text-2xl font-bold text-foreground leading-snug">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm sm:text-base font-semibold text-accent mt-0.5">
-                          {item.company}
-                        </p>
-                        {item.subOrg && (
-                          <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                            {item.subOrg}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Certificate Action Button */}
-                    {item.certificate && (
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setActiveCertificate(item.certificate!)}
-                        className="rounded-full gap-2 px-4 py-2 text-xs font-semibold border-accent/35 bg-accent/8 hover:bg-accent hover:text-accent-foreground text-accent transition-all self-start flex-shrink-0"
-                      >
-                        <FileCheck2 className="w-3.5 h-3.5" />
-                        View Certificate
-                      </Button>
-                    )}
-                  </div>
-
-                  {/* Summary */}
-                  <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
-                    {item.summary}
-                  </p>
-
-                  {/* Structured Bullets */}
-                  {item.highlights && item.highlights.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-border/70">
-                      {item.highlightsTitle && (
-                        <h4 className="text-xs uppercase tracking-[0.16em] font-bold text-foreground mb-2.5">
-                          {item.highlightsTitle}
-                        </h4>
-                      )}
-                      <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
-                        {item.highlights.map((bullet) => (
-                          <li
-                            key={bullet}
-                            className="flex items-start gap-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" />
-                            <span>{bullet}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {/* Skills / Domains */}
-                  <div className="mt-4 pt-4 border-t border-border/60 flex flex-wrap gap-1.5 sm:gap-2">
-                    {item.tech.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-1 rounded-lg text-xs font-medium bg-secondary/75 text-foreground border border-border/80"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              </div>
-            );
-          })}
+          <div className="space-y-8">
+            {[...timelineData].reverse().map((item) => (
+              <TimelineItemMobile
+                key={`${item.title}-${item.date}`}
+                item={item}
+                onOpenCertificate={setActiveCertificate}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Expanded Certificate Lightbox Modal */}
       <Dialog open={Boolean(activeCertificate)} onOpenChange={(open) => !open && setActiveCertificate(null)}>
-        <DialogContent className="max-w-4xl w-[94vw] max-h-[92vh] overflow-y-auto p-4 sm:p-6 bg-card border border-border rounded-2xl">
+        <DialogContent className="max-w-4xl w-[94vw] max-h-[92vh] overflow-y-auto p-4 sm:p-6 bg-card border border-border rounded-3xl">
           {activeCertificate && (
             <>
               <DialogHeader className="pr-8 text-left">
-                <DialogTitle className="text-lg sm:text-xl font-bold text-foreground">
+                <DialogTitle className="text-lg sm:text-2xl font-bold text-foreground">
                   {activeCertificate.title}
                 </DialogTitle>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1">
                   {activeCertificate.subtitle}
                 </p>
-                {activeCertificate.credentialMeta && (
-                  <p className="text-xs font-mono text-accent mt-1">
-                    {activeCertificate.credentialMeta}
-                  </p>
-                )}
+                <p className="text-xs text-accent font-semibold mt-1">{activeCertificate.meta}</p>
               </DialogHeader>
 
-              <div className="mt-3 rounded-xl overflow-hidden border border-border bg-secondary/40 flex items-center justify-center p-2">
+              <div className="mt-3 rounded-2xl overflow-hidden border border-border bg-secondary/40 flex items-center justify-center p-2 sm:p-4">
                 <img
                   src={safeUrl(activeCertificate.previewImage)}
                   alt={activeCertificate.title}
-                  className="max-h-[65vh] w-auto object-contain rounded-lg"
+                  className="max-h-[64vh] w-auto object-contain rounded-xl shadow-lg"
                 />
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs text-muted-foreground">
-                  Verified academic &amp; industrial training credential
+                  Official verified academic &amp; industrial training credential
                 </span>
-                <a
-                  href={safeUrl(activeCertificate.originalUrl)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href={safeUrl(activeCertificate.originalUrl)} target="_blank" rel="noopener noreferrer">
                   <Button size="sm" className="rounded-full gap-2 px-5 font-semibold">
                     <ExternalLink className="w-3.5 h-3.5" />
                     {activeCertificate.isPdf ? "Open Original PDF" : "Open Full Resolution"}

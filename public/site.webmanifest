@@ -1,12 +1,22 @@
 {
-  "name": "Bhavya Kansal — AI/ML Researcher & Developer",
+  "name": "Bhavya Kansal — AI Researcher & Developer",
   "short_name": "Bhavya Kansal",
-  "description": "Portfolio of Bhavya Kansal — Multidisciplinary AI Researcher & Developer specializing in Generative AI, Healthcare AI, Computer Vision, Robotics, and Agentic Systems.",
+  "description": "Multidisciplinary AI Researcher & Developer focused on Generative AI, healthcare intelligence, computer vision, robotics, and agentic systems.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#090d16",
   "theme_color": "#2563eb",
   "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
     {
       "src": "/og-banner.jpg",
       "sizes": "1200x630",
