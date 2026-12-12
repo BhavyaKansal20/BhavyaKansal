@@ -1,150 +1,71 @@
-import React, { useState, useEffect, useRef } from 'react';
-
+import React, { useState, useEffect } from "react";
+import { Sparkles, X } from "lucide-react";
 
 const MobileFAB: React.FC = () => {
   const [showTooltip, setShowTooltip] = useState(false);
-  const fabRef = useRef<HTMLButtonElement>(null);
-  const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
-    // Check if welcome popup has been shown before
-    const popupShown = localStorage.getItem('aagni-welcome-shown');
+    const popupShown = localStorage.getItem("aagni-welcome-shown");
     if (!popupShown) {
-      const timer = setTimeout(() => {
+      const showTimer = window.setTimeout(() => {
         setShowTooltip(true);
-
-        // Auto dismiss after 8 seconds
-        setTimeout(() => {
-          setShowTooltip(false);
-          localStorage.setItem('aagni-welcome-shown', 'true');
-        }, 8000);
-      }, 2000);
-
-      return () => clearTimeout(timer);
+      }, 2800);
+      const hideTimer = window.setTimeout(() => {
+        setShowTooltip(false);
+        localStorage.setItem("aagni-welcome-shown", "true");
+      }, 9800);
+      return () => {
+        window.clearTimeout(showTimer);
+        window.clearTimeout(hideTimer);
+      };
     }
   }, []);
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!isDesktopPointer) return;
-
-    let targetX = 0;
-    let targetY = 0;
-
-    const applyTransform = () => {
-      if (!fabRef.current) return;
-      fabRef.current.style.transform = `translate(${targetX}px, ${targetY}px)`;
-      rafRef.current = null;
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!fabRef.current) return;
-
-      const fabRect = fabRef.current.getBoundingClientRect();
-      const fabCenterX = fabRect.left + fabRect.width / 2;
-      const fabCenterY = fabRect.top + fabRect.height / 2;
-
-      const distance = Math.sqrt(
-        Math.pow(e.clientX - fabCenterX, 2) + Math.pow(e.clientY - fabCenterY, 2)
-      );
-
-      // Magnet effect within 100px radius
-      if (distance < 100) {
-        const attraction = Math.max(0, (100 - distance) / 100);
-        targetX = (e.clientX - fabCenterX) * attraction * 0.15;
-        targetY = (e.clientY - fabCenterY) * attraction * 0.15;
-      } else {
-        targetX = 0;
-        targetY = 0;
-      }
-
-      if (rafRef.current === null) {
-        rafRef.current = window.requestAnimationFrame(applyTransform);
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      if (rafRef.current !== null) {
-        window.cancelAnimationFrame(rafRef.current);
-      }
-      if (fabRef.current) {
-        fabRef.current.style.transform = 'translate(0px, 0px)';
-      }
-    };
-  }, []);
-
   const handleClick = () => {
-    window.dispatchEvent(new CustomEvent('open-command-palette'));
+    window.dispatchEvent(new CustomEvent("open-command-palette"));
     setShowTooltip(false);
+    localStorage.setItem("aagni-welcome-shown", "true");
   };
 
   return (
     <>
       <button
-        ref={fabRef}
-        aria-label="Open AI chatbot"
+        type="button"
+        aria-label="Open AAGNI AI Assistant"
         onClick={handleClick}
         id="mobile-fab"
-        className="fixed bottom-6 right-4 md:bottom-8 md:right-8 z-40 w-16 h-16 md:w-20 md:h-20 rounded-full bg-transparent p-0 group flex items-center justify-center cursor-pointer aagni-float"
+        className="fixed bottom-4 right-4 sm:bottom-7 sm:right-7 z-40 group flex items-center justify-center sm:gap-2.5 w-11 h-11 sm:w-auto sm:h-12 sm:px-5 rounded-full bg-foreground text-background border border-border/40 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.45)] dark:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.8)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 cursor-pointer"
       >
-        <div className="w-full h-full rounded-full overflow-hidden relative aagni-glow-blink">
-          <img 
-            src="/aagni-avatar.png" 
-            alt="AAGNI AI" 
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110 relative z-10"
-          />
-        </div>
+        <span className="relative flex items-center justify-center w-6 h-6 rounded-full bg-accent text-white flex-shrink-0">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-foreground" />
+        </span>
+        <span className="hidden sm:inline text-sm font-semibold tracking-tight whitespace-nowrap">
+          AAGNI AI
+        </span>
       </button>
 
-      {/* Welcome speech bubble */}
       {showTooltip && (
-        <div 
-          className="fixed bottom-24 right-4 md:bottom-32 md:right-8 z-50 max-w-[220px] aagni-popup-appear"
-        >
-          <div className="bg-[#111b21] border border-[#2a3942] text-[#e9edef] px-4 py-3 rounded-2xl rounded-br-sm text-sm shadow-2xl">
-            <span className="text-base mr-1">👋</span> Hey! I'm <strong className="text-cyan-400">AAGNI AI</strong> — ask me anything about Bhavya!
+        <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-7 z-40 max-w-[260px] animate-slide-up">
+          <div className="bg-popover border border-border text-popover-foreground px-4 py-3 rounded-2xl rounded-br-sm text-xs sm:text-sm shadow-xl flex items-start gap-2.5">
+            <div className="leading-relaxed">
+              Hi! Ask <strong className="text-accent font-semibold">AAGNI AI</strong> about Bhavya's research, projects, or experience.
+            </div>
+            <button
+              type="button"
+              aria-label="Dismiss tip"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowTooltip(false);
+                localStorage.setItem("aagni-welcome-shown", "true");
+              }}
+              className="text-muted-foreground hover:text-foreground p-0.5 flex-shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
       )}
-
-      <style>{`
-        @keyframes aagniFloat {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-6px); }
-        }
-
-        @keyframes aagniGlowBlink {
-          0%, 100% { box-shadow: 0 0 0px rgba(6, 182, 212, 0), 0 0 0px rgba(59, 130, 246, 0); }
-          50% { box-shadow: 0 0 14px rgba(6, 182, 212, 0.6), 0 0 28px rgba(59, 130, 246, 0.3); }
-        }
-
-        @keyframes aagniPopupAppear {
-          0% { opacity: 0; transform: translateY(12px) scale(0.9); }
-          100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        @keyframes aagniPopupFade {
-          0% { opacity: 1; }
-          100% { opacity: 0; transform: translateY(-8px) scale(0.95); }
-        }
-
-        .aagni-float {
-          animation: aagniFloat 3s ease-in-out infinite;
-        }
-
-        .aagni-glow-blink {
-          animation: aagniGlowBlink 2.5s ease-in-out infinite;
-          border-radius: 9999px;
-        }
-
-        .aagni-popup-appear {
-          animation: aagniPopupAppear 0.4s ease-out, aagniPopupFade 0.5s ease-in 7.5s forwards;
-          animation-fill-mode: both;
-        }
-      `}</style>
     </>
   );
 };

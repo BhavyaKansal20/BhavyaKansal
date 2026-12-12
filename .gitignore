@@ -3,3 +3,7 @@ dist
 .env
 .env.local
 backend/.env
+.DS_Store
+**/.DS_Store
+._*
+vite.config.ts.timestamp-*

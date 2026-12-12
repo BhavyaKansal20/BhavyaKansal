@@ -19,6 +19,8 @@ const ThemeToggle = () => {
     <Button
       variant="ghost"
       size="icon"
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       className="rounded-full w-10 h-10 hover:bg-black/5 dark:hover:bg-white/10 transition-all group"
     >

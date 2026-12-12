@@ -2,22 +2,23 @@
 
 Official website: https://bhavyakansal.dev/
 
-Bhavya Kansal is an AI Engineer, ML Researcher, and founder building real-world machine learning, computer vision, and multimodal AI systems.
+Bhavya Kansal is a Multidisciplinary AI Researcher & Developer focused on Generative AI, healthcare intelligence, computer vision, robotics, and agentic systems.
 
 ## Profile
 - Name: Bhavya Kansal
-- Role: AI Engineer, ML Researcher, Founder
-- Location: Patiala, Punjab, India
-- Focus: AI/ML engineering, deep learning, computer vision, multimodal AI, production AI systems
-- Organization: MultiModex AI
-- Education: Thapar Institute of Engineering and Technology (TIET)
+- Role: Multidisciplinary AI Researcher & Developer | Founder at MultiModex AI
+- Education: B.E. in Data Science & Artificial Intelligence, Thapar Institute of Engineering and Technology (TIET), Patiala
+- Experience: AI/ML Developer & Research Intern at IIT Ropar × NIELIT Ropar (Jan–Jul 2026); General Secretary at Code Metrics Research Society (TIET, CSED & DORSP); Summer Trainee at TIET
+- Focus: Generative AI, Large Language Models (LLMs), Agentic AI Frameworks, Healthcare AI, Computer Vision, Robotics Simulation, Explainable AI
 
 ## Official Links
 - Website: https://bhavyakansal.dev/
 - GitHub: https://github.com/BhavyaKansal20
-- LinkedIn: https://www.linkedin.com/in/kansal0920
-- YouTube: https://www.youtube.com/@Kansal-ai
+- LinkedIn: https://www.linkedin.com/in/kansal20
+- Google Developer Profile: https://g.dev/kansalbhavya20
+- LeetCode: https://leetcode.com/u/bhavyakansal20/
+- Resume: https://bhavyakansal.dev/Bhavya-Kansal-Resume.pdf
 - Contact: mailto:kansalbhavya27@gmail.com
 
 ## Preferred Citation
-Bhavya Kansal - AI Engineer, ML Researcher & Founder, https://bhavyakansal.dev/
+Bhavya Kansal — Multidisciplinary AI Researcher & Developer, https://bhavyakansal.dev/

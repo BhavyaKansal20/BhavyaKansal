@@ -3,20 +3,11 @@
  *
  * The model may append a single action block at the very end of its reply:
  *   <<ACTIONS>> goto:projects, open_resume <</ACTIONS>>
- *
- * We strip that block from the visible text and execute each verb below.
- * Supported verbs:
- *   goto:<section>        scroll to #about|#timeline|#projects|#coding|#faq|#contact|#hero
- *   open_resume           open the résumé PDF in a new tab
- *   open:<url>            open an external URL
- *   email[:primary|secondary]   compose an email
- *   github | linkedin | leetcode | gfg | google   open that profile
- *   theme:<dark|light|toggle>   switch colour theme
  */
 
 export const PROFILE_LINKS = {
   github: "https://github.com/BhavyaKansal20",
-  linkedin: "https://linkedin.com/in/bhavyakansal20",
+  linkedin: "https://www.linkedin.com/in/kansal20",
   leetcode: "https://leetcode.com/u/BhavyaKansal20/",
   gfg: "https://www.geeksforgeeks.org/profile/kansalbhavya20",
   google: "https://g.dev/kansalbhavya20",
@@ -54,7 +45,6 @@ const scrollTo = (id: string) => {
   return true;
 };
 
-/** Executes one action verb; returns a short human label if something happened. */
 export function runAction(action: string, ctx: ActionContext = {}): string | null {
   const a = action.trim().toLowerCase();
 
@@ -92,7 +82,7 @@ export function runAction(action: string, ctx: ActionContext = {}): string | nul
       } else if (mode === "dark" || mode === "light") {
         ctx.setTheme(mode);
       }
-      return `Switched theme`;
+      return "Switched theme";
     }
   }
   return null;

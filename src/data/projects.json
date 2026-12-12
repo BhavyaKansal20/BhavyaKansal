@@ -2,71 +2,66 @@
   {
     "id": "healthy-ai",
     "title": "Healthy AI",
-    "description": "Live AI health intelligence platform for heart, diabetes, and brain tumor risk workflows.",
-    "fullDescription": "Healthy AI is a deployable ML product that combines tabular and vision pipelines in one Flask application. It supports heart disease and diabetes risk prediction, brain tumor MRI classification, EDA dashboards, and downloadable PDF reports with secure session-based access.",
+    "description": "Production multi-disease medical AI platform spanning heart disease, diabetes risk, and 4-class brain tumor MRI classification.",
+    "fullDescription": "Healthy AI is a deployable medical AI product combining tabular and computer vision pipelines in one Flask web application. It supports heart disease prediction, diabetes risk assessment, 4-class brain tumor MRI classification (91.62% accuracy via fine-tuned deep CNN), interactive EDA dashboards, and automated downloadable PDF reports.",
     "image": "/healthyai.png",
     "images": [
-      "/healthyai.png",
-      "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1400&q=80"
+      "/healthyai.png"
     ],
     "tags": [
       "Python",
       "Flask",
-      "Scikit-learn",
       "PyTorch",
-      "ReportLab"
+      "Scikit-learn",
+      "Medical AI"
     ],
     "techStack": [
       "Python",
       "Flask",
-      "Scikit-learn",
       "PyTorch",
+      "TensorFlow",
+      "Scikit-learn",
+      "XGBoost",
       "SQLite",
       "Matplotlib",
-      "ReportLab",
-      "HTML"
+      "ReportLab"
     ],
     "category": "Live Projects",
     "featured": true,
     "githubUrl": "https://github.com/BhavyaKansal20/healthy-ai.git",
     "liveUrl": "https://healthyai-dlog.onrender.com",
     "features": [
-      "Heart disease prediction with Gradient Boosting",
-      "Diabetes risk prediction with high-accuracy ML pipeline",
-      "Brain MRI tumor classification with EfficientNet model",
-      "EDA charts, report history, and downloadable PDF summaries",
-      "Secure login flow and protected dashboard routes"
+      "91.62% accuracy on 4-class brain tumor MRI classification via fine-tuned CNN",
+      "Heart disease prediction with Gradient Boosting / Scikit-learn ensemble",
+      "Diabetes risk prediction pipeline with 97.2% reported accuracy",
+      "EDA visualizations, report history, and downloadable ReportLab PDF summaries",
+      "Dark-themed Flask interface with session-authenticated clinician dashboard"
     ],
     "challenges": [
-      "Serving both tabular and image inference flows in one production app",
-      "Maintaining clear UX for non-technical users in healthcare-like workflows",
-      "Keeping deployment stable on Render with compatible ML dependencies"
+      "Serving both tabular and MRI deep-learning inference flows in a single production service",
+      "Maintaining clear UX for non-technical users across clinical prediction workflows",
+      "Keeping deployment stable on Render with optimized ML memory footprint"
     ],
     "metrics": [
       {
-        "value": "Live",
-        "label": "Deployment",
-        "description": "Hosted on Render"
+        "value": "91.62%",
+        "label": "Tumor MRI Acc",
+        "description": "4-class deep CNN classification"
       },
       {
         "value": "97.2%",
         "label": "Diabetes Model",
-        "description": "Reported project accuracy"
+        "description": "Reported validation accuracy"
       },
       {
         "value": "83.7%",
         "label": "Heart Model",
-        "description": "Reported project accuracy"
+        "description": "Reported validation accuracy"
       },
       {
-        "value": "3",
-        "label": "Prediction Modules",
-        "description": "Heart, Diabetes, Brain MRI"
-      },
-      {
-        "value": "2",
-        "label": "GitHub Stars",
-        "description": "Community feedback signal"
+        "value": "Live",
+        "label": "Deployment",
+        "description": "Hosted on Render"
       }
     ],
     "implementation": {
@@ -98,161 +93,166 @@
   {
     "id": "chromacrystal-uhd",
     "title": "ChromaCrystal UHD",
-    "description": "Enterprise-grade, memory-optimized AI pipeline for colorizing, enhancing, and upscaling vintage photographs.",
-    "fullDescription": "ChromaCrystal UHD is an enterprise-grade, memory-optimized AI pipeline that colorizes, enhances, and upscales vintage photographs. Built with an unbreakable Zero-Crash Memory Isolation architecture, it seamlessly orchestrates cascaded AI inferences (DeOldify, GFPGAN, and Real-ESRGAN) on a single machine without RAM exhaustion, supporting FastAPI backends and Dockerized execution.",
+    "description": "Latency-guaranteed FastAPI photo colorization & UHD restoration pipeline (DDColor + GFPGAN + Real-ESRGAN) with Next.js 15 UI.",
+    "fullDescription": "ChromaCrystal UHD is a latency-guaranteed AI photo colorization and restoration platform orchestrating DDColor, GFPGAN, and Real-ESRGAN. Engineered to serve 20+ concurrent users under a strict 20-second SLA on a 2-core, 16GB free-tier server, it cuts per-image latency by 83% (15s -> 2.5s) via dynamic load-shedding, eliminates cold-start overhead (30s -> 0s) with global caching, prevents OOM crashes through mutex-isolated inference, and delivers 60 FPS WebSocket job tracking on a Next.js 15 TypeScript frontend.",
     "image": "/chromacrystal.png",
     "images": [
       "/chromacrystal.png"
     ],
     "tags": [
       "Python",
-      "PyTorch",
       "FastAPI",
-      "ONNX",
-      "DeOldify",
-      "Docker"
+      "Next.js 15",
+      "PyTorch",
+      "DDColor"
     ],
     "techStack": [
       "Python",
-      "PyTorch",
       "FastAPI",
-      "ONNX",
-      "OpenCV",
-      "Gradio",
-      "DeOldify",
+      "Next.js 15",
+      "TypeScript",
+      "PyTorch",
+      "DDColor",
       "GFPGAN",
       "Real-ESRGAN",
       "Docker",
-      "Hugging Face Spaces",
-      "TypeScript"
+      "Hugging Face Spaces"
     ],
     "category": "Live Projects",
     "featured": true,
     "githubUrl": "https://github.com/BhavyaKansal20/ChromaCrystal_UHD.git",
     "liveUrl": "https://bhavyakansal20-chromacrystal-uhd.hf.space",
     "features": [
-      "Colorizes vintage black and white photographs using DeOldify",
-      "Restores and enhances facial details using GFPGAN",
-      "Super-resolves and upscales images with Real-ESRGAN",
-      "Zero-Crash Memory Isolation architecture for cascaded model flows",
-      "FastAPI backend with Gradio UI layer for rapid serving"
+      "83% per-image latency reduction (15s -> 2.5s) via dynamic load-shedding",
+      "Zero cold-start overhead (30s -> 0s) using global weight caching",
+      "Mutex-isolated cascaded inference (DDColor + GFPGAN + Real-ESRGAN) with zero OOM crashes",
+      "Serves 20+ concurrent users under a strict 20-second SLA on a 2-core 16GB server",
+      "Next.js 15 TypeScript frontend at 60 FPS with WebSocket real-time job tracking"
     ],
     "challenges": [
-      "Orchestrating multiple heavy PyTorch models sequentially on limited RAM",
-      "Preventing out-of-memory crashes during high-resolution upscaling"
+      "Serving 20+ concurrent restoration requests within a 20s SLA on a 2-core 16GB container",
+      "Eliminating model-load delays and OOM failures across three heavy vision networks"
     ],
     "metrics": [
       {
-        "value": "Live",
-        "label": "Deployment",
-        "description": "Hosted on Hugging Face Spaces"
+        "value": "83%",
+        "label": "Latency Cut",
+        "description": "15s -> 2.5s per image"
       },
       {
-        "value": "3",
-        "label": "Core AI Models",
-        "description": "DeOldify + GFPGAN + Real-ESRGAN"
+        "value": "0s",
+        "label": "Model Reload",
+        "description": "Down from 30s via caching"
       },
       {
-        "value": "Docker",
-        "label": "Runtime Environment",
-        "description": "Containerized deployment"
+        "value": "20+",
+        "label": "Concurrent Users",
+        "description": "Strict 20s SLA on 2-core tier"
       },
       {
-        "value": "2",
-        "label": "GitHub Stars",
-        "description": "Community feedback signal"
+        "value": "60 FPS",
+        "label": "Next.js 15 UI",
+        "description": "WebSocket live tracking"
       }
     ],
     "implementation": {
-      "approach": "Built as a modular cascaded pipeline in Docker. Implements memory isolation boundaries to process each restoration stage independently, releasing GPU/RAM handles sequentially.",
+      "approach": "Modular FastAPI inference server with mutex-isolated memory boundaries, dynamic load-shedding, global weights cache, and a Next.js 15 TypeScript frontend tracking live job progress via WebSockets.",
       "technologies": [
         {
-          "name": "PyTorch",
-          "reason": "Core deep learning engine for the restoration networks"
-        },
-        {
           "name": "FastAPI",
-          "reason": "High-performance backend API serving the pipeline"
+          "reason": "High-concurrency async API + WebSocket job progress orchestration"
         },
         {
-          "name": "ONNX",
-          "reason": "Model inference acceleration and portability"
+          "name": "PyTorch",
+          "reason": "Cascaded DDColor, GFPGAN, and Real-ESRGAN execution"
+        },
+        {
+          "name": "Next.js 15",
+          "reason": "60 FPS responsive frontend with real-time progress UX"
         }
       ]
     },
-    "architecture": "Input Image -> DeOldify (Color) -> GFPGAN (Face) -> Real-ESRGAN (Upscale) -> Output Image",
+    "architecture": "Next.js 15 (WebSockets) -> FastAPI Load-Shedder -> Global Model Cache (DDColor -> GFPGAN -> Real-ESRGAN) -> Restored UHD Output",
     "documentation": {
       "overview": "Memory-optimized production pipeline for vintage photo restoration."
     }
   },
   {
     "id": "aagni-assistant",
-    "title": "AAgni Chatbot",
-    "description": "A production-ready, premium multimodal AI assistant for India.",
-    "fullDescription": "A production-ready, premium multimodal AI assistant for India — powered by Sarvam AI for text & voice, and OpenRouter (Gemini) for vision. Built with Next.js 15, NextAuth, PostgreSQL, Framer Motion, and a deep saffron glassmorphism UI.",
+    "title": "Aagni AI",
+    "description": "Sovereign multimodal AI assistant delivering context-aware conversational intelligence across Telegram and web.",
+    "fullDescription": "Built Aagni, a sovereign multimodal AI assistant delivering context-aware conversational intelligence across Telegram and web. Engineered with a Next.js 15 + PostgreSQL/Prisma backend integrating Sarvam AI multimodal models and Google/GitHub OAuth, successfully tested with 20+ early users pre-commercial launch.",
     "image": "https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=1400&q=80",
     "images": [
       "https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=1400&q=80"
     ],
     "tags": [
-      "AI Assistant",
-      "Next.js",
+      "Next.js 15",
+      "Sarvam AI",
+      "PostgreSQL",
+      "Prisma",
       "Multimodal"
     ],
     "techStack": [
       "Next.js 15",
-      "NextAuth",
       "PostgreSQL",
-      "Framer Motion",
+      "Prisma",
       "Sarvam AI",
-      "OpenRouter",
+      "Google/GitHub OAuth",
       "TypeScript",
-      "Jupyter Notebook"
+      "OpenRouter",
+      "Telegram Bot API"
     ],
-    "category": "Codes",
-    "featured": false,
+    "category": "Live Projects",
+    "featured": true,
     "githubUrl": "https://github.com/BhavyaKansal20/AAGNIChatbot.git",
     "features": [
-      "Sarvam AI integration for text and voice",
-      "OpenRouter (Gemini) integration for vision",
-      "Next.js 15, NextAuth, and PostgreSQL backend",
-      "Deep saffron glassmorphism UI with Framer Motion"
+      "Context-aware conversational intelligence across Web and Telegram (@AagniAIbot)",
+      "Next.js 15 + PostgreSQL / Prisma persistence layer with Google & GitHub OAuth",
+      "Sarvam AI multimodal text & voice integration tailored for Indian workflows",
+      "Successfully tested with 20+ users ahead of commercial launch"
     ],
     "challenges": [
-      "Managing robust conversational state over Telegram polling sessions",
-      "Configuring local pygame voice playback streams synchronously"
+      "Synchronizing conversational state cleanly across both web sessions and Telegram bot webhooks",
+      "Integrating sovereign multilingual voice and vision pipelines under low latency"
     ],
     "metrics": [
       {
-        "value": "Telegram",
-        "label": "Platform",
-        "description": "Assistant interface via bot"
+        "value": "20+ Users",
+        "label": "Pre-Launch",
+        "description": "Validated real-user testing"
       },
       {
-        "value": "2",
-        "label": "Stars",
-        "description": "GitHub community signal"
+        "value": "Dual",
+        "label": "Surfaces",
+        "description": "Web app + Telegram bot"
+      },
+      {
+        "value": "OAuth",
+        "label": "Auth Stack",
+        "description": "Google & GitHub SSO"
       }
     ],
     "implementation": {
-      "approach": "Telegram polling handler integrated with an OpenRouter post-request layer, followed by a thread-safe gTTS speech compiler and local audio playback loops.",
+      "approach": "Full-stack Next.js 15 application backed by PostgreSQL and Prisma ORM, integrating Sarvam AI multimodal endpoints, OAuth 2.0 providers, and a synchronized Telegram bot client.",
       "technologies": [
         {
-          "name": "python-telegram-bot",
-          "reason": "Active wrapper for Telegram APIs"
+          "name": "Next.js 15",
+          "reason": "Unified full-stack frontend and edge/API route delivery"
         },
         {
-          "name": "OpenRouter",
-          "reason": "Bypasses strict single-API restrictions for models like GPT-3.5"
+          "name": "PostgreSQL / Prisma",
+          "reason": "Type-safe conversation history, user profiles, and session persistence"
         },
         {
-          "name": "gTTS",
-          "reason": "Simple and robust offline Text-to-Speech engine"
+          "name": "Sarvam AI",
+          "reason": "Sovereign Indic and English multimodal AI inference"
         }
       ]
     },
+    "architecture": "Web / Telegram Client -> Next.js Auth & API -> PostgreSQL/Prisma -> Sarvam AI Multimodal Pipeline",
     "documentation": {
-      "overview": "Telegram automation assistant for applied NLP and speech generation."
+      "overview": "Sovereign multimodal AI assistant across web and Telegram."
     },
     "liveUrl": "https://aagni-ai.vercel.app"
   },

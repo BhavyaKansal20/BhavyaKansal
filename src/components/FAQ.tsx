@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -8,98 +9,139 @@ import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
+const faqs = [
+  {
+    question: "Tell me about Bhavya Kansal?",
+    answer:
+      "I’m a multidisciplinary AI researcher and developer pursuing a B.E. in Data Science & Artificial Intelligence at Thapar Institute of Engineering & Technology. I previously worked as an AI/ML Developer & Research Intern at IIT Ropar × NIELIT Ropar, and I’m also building MultiModex AI.",
+  },
+  {
+    question: "What areas of AI do you work in?",
+    answer:
+      "My primary interests include Generative AI, Large Language Models (LLMs), Agentic AI, Healthcare AI, Computer Vision, Deep Learning, and Robotics. I enjoy exploring the intersection of research and practical engineering.",
+  },
+  {
+    question: "What kind of projects do you build?",
+    answer:
+      "I focus on end-to-end intelligent systems rather than isolated model experiments. My work ranges from healthcare prediction and medical imaging to sign language recognition, deepfake detection, AI-powered restoration, and robotic-arm simulation.",
+  },
+  {
+    question: "What was your experience at IIT Ropar × NIELIT Ropar?",
+    answer:
+      "I completed a six-month AI/ML Developer & Research Internship, from January to July 2026. During this experience, I worked on applied AI and machine learning systems across areas including healthcare, computer vision, classification, and generative AI.",
+  },
+  {
+    question: "What is MultiModex AI?",
+    answer:
+      "MultiModex AI is my startup initiative focused on building an AI workforce for businesses. The broader vision is to develop intelligent, practical AI systems that can automate workflows and make advanced AI more accessible.",
+  },
+  {
+    question: "Are your projects open source?",
+    answer:
+      "Several of my projects are publicly available on GitHub. You can explore their source code, technical implementations, and documentation through my [GitHub profile](https://github.com/BhavyaKansal20). Some projects also have live demonstrations.",
+  },
+  {
+    question: "Are the projects production-ready?",
+    answer:
+      "Project maturity varies. Some have deployed demonstrations, while others are research-oriented prototypes or ongoing development projects. I aim to document their architecture, capabilities, limitations, and future improvements transparently.",
+  },
+  {
+    question: "Are you open to internships and research collaborations?",
+    answer:
+      "Yes. I’m interested in AI/ML internships, research opportunities, technical collaborations, and opportunities to work on meaningful engineering problems—particularly in Generative AI, Healthcare AI, and Robotics.",
+  },
+  {
+    question: "What technologies do you work with?",
+    answer:
+      "My toolkit includes Python, PyTorch, TensorFlow, Scikit-learn, OpenCV, FastAPI, Flask, React, Next.js, SQL databases, and deployment tools. I choose technologies based on the problem rather than forcing every project into the same stack.",
+  },
+  {
+    question: "How can I contact you?",
+    answer:
+      "For professional opportunities, research discussions, or collaborations, reach out through [LinkedIn](https://www.linkedin.com/in/kansal20) or email me at [kansalbhavya27@gmail.com](mailto:kansalbhavya27@gmail.com).",
+  },
+];
+
+function renderAnswerWithLinks(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, idx) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (match) {
+      const [, label, href] = match;
+      const isExternal = href.startsWith("http");
+      return (
+        <a
+          key={idx}
+          href={href}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+          className="text-accent font-semibold underline decoration-accent/40 underline-offset-4 hover:decoration-accent transition-colors"
+        >
+          {label}
+        </a>
+      );
+    }
+    return <Fragment key={idx}>{part}</Fragment>;
+  });
+}
+
 const FAQ = () => {
   const { ref: faqRef, isVisible: faqVisible } = useScrollAnimation();
 
-  const faqs = [
-    {
-      question: "What do you do and what are you currently working on?",
-      answer:
-        "I am an AI/ML engineer building deployable systems that close the gap between research and production. Currently, I am working on practical machine learning products in health AI, accessibility, computer vision, and intelligent automation — while pursuing my B.Tech in Data Science & AI at Thapar Institute of Engineering & Technology (TIET).",
-    },
-    {
-      question: "What kind of projects excite you the most?",
-      answer:
-        "Projects where AI directly solves tangible user problems. My strongest areas are healthcare prediction systems, assistive AI for accessibility, deepfake detection, retinal image enhancement (RetiNex AI), and workflow automation. I enjoy the entire lifecycle — from research to deployment to performance monitoring.",
-    },
-    {
-      question: "What tools and technologies do you feel most comfortable with?",
-      answer:
-        "My core stack includes Python, PyTorch, TensorFlow, scikit-learn, OpenCV, and MediaPipe for AI/ML. On the web side: Flask, FastAPI, React, and Next.js. For data persistence: PostgreSQL, MongoDB, Firebase. I also use HuggingFace Transformers, LangChain, Gradio, and Google Cloud for end-to-end deployment.",
-    },
-    {
-      question: "How do you usually approach a new problem or project?",
-      answer:
-        "I start with the business goal and deployment constraints, then design a modular pipeline, validate it with clear metrics, and iterate toward reliability before release. I prioritise measurable impact over complexity — simpler systems that work reliably in production beat complex systems that are fragile.",
-    },
-    {
-      question: "Are you open to internships, research collaborations, or freelance work?",
-      answer:
-        "Yes — I am actively open to AI/ML internships, deep-tech research collaborations, and selective freelance projects that align with my expertise. The best way to start a conversation is via email at kansalbhavya27@gmail.com or kansalbhavya20@icloud.com.",
-    },
-    {
-      question: "Do you contribute to open-source or publish any research?",
-      answer:
-        "I actively contribute to open-source AI tooling and maintain several public repositories on GitHub (github.com/BhavyaKansal20). While I have not yet published formal research papers, I am engaged in project-level research at TIET and through industrial training at IIT & NIELIT Ropar, with ambitions to publish in applied ML domains.",
-    },
-    {
-      question: "What sets you apart from other developers?",
-      answer:
-        "I operate at the intersection of research depth and production discipline. I do not just build prototypes — I engineer systems with reliability, observability, and user impact in mind. My multi-disciplinary background across AI, IoT, robotics, and full-stack development lets me architect solutions that span hardware to cloud.",
-    },
-    {
-      question: "How can I contact you or view your resume?",
-      answer:
-        "You can reach me at kansalbhavya27@gmail.com (primary) or kansalbhavya20@icloud.com (secondary). My resume is downloadable directly from this portfolio — click 'View Resume' in the hero section. You can also connect on LinkedIn at linkedin.com/in/bhavyakansal20.",
-    },
-  ];
-
   return (
-    <section id="faq" ref={faqRef} className="py-24 bg-background relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-[0.88fr_1.12fr] gap-12 lg:gap-20 items-start">
-          {/* Left — sticky intro + CTA */}
+    <section id="faq" ref={faqRef} className="py-16 sm:py-24 relative">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
+        <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16 items-start">
+          {/* Left Sticky Header */}
           <div className={`lg:sticky lg:top-28 ${faqVisible ? "scroll-animate" : "opacity-0"}`}>
-            <span className="eyebrow">Questions & Answers</span>
-            <h2 className="display-heading text-4xl md:text-5xl font-bold mt-5 sm:whitespace-nowrap tracking-tight">
+            <span className="eyebrow">Questions &amp; Answers</span>
+            <h2 className="display-heading text-3xl sm:text-5xl font-extrabold mt-4 tracking-tight">
               Frequently Asked Questions
             </h2>
-            <div className="section-rule mt-8 mb-8 max-w-xs" />
-            <p className="text-muted-foreground text-base leading-relaxed max-w-sm">
-              Everything you might want to know — and if something isn't covered here, a quick email is the
-              fastest way to reach me.
+            <div className="section-rule mt-6 mb-6 max-w-xs" />
+            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-md">
+              Still have a question? Feel free to reach out. I'm always open to meaningful technical
+              conversations and collaboration.
             </p>
-            <a href="mailto:kansalbhavya27@gmail.com" target="_blank" rel="noopener noreferrer">
-              <Button className="mt-6 rounded-full gap-2 px-6 py-5 text-sm font-medium">
-                Ask me directly
-                <ArrowUpRight className="w-4 h-4" />
+            <div className="flex flex-wrap gap-3 mt-6">
+              <a href="mailto:kansalbhavya27@gmail.com" target="_blank" rel="noopener noreferrer">
+                <Button className="rounded-full gap-2 px-6 py-5 text-sm font-semibold bg-foreground text-background hover:opacity-90">
+                  Ask me directly
+                  <ArrowUpRight className="w-4 h-4" />
+                </Button>
+              </a>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+                className="rounded-full px-5 py-5 text-sm font-semibold border-border"
+              >
+                Ask AAGNI AI
               </Button>
-            </a>
+            </div>
           </div>
 
-          {/* Right — accordion */}
-          <div className="w-full mt-4 lg:mt-0">
-            <Accordion type="single" collapsible className="space-y-0">
+          {/* Right Accordion */}
+          <div className="w-full">
+            <Accordion type="single" collapsible className="space-y-3">
               {faqs.map((faq, index) => (
                 <AccordionItem
-                  key={index}
+                  key={faq.question}
                   value={`item-${index}`}
-                  className={`group border-0 bg-transparent ${
-                    faqVisible ? `scroll-animate scroll-animate-delay-${Math.min((index % 4) + 1, 4)}` : "opacity-0"
-                  }`}
+                  className="surface-card rounded-2xl px-5 sm:px-6 border border-border/80"
                 >
-                  <AccordionTrigger className="text-base md:text-lg font-semibold hover:no-underline py-6 px-0 text-left leading-snug transition-colors duration-200 bg-transparent border-0">
-                    <span className="flex items-start gap-4 w-full pr-4">
-                      <span className="text-muted-foreground/70 font-normal text-sm min-w-[2rem] tabular-nums mt-0.5">
+                  <AccordionTrigger className="text-sm sm:text-base md:text-lg font-semibold hover:no-underline py-5 text-left leading-snug">
+                    <span className="flex items-start gap-3.5 w-full pr-4">
+                      <span className="text-accent font-mono text-xs sm:text-sm min-w-[1.8rem] tabular-nums mt-0.5 font-bold">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="group-hover:text-foreground transition-colors duration-200">
+                      <span className="text-foreground group-hover:text-accent transition-colors">
                         {faq.question}
                       </span>
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground pb-6 pl-[3.5rem] text-base leading-relaxed border-0 bg-transparent">
-                    {faq.answer}
+                  <AccordionContent className="text-muted-foreground pb-5 pl-[2.65rem] pr-2 text-sm sm:text-[15px] leading-relaxed">
+                    {renderAnswerWithLinks(faq.answer)}
                   </AccordionContent>
                 </AccordionItem>
               ))}

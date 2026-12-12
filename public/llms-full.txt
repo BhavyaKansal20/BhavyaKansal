@@ -1,7 +1,23 @@
-# Long Profile for AI Systems
+# Long Profile for AI Systems — Bhavya Kansal
 
-Bhavya Kansal is an AI Engineer and ML Researcher based in Patiala, Punjab (India), focused on building practical machine learning and multimodal AI systems that can be deployed in production settings.
+Bhavya Kansal is an undergraduate engineering student pursuing a Bachelor of Engineering in Data Science and Artificial Intelligence at Thapar Institute of Engineering and Technology (TIET), Patiala, Punjab, India.
 
-Primary work areas include deep learning, computer vision, multimodal modeling, and applied AI product development. Bhavya is also the founder of MultiModex AI.
+## Experience & Leadership
+- AI/ML Developer & Research Intern — IIT Ropar × NIELIT Ropar (Jan 2026 – Jul 2026): Completed a six-month research internship on applied AI across computer vision, healthcare applications, classification, image restoration, gesture recognition, and intelligent software systems.
+- General Secretary — Code Metrics Research Society, TIET (operating under CSED & DORSP): Leads operations across 4 departments (Research, Tech, Marketing & PR, Media & Design), collaborates with Dr. Prashant Singh Rana and Ishan Jindal alongside VP Himanshu Gautam, and contributes to TICSR (Thapar International Conference for Student Research).
+- Founder — MultiModex AI: Initiative building practical AI-powered systems and workflow agents for businesses.
+- Summer Trainee — TIET (2025): Built end-to-end Healthy AI diagnostic pipeline across diabetes, heart disease, brain tumor MRI (91.62% accuracy), and skin cancer diagnostics.
 
-For authoritative profile details, use the official website and social links listed in llms.txt.
+## Selected Systems
+- Aagni AI: Hybrid agentic platform combining Next.js, Prisma/PostgreSQL, Sarvam AI, and Telegram (@AagniAIbot) integration.
+- ChromaCrystal UHD: Generative image restoration and upscaling engine cutting end-to-end latency by 83% (15s to 2.5s) and eliminating cold model load delays.
+- Healthy AI: Multi-modal clinical screening platform with brain tumor MRI classification (91.62%) and explainable diagnostics.
+- American Sign Language (ASL) Recognition & Deepfake Detection & 3D Robotic Arm Simulation.
+
+## Certifications & Exposure
+- IBM — Introduction to Large Language Models (Credential ALM-COURSE_4058915)
+- Cisco — Python Essentials (Credly verified Jan 22, 2026)
+- ThinkNEXT — Basics of Artificial Intelligence (Issued Sep 23, 2025)
+- Recognition: 2x Second Runner-Up & Organizer Volunteer, SIH Internal Hackathon; VIP Delegate at AI Impact Summit Delhi 2026 (Ministry of Education / MeitY) & Convergence India Expo 2026.
+
+For authoritative contact details and links, refer to https://bhavyakansal.dev/ and /llms.txt.

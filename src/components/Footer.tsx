@@ -1,182 +1,129 @@
-import { Link } from "react-router-dom";
 import { Github, Linkedin, ArrowUp, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Footer = () => {
   const scrollToTop = () => {
-    const ua = navigator.userAgent || "";
-    const isChromeLike = /(Chrome|CriOS)/.test(ua) && !/(Edg|OPR|Opera)/.test(ua);
-    const isMobileUA = /Mobi|Android|iPhone|iPad|iPod/i.test(ua);
-    const behavior = isChromeLike && !isMobileUA ? "auto" : "smooth";
-    window.scrollTo({ top: 0, behavior });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer
-      className="bg-[#0a0a0a] py-16 relative overflow-hidden isolate"
-      style={{
-        transform: "translate3d(0, 0, 0)",
-        WebkitTransform: "translate3d(0, 0, 0)"
-      }}
-    >
-      {/* Decorative gradient blobs */}
-      <div
-        className="absolute inset-0 overflow-hidden pointer-events-none"
-        style={{ transform: "translate3d(0, 0, 0)", WebkitTransform: "translate3d(0, 0, 0)" }}
-      >
-        <div
-          className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full blur-3xl"
-          style={{
-            backgroundColor: "rgba(34, 211, 238, 0.2)",
-            transform: "translate3d(0, 0, 0)",
-            willChange: "filter, transform"
-          }}
-        />
-        <div
-          className="absolute top-0 left-1/3 w-80 h-80 rounded-full blur-3xl"
-          style={{
-            backgroundColor: "rgba(52, 211, 153, 0.12)",
-            transform: "translate3d(0, 0, 0)",
-            willChange: "filter, transform"
-          }}
-        />
-        <div
-          className="absolute -bottom-20 right-1/3 w-72 h-72 rounded-full blur-3xl"
-          style={{
-            backgroundColor: "rgba(59, 130, 246, 0.18)",
-            transform: "translate3d(0, 0, 0)",
-            willChange: "filter, transform"
-          }}
-        />
-        <div
-          className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full blur-3xl"
-          style={{
-            backgroundColor: "rgba(236, 72, 153, 0.16)",
-            transform: "translate3d(0, 0, 0)",
-            willChange: "filter, transform"
-          }}
-        />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid md:grid-cols-3 gap-12 mb-12">
-          {/* Left Column */}
-          <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-white">bhavyakansal.dev</h3>
-            <p className="text-gray-400" style={{ textAlign: "justify" }}>
-              AI/ML engineer building production-ready systems across healthcare AI, accessibility, computer vision, and practical automation.
+    <footer className="bg-slate-950 text-slate-200 py-14 sm:py-16 relative overflow-hidden border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
+        <div className="grid md:grid-cols-3 gap-10 mb-12">
+          {/* Brand */}
+          <div className="space-y-4">
+            <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              bhavya<span className="text-blue-400">kansal.dev</span>
+            </h3>
+            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
+              Multidisciplinary AI researcher and developer building production-ready systems across Generative AI,
+              healthcare intelligence, computer vision, and agentic workflows.
             </p>
-            <div className="flex gap-3">
+            <div className="flex gap-2.5 pt-1">
               <a
-                href="https://linkedin.com/in/bhavyakansal20"
+                href="https://www.linkedin.com/in/kansal20"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all"
+                aria-label="LinkedIn"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
               >
-                <Linkedin className="w-5 h-5" />
+                <Linkedin className="w-4.5 h-4.5" />
               </a>
               <a
                 href="https://github.com/BhavyaKansal20"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all"
+                aria-label="GitHub"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
               >
-                <Github className="w-5 h-5" />
+                <Github className="w-4.5 h-4.5" />
               </a>
               <a
                 href="mailto:kansalbhavya27@gmail.com"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all"
+                aria-label="Email"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
               >
-                <Mail className="w-5 h-5" />
+                <Mail className="w-4.5 h-4.5" />
               </a>
             </div>
           </div>
 
-          {/* Middle Column - Navigation */}
+          {/* Navigation */}
           <div>
-            <h4 className="text-lg font-semibold mb-4 text-white">Navigation</h4>
-            <nav className="space-y-2">
-              <a href="/" className="block text-gray-400 hover:text-white transition-colors">Home</a>
-              <a href="#projects" className="block text-gray-400 hover:text-white transition-colors">Projects</a>
-              <a href="#about" className="block text-gray-400 hover:text-white transition-colors">About</a>
-              <a href="#timeline" className="block text-gray-400 hover:text-white transition-colors">Timeline</a>
-              <a href="#coding" className="block text-gray-400 hover:text-white transition-colors">Coding</a>
-              <a href="#contact" className="block text-gray-400 hover:text-white transition-colors">Contact</a>
-              <a href="#faq" className="block text-gray-400 hover:text-white transition-colors">FAQs</a>
+            <h4 className="text-sm uppercase tracking-wider font-bold text-white mb-4">Navigation</h4>
+            <nav className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm">
+              <a href="#hero" className="text-slate-400 hover:text-white transition-colors">Home</a>
+              <a href="#about" className="text-slate-400 hover:text-white transition-colors">About</a>
+              <a href="#research" className="text-slate-400 hover:text-white transition-colors">Research</a>
+              <a href="#timeline" className="text-slate-400 hover:text-white transition-colors">Experience</a>
+              <a href="#projects" className="text-slate-400 hover:text-white transition-colors">Projects</a>
+              <a href="#achievements" className="text-slate-400 hover:text-white transition-colors">Achievements</a>
+              <a href="#certifications" className="text-slate-400 hover:text-white transition-colors">Certifications</a>
+              <a href="#coding" className="text-slate-400 hover:text-white transition-colors">Coding Stats</a>
+              <a href="#faq" className="text-slate-400 hover:text-white transition-colors">FAQs</a>
+              <a href="#contact" className="text-slate-400 hover:text-white transition-colors">Contact</a>
             </nav>
           </div>
 
-          {/* Right Column - CTA glass */}
-          <div className="relative group">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all" />
-            <div className="relative bg-white/5 backdrop-blur-xl rounded-2xl p-6 space-y-4 border border-white/10">
-              <h4 className="text-xl font-semibold text-white">Let's talk</h4>
-              <p className="text-gray-400 text-sm">
-                Open for AI/ML internships, research collaborations, and deep-tech product building.
-              </p>
-              <div className="space-y-2">
-                <a
-                  href="mailto:kansalbhavya27@gmail.com"
-                  className="text-sm text-white hover:text-blue-400 flex items-center gap-2 transition-colors"
-                >
-                  kansalbhavya27@gmail.com
-                  <ArrowUp className="w-4 h-4 rotate-45" />
-                </a>
-                <a
-                  href="mailto:kansalbhavya20@icloud.com"
-                  className="text-sm text-gray-400 hover:text-blue-400 flex items-center gap-2 transition-colors"
-                >
-                  kansalbhavya20@icloud.com
-                  <ArrowUp className="w-4 h-4 rotate-45" />
-                </a>
-              </div>
-              <Button
-                onClick={scrollToTop}
-                variant="outline"
-                className="w-full rounded-full bg-white/10 border-white/20 text-white hover:bg-white/20 hover:border-white/30 transition-all"
+          {/* Quick Contact Card */}
+          <div className="bg-white/5 rounded-2xl p-6 space-y-4 border border-white/10">
+            <h4 className="text-lg font-bold text-white">Let's connect</h4>
+            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Open for AI/ML internships, research collaborations, and deep-tech product engineering.
+            </p>
+            <div className="space-y-1.5 text-sm">
+              <a
+                href="mailto:kansalbhavya27@gmail.com"
+                className="text-white hover:text-blue-400 flex items-center gap-1.5 transition-colors"
               >
-                Back to top
-              </Button>
+                kansalbhavya27@gmail.com
+                <ArrowUp className="w-3.5 h-3.5 rotate-45" />
+              </a>
+              <a
+                href="mailto:kansalbhavya20@icloud.com"
+                className="text-slate-400 hover:text-blue-400 flex items-center gap-1.5 transition-colors"
+              >
+                kansalbhavya20@icloud.com
+                <ArrowUp className="w-3.5 h-3.5 rotate-45" />
+              </a>
             </div>
+            <Button
+              onClick={scrollToTop}
+              variant="outline"
+              size="sm"
+              className="w-full rounded-full bg-white/10 border-white/15 text-white hover:bg-white/20"
+            >
+              Back to top
+            </Button>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-gray-400">
-              © 2026 Bhavya Kansal. All rights reserved.
-            </p>
-            <div className="flex gap-6 text-xs text-gray-400">
-              <span className="flex items-center gap-2">
-                <div className="w-2 h-2 min-w-[8px] min-h-[8px] rounded-full bg-green-500 animate-pulse flex-shrink-0" />
-                Experience: 1+ Year
-              </span>
-              <span className="flex items-center gap-2">
-                <div className="w-2 h-2 min-w-[8px] min-h-[8px] rounded-full bg-green-500 animate-pulse flex-shrink-0" />
-                Projects: 12+
-              </span>
-              <span className="flex items-center gap-2">
-                <div className="w-2 h-2 min-w-[8px] min-h-[8px] rounded-full bg-green-500 animate-pulse flex-shrink-0" />
-                AI Systems: 10+
-              </span>
-            </div>
-            <p className="text-sm text-gray-400">
-              Maintained by Bhavya Kansal.
-            </p>
-            <p className="text-xs text-white/70">जय श्री राम 🙏❤️</p>
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+          <p>© 2026 Bhavya Kansal. All rights reserved.</p>
+          <div className="flex flex-wrap justify-center gap-5">
+            <span>Experience: 1+ Year</span>
+            <span>Projects: 12+</span>
+            <span>AI Systems: 10+</span>
           </div>
+          <div className="flex items-center gap-4">
+            <span>Maintained by Bhavya Kansal</span>
+            <span className="text-white/80">जय श्री राम 🙏❤️</span>
+          </div>
+        </div>
 
-          {/* Command Palette Hint */}
-          <div className="mt-6 hidden sm:flex justify-center">
-            <div className="inline-flex items-center gap-2 text-xs text-gray-400 bg-white/5 px-4 py-2 rounded-full border border-white/10">
-              <span>Press</span>
-              <kbd className="px-2 py-1 text-xs font-semibold bg-white/10 border border-white/20 rounded text-white font-mono">
-                Ctrl+K
-              </kbd>
-              <span>to open the AI chatbot</span>
-            </div>
-          </div>
+        <div className="mt-6 hidden sm:flex justify-center">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+            className="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-white bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-colors"
+          >
+            <span>Press</span>
+            <kbd className="px-2 py-0.5 text-[11px] font-semibold bg-white/10 border border-white/15 rounded text-white font-mono">
+              Ctrl+K
+            </kbd>
+            <span>to open AAGNI AI Assistant</span>
+          </button>
         </div>
       </div>
     </footer>

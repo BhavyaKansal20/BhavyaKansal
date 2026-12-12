@@ -1,116 +1,189 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { useTiltCard } from "@/hooks/useTiltCard";
 
 const About = () => {
   const { ref: aboutRef, isVisible: aboutVisible } = useScrollAnimation();
-  const tilt = useTiltCard();
-
-  const skills = {
-    ai: ["Python", "PyTorch", "TensorFlow", "scikit-learn", "OpenCV", "NumPy", "Pandas", "Matplotlib", "SciPy", "Keras"],
-    web: ["Flask", "FastAPI", "React", "NodeJS", "NestJS", "TailwindCSS", "Three.js", "Streamlit", "Flutter", "HTML5", "Jinja", "JavaScript", "TypeScript"],
-    cloud: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Firebase", "Google Cloud", "Render", "Vercel"],
-    extras: ["HuggingFace", "Transformers", "MediaPipe", "Gradio", "Git", "IoT", "Robotics", "Raspberry Pi", "VS Code", "LangChain"],
-  };
 
   const stats = [
     { value: "1+", label: "Years Experience" },
-    { value: "12+", label: "Projects Shipped" },
-    { value: "10+", label: "AI/ML Systems" },
-    { value: "3", label: "Institutions Trained" },
+    { value: "12+", label: "Systems Shipped" },
+    { value: "6 Mo", label: "IIT Ropar Internship" },
+    { value: "500+", label: "Community Impact" },
   ];
 
   const skillGroups = [
-    { title: "AI / ML / DL", items: skills.ai },
-    { title: "Web / Backend / APIs", items: skills.web },
-    { title: "Databases & Cloud", items: skills.cloud },
-    { title: "Additional Tools & Frameworks", items: skills.extras },
+    {
+      title: "Languages",
+      items: ["Python (Expert)", "HTML/CSS/JS", "TypeScript", "Java (Intermediate)", "SQL"],
+    },
+    {
+      title: "ML / DL & GenAI",
+      items: [
+        "PyTorch",
+        "TensorFlow",
+        "Keras",
+        "Scikit-learn",
+        "XGBoost",
+        "OpenCV",
+        "MediaPipe",
+        "LLM Fine-Tuning",
+        "PEFT / LoRA",
+        "RAG Pipelines",
+        "ReAct Agents",
+      ],
+    },
+    {
+      title: "Architectures & Data",
+      items: [
+        "CNNs",
+        "EfficientNet",
+        "MobileNetV2",
+        "LSTM / BiLSTM",
+        "Transformers",
+        "GANs",
+        "GradCAM (XAI)",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+      ],
+    },
+    {
+      title: "Full-Stack & Deployment",
+      items: [
+        "FastAPI",
+        "Flask",
+        "Next.js 15",
+        "React",
+        "PostgreSQL",
+        "Prisma",
+        "MongoDB",
+        "Docker",
+        "Hugging Face Spaces",
+        "Google Cloud",
+        "Vercel",
+        "Render",
+      ],
+    },
   ];
 
   return (
-    <section id="about" ref={aboutRef} className="py-24 bg-background relative overflow-hidden">
-      <div className="aurora-bg" aria-hidden />
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Editorial header */}
-        <div className={`mb-14 sm:mb-16 ${aboutVisible ? "scroll-animate" : "opacity-0"}`}>
+    <section id="about" ref={aboutRef} className="py-16 sm:py-24 relative">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
+        {/* Header */}
+        <div className={`mb-10 sm:mb-14 ${aboutVisible ? "scroll-animate" : "opacity-0"}`}>
           <span className="eyebrow">About Me</span>
-          <div className="flex items-end gap-6 flex-wrap mt-5">
-            <h2 className="display-heading text-[2.6rem] sm:text-5xl md:text-7xl font-bold whitespace-nowrap tracking-tight">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-4">
+            <h2 className="display-heading text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
               Bhavya Kansal
             </h2>
-            <div className="pb-2">
-              <p className="text-base text-foreground/80 font-medium">AI/ML Engineer · B.Tech DS&AI, TIET</p>
-              <p className="text-sm text-muted-foreground">Patiala, Punjab, India</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-border text-xs font-semibold text-foreground shadow-xs">
+                <img
+                  src="/tiet_logo.png"
+                  alt="TIET Logo"
+                  loading="lazy"
+                  className="w-4 h-4 object-contain"
+                />
+                B.E. DS&amp;AI · TIET Patiala
+              </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-border text-xs font-semibold text-foreground shadow-xs">
+                <img
+                  src="/multimodex-logo.png"
+                  alt="MultiModex AI"
+                  loading="lazy"
+                  className="w-4 h-4 rounded-sm object-cover"
+                />
+                Founder · MultiModex AI
+              </div>
             </div>
           </div>
-          <div className="section-rule mt-8" />
+          <div className="section-rule mt-6" />
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left — Bio */}
-          <div className={`space-y-8 ${aboutVisible ? "scroll-animate scroll-animate-delay-1" : "opacity-0"}`}>
-            <div className="space-y-6 text-lg text-muted-foreground">
-              <p style={{ textAlign: "justify" }}>
-                I build AI systems that actually ship — closing the gap between research-grade models and
-                production infrastructure. I specialise in deep learning, computer vision, and generative AI
-                with a strong focus on solving real-world engineering problems.
+          <div className={`lg:col-span-6 space-y-6 ${aboutVisible ? "scroll-animate scroll-animate-delay-1" : "opacity-0"}`}>
+            <div className="space-y-4 text-[15px] sm:text-base text-muted-foreground leading-relaxed">
+              <p>
+                I'm an undergraduate student pursuing a{" "}
+                <span className="text-foreground font-semibold">
+                  Bachelor of Engineering in Data Science and Artificial Intelligence
+                </span>{" "}
+                at Thapar Institute of Engineering and Technology, Patiala.
               </p>
-              <p style={{ textAlign: "justify" }}>
-                Currently pursuing B.Tech in Data Science & Artificial Intelligence at{" "}
-                <span className="text-foreground font-semibold">Thapar Institute of Engineering & Technology (TIET)</span>,
-                Patiala, with prior industrial training at IIT & NIELIT Ropar and a Diploma in CSE from Thapar
-                Polytechnic College.
+              <p>
+                My journey in technology has been driven by a consistent interest: understanding how
+                intelligent systems work and figuring out how to make them useful beyond experimentation.
               </p>
-              <p style={{ textAlign: "justify" }}>
-                My recent work spans applied healthcare AI, accessibility systems, deepfake screening, retinal
-                enhancement, and assistant automation. I focus on dependable engineering, clear UX, and
-                measurable product outcomes.
+              <p>
+                I previously completed a{" "}
+                <span className="text-foreground font-semibold">
+                  six-month AI/ML Developer and Research Internship at IIT Ropar in collaboration with NIELIT Ropar
+                </span>
+                , where I worked on applied AI projects involving computer vision, healthcare applications,
+                classification, image restoration, gesture recognition, and intelligent systems.
               </p>
-              <p style={{ textAlign: "justify" }}>
-                Research-driven, execution-focused, and systems-oriented — I turn experimental AI workflows into
-                production-grade products that make an impact.
+              <p>
+                Today, my interests span{" "}
+                <span className="text-foreground font-semibold">
+                  Generative AI, Large Language Models, agentic frameworks, multimodal intelligence,
+                  explainable AI, and robotics
+                </span>.
+              </p>
+              <p>
+                Alongside academics and research, I founded{" "}
+                <span className="text-foreground font-semibold">MultiModex AI</span>, an initiative focused on
+                building intelligent AI-powered products. I also serve as the{" "}
+                <span className="text-foreground font-semibold">
+                  General Secretary of Code Metrics Research Society at TIET
+                </span>
+                , contributing to technical initiatives and the student developer ecosystem.
+              </p>
+              <p className="text-foreground font-medium">
+                I enjoy working at the intersection of research, engineering, and product development — where
+                ideas become systems people can actually use.
               </p>
             </div>
 
             {/* Stat tiles */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2">
-              {stats.map((s, i) => (
-                <div
-                  key={s.label}
-                  className={`stat-tile text-center p-4 rounded-2xl ${
-                    aboutVisible ? `scroll-animate scroll-animate-delay-${i + 2}` : "opacity-0"
-                  }`}
-                >
-                  <p className="text-3xl font-bold">{s.value}</p>
-                  <p className="text-[11px] text-muted-foreground mt-1 uppercase tracking-wider">{s.label}</p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              {stats.map((s) => (
+                <div key={s.label} className="stat-tile text-center p-4 rounded-2xl">
+                  <p className="text-2xl sm:text-3xl font-extrabold text-foreground tabular-nums">{s.value}</p>
+                  <p className="text-[11px] text-muted-foreground mt-1 font-medium">{s.label}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right — Tech Arsenal (3D tilt) */}
+          {/* Right — Tech Arsenal */}
           <div
-            ref={tilt.cardRef}
-            onMouseMove={tilt.onMouseMove}
-            onMouseLeave={tilt.onMouseLeave}
-            className={`glass-card rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden ${
+            className={`lg:col-span-6 surface-card rounded-3xl p-6 sm:p-8 ${
               aboutVisible ? "scroll-animate scroll-animate-delay-2" : "opacity-0"
             }`}
           >
-            <div ref={tilt.spotRef} className="card-spotlight" />
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold text-foreground">Technical Arsenal</h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Core languages, ML frameworks &amp; production infrastructure
+                </p>
+              </div>
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-accent/10 text-accent border border-accent/20">
+                Full-Stack AI
+              </span>
+            </div>
 
-            <h3 className="text-2xl font-bold mb-6">Tech Arsenal</h3>
-
-            <div className="space-y-6">
+            <div className="space-y-5">
               {skillGroups.map((group) => (
                 <div key={group.title}>
-                  <h4 className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-3 font-semibold">
+                  <h4 className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-2.5 font-bold">
                     {group.title}
                   </h4>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
                     {group.items.map((skill) => (
                       <span
                         key={skill}
-                        className="tech-chip px-3 py-1.5 bg-white dark:bg-white/5 text-black dark:text-white rounded-full text-xs sm:text-sm font-medium border border-border hover:border-black dark:hover:border-white"
+                        className="tech-chip px-3 py-1 bg-secondary/75 hover:bg-secondary text-foreground rounded-lg text-xs sm:text-[13px] font-medium border border-border/80 hover:border-accent/40"
                       >
                         {skill}
                       </span>
